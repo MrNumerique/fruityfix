@@ -3,13 +3,7 @@
 import { useEffect, useState } from "react";
 import { useGame } from "./context/GameContext";
 import { useRouter } from "next/navigation";
-
-const STATE_LABELS = {
-  idle: "En attente de démarrage…",
-  playing: "Partie en cours",
-  paused: "Partie en pause",
-  over: "Partie terminée",
-};
+import { STATE_LABELS } from "@/lib/constants";
 
 const GamePage = () => {
   const { players, gameState } = useGame();
@@ -43,7 +37,7 @@ const GamePage = () => {
 
   return (
     <div className="w-full max-w-sm flex flex-col gap-6">
-      <p className="text-center text-zinc-400 text-sm">{STATE_LABELS[gameState] ?? "…"}</p>
+      <p className="text-center text-zinc-400 text-sm">{STATE_LABELS[gameState]?.label ?? "…"}</p>
 
       {me && (
         <div className="bg-zinc-800 rounded-2xl px-6 py-5 text-center">

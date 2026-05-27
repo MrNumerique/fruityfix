@@ -2,13 +2,7 @@
 
 import { useState } from "react";
 import { useGame } from "../game/context/GameContext";
-
-const STATE_LABELS = {
-  idle: { label: "En attente", color: "text-zinc-400 bg-zinc-800" },
-  playing: { label: "En cours", color: "text-green-400 bg-green-900/40" },
-  paused: { label: "En pause", color: "text-yellow-400 bg-yellow-900/40" },
-  over: { label: "Terminée", color: "text-red-400 bg-red-900/40" },
-};
+import { STATE_LABELS } from "@/lib/constants";
 
 const AdminPage = () => {
   const { players, gameState, setGameState, addPlayer, updatePlayerScore, deletePlayer, resetGame } = useGame();
