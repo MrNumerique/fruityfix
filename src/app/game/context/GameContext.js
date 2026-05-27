@@ -42,6 +42,12 @@ export const GameProvider = ({ children }) => {
     save(players, value);
   };
 
+  const deletePlayer = (id) => {
+    const next = players.filter((p) => p.id !== id);
+    setPlayers(next);
+    save(next, gameState);
+  };
+
   const resetGame = () => {
     setPlayers([]);
     setGameState("idle");
@@ -56,6 +62,7 @@ export const GameProvider = ({ children }) => {
         setGameState: handleSetGameState,
         addPlayer,
         updatePlayerScore,
+        deletePlayer,
         resetGame,
       }}
     >

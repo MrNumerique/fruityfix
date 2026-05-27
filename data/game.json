@@ -1,0 +1,25 @@
+{
+  "players": [
+    {
+      "id": "22b30f45-0df7-45b1-8da0-21e2906eb237",
+      "name": "test",
+      "score": 0
+    },
+    {
+      "id": "99b37da5-9177-4008-b12a-f6e0ae0bae52",
+      "name": "prout",
+      "score": 0
+    },
+    {
+      "id": "c4b03a32-d252-4044-9e14-c642f63dbb25",
+      "name": "jean",
+      "score": 0
+    },
+    {
+      "id": "c0042046-2b01-46fd-9b40-f0bd344ae3b6",
+      "name": "neige",
+      "score": 0
+    }
+  ],
+  "gameState": "idle"
+}

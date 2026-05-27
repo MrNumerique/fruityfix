@@ -19,11 +19,13 @@
 ## Phase 2 — Gestion de partie (admin + joueurs)
 > Objectif : pouvoir démarrer une vraie partie avec de vrais joueurs.
 
-- [ ] Page d'accueil joueur — sélection d'identité (cookie/localStorage)
-- [ ] Interface admin `/admin`
-  - [ ] Créer / supprimer des joueurs
-  - [ ] Attribuer / retirer des points manuellement
-  - [ ] Contrôle de la partie (démarrer / pause / reset)
+- [x] Page d'accueil joueur — sélection d'identité (localStorage)
+- [x] Interface admin `/admin`
+  - [x] Créer / supprimer des joueurs
+  - [x] Attribuer / retirer des points manuellement
+  - [x] Contrôle de la partie (démarrer / pause / reset)
+- [x] `GameProvider` déplacé au root layout (accès global)
+- [x] Google Fonts supprimés (contrainte offline)
 - [ ] Vue joueur `/game` — scores en temps réel, état de la partie
 - [ ] Modèle de données étendu (`pendingValidations`)
 

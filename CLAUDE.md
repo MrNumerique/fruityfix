@@ -77,6 +77,12 @@ Pas de protection (réseau local fermé). L'admin peut :
 }
 ```
 
+## Façon de travailler
+
+- **Toujours demander validation avant d'appliquer un changement.** Présenter ce qui va être modifié et attendre confirmation explicite avant d'éditer le moindre fichier.
+- Ne jamais enchaîner plusieurs modifications sans validation intermédiaire.
+- Ne jamais lancer le serveur de développement ou exécuter du code sans demande explicite.
+
 ## Conventions de code
 
 - App Router Next.js : toujours utiliser les Server Components par défaut, `"use client"` uniquement si nécessaire.
