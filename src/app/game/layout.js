@@ -2,7 +2,7 @@ export const metadata = {
   title: "FruityFix — Partie",
 };
 
-export default function GameLayout({ children }) {
+const GameLayout = ({ children }) => {
   return (
     <div className="min-h-screen bg-zinc-900 text-white flex flex-col">
       <header className="w-full px-6 py-4 border-b border-zinc-700 flex items-center justify-between">
@@ -13,4 +13,6 @@ export default function GameLayout({ children }) {
       </main>
     </div>
   );
-}
+};
+
+export default GameLayout;

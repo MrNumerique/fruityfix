@@ -6,7 +6,7 @@ export const metadata = {
   description: "Jeu de plateau sur la culture numérique",
 };
 
-export default function RootLayout({ children }) {
+const RootLayout = ({ children }) => {
   return (
     <html lang="fr">
       <body className="antialiased">
@@ -14,4 +14,6 @@ export default function RootLayout({ children }) {
       </body>
     </html>
   );
-}
+};
+
+export default RootLayout;

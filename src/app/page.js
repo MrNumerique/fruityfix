@@ -2,13 +2,31 @@
 
 import { useGame } from "./game/context/GameContext";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-export default function Home() {
+const Home = () => {
   const { players, gameState } = useGame();
   const router = useRouter();
   const [loading, setLoading] = useState(null);
   const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const stored = localStorage.getItem("fruityfix_player");
+    if (!stored) return;
+
+    const { id, token } = JSON.parse(stored);
+
+    fetch("/api/game")
+      .then((r) => r.json())
+      .then((data) => {
+        const serverPlayer = data.players.find((p) => p.id === id);
+        if (serverPlayer && serverPlayer.sessionToken === token) {
+          router.replace("/game");
+        } else {
+          localStorage.removeItem("fruityfix_player");
+        }
+      });
+  }, [router]);
 
   const selectPlayer = async (player) => {
     if (player.sessionToken) return;
@@ -92,13 +110,9 @@ export default function Home() {
           </div>
         )}
 
-        <a
-          href="/admin"
-          className="text-xs text-zinc-600 hover:text-zinc-400 transition-colors"
-        >
-          Interface admin
-        </a>
       </div>
     </div>
   );
-}
+};
+
+export default Home;

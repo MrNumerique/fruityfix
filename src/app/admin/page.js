@@ -10,7 +10,7 @@ const STATE_LABELS = {
   over: { label: "Terminée", color: "text-red-400 bg-red-900/40" },
 };
 
-export default function AdminPage() {
+const AdminPage = () => {
   const { players, gameState, setGameState, addPlayer, updatePlayerScore, deletePlayer, resetGame } = useGame();
   const [newName, setNewName] = useState("");
 
@@ -159,4 +159,6 @@ export default function AdminPage() {
       </main>
     </div>
   );
-}
+};
+
+export default AdminPage;

@@ -11,7 +11,7 @@ const STATE_LABELS = {
   over: "Partie terminée",
 };
 
-export default function GamePage() {
+const GamePage = () => {
   const { players, gameState } = useGame();
   const router = useRouter();
   const [currentPlayer, setCurrentPlayer] = useState(null);
@@ -76,4 +76,6 @@ export default function GamePage() {
       )}
     </div>
   );
-}
+};
+
+export default GamePage;

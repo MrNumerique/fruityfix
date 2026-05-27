@@ -85,6 +85,7 @@ Pas de protection (réseau local fermé). L'admin peut :
 
 ## Conventions de code
 
+- Toujours utiliser des **fonctions fléchées** (`const foo = () => {}`), jamais de `function` déclarative.
 - App Router Next.js : toujours utiliser les Server Components par défaut, `"use client"` uniquement si nécessaire.
 - Pas de bibliothèque de gestion d'état externe (pas de Redux, Zustand) — `GameContext` suffit pour l'état global.
 - Tailwind CSS uniquement pour le style — pas de CSS-in-JS, pas de modules CSS.
