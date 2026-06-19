@@ -4,6 +4,7 @@ import "./globals.css";
 export const metadata = {
   title: "FruityFix",
   description: "Jeu de plateau sur la culture numérique",
+  icons: { icon: "/favicon.svg" },
 };
 
 const RootLayout = ({ children }) => {

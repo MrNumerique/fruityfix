@@ -1,0 +1,574 @@
+[
+  {
+    "id": "securite-01",
+    "category": "securite-et-confidentialite",
+    "difficulty": "debutant",
+    "text": "Qu'est-ce que le \"Hameçonnage\" (ou Phishing) ?",
+    "answers": [
+      { "id": "a", "label": "Une technique pour attraper des poissons à l'aide d'un ordinateur connecté" },
+      { "id": "b", "label": "Une arnaque par e-mail ou SMS usurpant l'identité d'un organisme de confiance pour vous voler des données sensibles (mots de passe, numéros de carte)" },
+      { "id": "c", "label": "Un logiciel qui accélère la connexion Internet de votre box" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "securite-02",
+    "category": "securite-et-confidentialite",
+    "difficulty": "debutant",
+    "text": "Parmi ces mots de passe, lequel est techniquement le plus robuste et sécurisé face aux attaques automatiques ?",
+    "answers": [
+      { "id": "a", "label": "12345678" },
+      { "id": "b", "label": "MotDePasseClaire!" },
+      { "id": "c", "label": "Tr0p$EcUrE_2026!" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "securite-03",
+    "category": "securite-et-confidentialite",
+    "difficulty": "debutant",
+    "text": "Quelle est la fonction principale d'un logiciel Antivirus ?",
+    "answers": [
+      { "id": "a", "label": "Détecter, bloquer et supprimer les programmes malveillants (virus, chevaux de Troie, logiciels espions) qui tentent d'infecter l'appareil" },
+      { "id": "b", "label": "Nettoyer la poussière sur l'écran et le clavier de l'ordinateur" },
+      { "id": "c", "label": "Rendre la connexion Wi-Fi deux fois plus rapide" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "securite-04",
+    "category": "securite-et-confidentialite",
+    "difficulty": "debutant",
+    "text": "Qu'est-ce que la \"Double Authentification\" (A2F ou 2FA) ?",
+    "answers": [
+      { "id": "a", "label": "Devoir taper deux fois de suite son mot de passe pour être sûr de ne pas faire de faute" },
+      { "id": "b", "label": "Prêter son compte à une deuxième personne" },
+      { "id": "c", "label": "Un système de sécurité qui demande, en plus de votre mot de passe, une deuxième preuve d'identité (comme un code reçu par SMS ou via une application) pour valider la connexion" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "securite-05",
+    "category": "securite-et-confidentialite",
+    "difficulty": "debutant",
+    "text": "Qu'est-ce qu'un \"Ransomware\" (ou Logiciel de rançon) ?",
+    "answers": [
+      { "id": "a", "label": "Une publicité agaçante qui refuse de se fermer sur l'écran" },
+      { "id": "b", "label": "Un virus malveillant qui chiffre (bloque) tous vos fichiers et vous réclame de l'argent (une rançon) en échange de la clé de déblocage" },
+      { "id": "c", "label": "Un outil pour retrouver ses mots de passe perdus" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "securite-06",
+    "category": "securite-et-confidentialite",
+    "difficulty": "debutant",
+    "text": "Que devez-vous faire si vous recevez un e-mail d'un inconnu contenant une pièce jointe nommée \"facture_URGENT.exe\" ?",
+    "answers": [
+      { "id": "a", "label": "Double-cliquer immédiatement dessus pour voir de quoi il s'agit" },
+      { "id": "b", "label": "Transférer l'e-mail à tous vos contacts par précaution" },
+      { "id": "c", "label": "Ne surtout pas l'ouvrir, supprimer l'e-mail et vider la corbeille" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "securite-07",
+    "category": "securite-et-confidentialite",
+    "difficulty": "debutant",
+    "text": "Quelle est l'utilité première d'un \"Pare-feu\" (Firewall) ?",
+    "answers": [
+      { "id": "a", "label": "Contrôler, filtrer et bloquer les accès réseau entrants et sortants non autorisés pour protéger l'ordinateur des intrusions extérieures" },
+      { "id": "b", "label": "Éteindre l'ordinateur automatiquement s'il commence à surchauffer physiquement" },
+      { "id": "c", "label": "Masquer l'historique de navigation aux yeux des enfants" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "securite-08",
+    "category": "securite-et-confidentialite",
+    "difficulty": "debutant",
+    "text": "En Europe, que signifie l'acronyme \"RGPD\" ?",
+    "answers": [
+      { "id": "a", "label": "Réseau Général de Protection Digitale" },
+      { "id": "b", "label": "Règlement Général sur la Protection des Données" },
+      { "id": "c", "label": "Registre Global des Mots de Passe Directs" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "securite-09",
+    "category": "securite-et-confidentialite",
+    "difficulty": "debutant",
+    "text": "Est-il prudent d'utiliser le même mot de passe pour sa messagerie e-mail, ses réseaux sociaux et son compte bancaire ?",
+    "answers": [
+      { "id": "a", "label": "Non, car si un pirate découvre ce mot de passe unique via une fuite de données sur un site, il aura immédiatement accès à l'ensemble de vos comptes" },
+      { "id": "b", "label": "Oui, c'est beaucoup plus pratique pour ne jamais l'oublier" },
+      { "id": "c", "label": "Oui, à condition de changer une seule lettre à la fin de temps en temps" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "securite-10",
+    "category": "securite-et-confidentialite",
+    "difficulty": "debutant",
+    "text": "Qu'est-ce qu'un \"Spyware\" (ou Logiciel espion) ?",
+    "answers": [
+      { "id": "a", "label": "Un jeu vidéo d'infiltration sur ordinateur" },
+      { "id": "b", "label": "Un programme malveillant installé à votre insu qui collecte discrètement vos informations personnelles, vos habitudes de navigation ou vos frappes de clavier pour les envoyer à un tiers" },
+      { "id": "c", "label": "Un outil pour nettoyer la base de données du disque dur" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "securite-11",
+    "category": "securite-et-confidentialite",
+    "difficulty": "debutant",
+    "text": "Que signifie l'action de \"Verrouiller sa session\" (Raccourci Windows + L) lorsque l'on s'éloigne de son ordinateur au bureau ?",
+    "answers": [
+      { "id": "a", "label": "Éteindre complètement l'unité centrale" },
+      { "id": "b", "label": "Masquer momentanément l'écran derrière un code d'accès personnel pour empêcher qu'une personne physique de passage ne consulte ou ne modifie vos données de travail" },
+      { "id": "c", "label": "Supprimer l'historique de la dernière heure de travail" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "securite-12",
+    "category": "securite-et-confidentialite",
+    "difficulty": "debutant",
+    "text": "Quel organisme public français est chargé de veiller à la protection des données personnelles et d'accompagner les citoyens dans l'exercice de leurs droits numériques ?",
+    "answers": [
+      { "id": "a", "label": "La CNIL (Commission Nationale de l'Informatique et des Libertés)" },
+      { "id": "b", "label": "L'Arcom" },
+      { "id": "c", "label": "Le Ministère de l'Intérieur" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "securite-13",
+    "category": "securite-et-confidentialite",
+    "difficulty": "debutant",
+    "text": "Qu'indique l'apparition soudaine d'une fenêtre publicitaire prétendant : \"Votre ordinateur est infecté par 14 virus, cliquez ici pour réparer instantanément !\" ?",
+    "answers": [
+      { "id": "a", "label": "Une alerte officielle de sécurité de votre système d'exploitation" },
+      { "id": "b", "label": "Un message automatique de votre fournisseur d'accès à Internet" },
+      { "id": "c", "label": "Une publicité trompeuse (souvent malveillante) cherchant à vous faire paniquer pour vous faire télécharger un vrai virus ou vous faire payer un faux support technique" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "securite-14",
+    "category": "securite-et-confidentialite",
+    "difficulty": "debutant",
+    "text": "Comment appelle-t-on la mise à jour d'un logiciel qui sert spécifiquement à corriger une faille de sécurité critique exploitable par des pirates ?",
+    "answers": [
+      { "id": "a", "label": "Un correctif de sécurité (ou Patch)" },
+      { "id": "b", "label": "Une extension cosmétique" },
+      { "id": "c", "label": "Une réinstallation système" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "securite-15",
+    "category": "securite-et-confidentialite",
+    "difficulty": "debutant",
+    "text": "Qu'est-ce qu'une \"Arnaque au faux support technique\" ?",
+    "answers": [
+      { "id": "a", "label": "Un problème matériel sur l'écran qui demande des réparations physiques chez un artisan" },
+      { "id": "b", "label": "Une escroquerie où un faux technicien vous contacte (ou bloque votre écran) pour vous faire payer des centaines d'euros pour une soi-disant assistance informatique urgente" },
+      { "id": "c", "label": "Un e-mail automatique demandant de changer le clavier de son ordinateur" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "securite-16",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce qu'un \"Gestionnaire de mots de passe\" (ex : Bitwarden, KeePass, Dashlane) ?",
+    "answers": [
+      { "id": "a", "label": "Un carnet de notes papier à cacher sous son clavier informatique" },
+      { "id": "b", "label": "Un outil réservé exclusivement aux ingénieurs réseau" },
+      { "id": "c", "label": "Un coffre-fort numérique chiffré qui stocke, génère et remplit automatiquement vos mots de passe complexes à l'aide d'un unique mot de passe maître" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "securite-17",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Que signifie l'action de \"Chiffrer\" (ou crypter) un fichier ou un disque dur ?",
+    "answers": [
+      { "id": "a", "label": "Compresser le fichier pour qu'il prenne moins de place sur le cloud" },
+      { "id": "b", "label": "Transformer les données lisibles en un code incompréhensible pour quiconque ne possède pas la clé de déchiffrement secrète" },
+      { "id": "c", "label": "Convertir tous les mots du texte en chiffres mathématiques" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "securite-18",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce qu'un \"Cheval de Troie\" (Trojan) en informatique ?",
+    "answers": [
+      { "id": "a", "label": "Un virus très rapide qui détruit physiquement les circuits imprimés de la carte mère" },
+      { "id": "b", "label": "Un protocole réseau de transfert d'images cryptées" },
+      { "id": "c", "label": "Un programme malveillant caché à l'intérieur d'un logiciel d'apparence légitime et utile, qui ouvre une brèche de sécurité dans le système une fois installé" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "securite-19",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Comment appelle-t-on un réseau d'ordinateurs piratés et infectés à l'insu de leurs propriétaires, contrôlés à distance par un attaquant pour mener des actions malveillantes massives ?",
+    "answers": [
+      { "id": "a", "label": "Un Botnet" },
+      { "id": "b", "label": "Un Darknet" },
+      { "id": "c", "label": "Un Firewall global" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "securite-20",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce qu'une attaque par \"Ingénierie Sociale\" (Social Engineering) ?",
+    "answers": [
+      { "id": "a", "label": "Une manipulation psychologique visant à tromper un humain pour l'inciter à enfreindre les règles de sécurité ou à donner volontairement ses accès confidentiels" },
+      { "id": "b", "label": "Une technique informatique avancée pour pirater les serveurs des réseaux sociaux" },
+      { "id": "c", "label": "Une panne de courant générale affectant les infrastructures réseau d'un pays" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "securite-21",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Si un site internet ou un service en ligne subit une \"Fuite de données\" (Data Breach), quel est le premier réflexe de sécurité à adopter ?",
+    "answers": [
+      { "id": "a", "label": "Supprimer définitivement l'ensemble de ses fichiers de son propre ordinateur local" },
+      { "id": "b", "label": "Changer immédiatement le mot de passe de ce compte, ainsi que celui de tous les autres comptes où vous auriez réutilisé ce même mot de passe" },
+      { "id": "c", "label": "Éteindre sa box internet pendant 48 heures consécutives" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "securite-22",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce qu'une vulnérabilité informatique appelée \"Faille Zero-Day\" (Jour Zéro) ?",
+    "answers": [
+      { "id": "a", "label": "Une faille de sécurité qui s'efface d'elle-même au bout de 24 heures" },
+      { "id": "b", "label": "Un virus qui bloque le calendrier système de l'ordinateur" },
+      { "id": "c", "label": "Une vulnérabilité fraîchement découverte qui ne possède encore aucun correctif ou patch de sécurité disponible de la part de l'éditeur du logiciel" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "securite-23",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Quelle est la différence technique entre un virus informatique classique et un \"Ver\" (Worm) ?",
+    "answers": [
+      { "id": "a", "label": "Le ver a la capacité de se dupliquer et de se propager de manière totalement autonome à travers le réseau sans avoir besoin de s'attacher à un fichier ou d'une action humaine" },
+      { "id": "b", "label": "Le virus est payant alors que le ver est un logiciel open source libre" },
+      { "id": "c", "label": "Le ver n'affecte que les serveurs fonctionnant sous Linux" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "securite-24",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "À quoi sert l'utilisation d'une \"Clé de sécurité physique\" (U2F / FIDO2) comme une clé YubiKey ?",
+    "answers": [
+      { "id": "a", "label": "À stocker des fichiers texte volumineux de manière cryptée" },
+      { "id": "b", "label": "À démarrer l'alimentation principale de l'unité centrale de l'ordinateur" },
+      { "id": "c", "label": "À servir de second facteur d'authentification ultra-sécurisé en validant la connexion par une impulsion physique sur une puce électronique inviolable" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "securite-25",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce que le \"Smishing\" ?",
+    "answers": [
+      { "id": "a", "label": "Une attaque informatique par ultrasons audibles uniquement par les téléphones" },
+      { "id": "b", "label": "Une variante de hameçonnage (phishing) menée spécifiquement par le biais de SMS frauduleux (ex : faux colis bloqué, amende impayée ANTAI)" },
+      { "id": "c", "label": "Un outil pour compresser les applications mobiles lourdes" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "securite-26",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Qu'indique la présence d'une politique de sécurité appelée \"Moindre privilège\" dans un environnement professionnel ?",
+    "answers": [
+      { "id": "a", "label": "Les salariés ont interdiction d'utiliser Internet pendant les heures de pause" },
+      { "id": "b", "label": "Chaque utilisateur ou programme doit disposer uniquement des droits d'accès strictement nécessaires à l'accomplissement de sa mission technique, et rien de plus" },
+      { "id": "c", "label": "Seul le directeur général possède un mot de passe pour allumer les machines" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "securite-27",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Quel type de malware se cache derrière le terme \"Keylogger\" (Enregistreur de frappe) ?",
+    "answers": [
+      { "id": "a", "label": "Un programme qui accélère la saisie des touches de texte au clavier" },
+      { "id": "b", "label": "Un logiciel espion qui enregistre de manière exhaustive chaque touche pressée sur le clavier pour voler les mots de passe et messages saisis en clair" },
+      { "id": "c", "label": "Un outil permettant de configurer des raccourcis clavier personnalisés" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "securite-28",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Que signifie l'action de faire un \"Audit de sécurité\" (ou test d'intrusion / Pentest) sur un système informatique ?",
+    "answers": [
+      { "id": "a", "label": "Mandater des experts en cybersécurité pour attaquer volontairement le système afin d'en détecter les failles avant que des pirates malveillants ne les exploitent" },
+      { "id": "b", "label": "Installer un deuxième antivirus pour comparer les performances des logiciels" },
+      { "id": "c", "label": "Formater l'intégralité des disques durs chaque fin de mois" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "securite-29",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Quelle précaution technique élémentaire faut-il prendre avant de se débarrasser ou de revendre un vieil ordinateur ou smartphone usagé ?",
+    "answers": [
+      { "id": "a", "label": "Nettoyer l'extérieur de la coque avec un chiffon légèrement humide" },
+      { "id": "b", "label": "Supprimer uniquement l'icône de son navigateur web" },
+      { "id": "c", "label": "Réaliser un effacement sécurisé des données (remise à zéro d'usine) et un formatage complet pour s'assurer que les fichiers supprimés ne soient pas récupérables" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "securite-30",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Dans le cadre de la gestion des cookies web, qu'est-ce qu'un cookie dit \"Tiers\" (Third-Party Cookie) ?",
+    "answers": [
+      { "id": "a", "label": "Un cookie technique indispensable à la mémorisation de votre panier d'achat en ligne" },
+      { "id": "b", "label": "Un fichier temporaire créé par le système d'exploitation lors d'une panne réseau" },
+      { "id": "c", "label": "Un cookie déposé par un domaine différent (généralement une régie publicitaire) de celui du site que vous visitez actuellement, utilisé pour pister votre navigation de site en site" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "securite-31",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Que signifie le terme \"Déni de Service\" (DoS) en cybersécurité ?",
+    "answers": [
+      { "id": "a", "label": "Une attaque consistant à submerger un serveur internet de fausses requêtes simultanées pour saturer ses ressources (CPU, bande passante) et le rendre totalement inaccessible aux utilisateurs légitimes" },
+      { "id": "b", "label": "Le refus d'un technicien informatique de réparer une machine en panne" },
+      { "id": "c", "label": "Un bug logiciel forçant la déconnexion automatique de la session utilisateur" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "securite-32",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce qu'un site internet appelé \"Honeypot\" (Pot de miel) pour une équipe de sécurité informatique ?",
+    "answers": [
+      { "id": "a", "label": "Un site de e-commerce vendant des produits biologiques de terroir" },
+      { "id": "b", "label": "Un système leurre configuré volontairement avec des vulnérabilités pour attirer, piéger et étudier les méthodes des pirates informatiques sans mettre en danger le vrai réseau de l'entreprise" },
+      { "id": "c", "label": "Un serveur de stockage d'urgence réservé aux données cryptées des banques" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "securite-33",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Quelle est la principale recommandation de sécurité concernant l'administration de sa Box Internet domestique ?",
+    "answers": [
+      { "id": "a", "label": "Éteindre les voyants LED lumineux pour économiser de l'énergie électrique" },
+      { "id": "b", "label": "Modifier le mot de passe d'administration par défaut de l'interface technique de la box pour empêcher un attaquant à portée de Wi-Fi d'en prendre le contrôle complet" },
+      { "id": "c", "label": "Changer de câble Ethernet chaque année" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "securite-34",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce que l'attaque par \"Brute Force\" (Force brute) sur un formulaire de mot de passe ?",
+    "answers": [
+      { "id": "a", "label": "Frapper violemment sur les touches du clavier jusqu'à ce que le système s'ouvre" },
+      { "id": "b", "label": "Une surcharge électrique appliquée sur les circuits de mémoire vive" },
+      { "id": "c", "label": "Une méthode automatisée consistant à tester une par une des milliers de combinaisons possibles de caractères (ou de mots de dictionnaire) jusqu'à trouver le bon mot de passe" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "securite-35",
+    "category": "securite-et-confidentialite",
+    "difficulty": "intermediaire",
+    "text": "Que signifie l'acronyme \"CVE\" (Common Vulnerabilities and Exposures) dans le domaine de la cybersécurité ?",
+    "answers": [
+      { "id": "a", "label": "Un registre mondial public référençant et identifiant de manière unique chaque faille de sécurité informatique découverte dans les logiciels et matériels" },
+      { "id": "b", "label": "Code de Vérification Électronique des Mots de Passe" },
+      { "id": "c", "label": "Un type de câble réseau sécurisé pour l'armée" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "securite-36",
+    "category": "securite-et-confidentialite",
+    "difficulty": "avance",
+    "text": "Comment fonctionne le mécanisme d'une cryptographie \"Asymétrique\" (à clé publique et clé privée) ?",
+    "answers": [
+      { "id": "a", "label": "Le système utilise une clé unique qui change de forme de manière aléatoire toutes les 10 secondes" },
+      { "id": "b", "label": "Les clés de chiffrement ne fonctionnent que si les deux ordinateurs sont de marques identiques" },
+      { "id": "c", "label": "Il utilise une clé publique accessible à tous pour chiffrer le message, et une clé privée strictement secrète, détenue par le destinataire seul, pour pouvoir le déchiffrer" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "securite-37",
+    "category": "securite-et-confidentialite",
+    "difficulty": "avance",
+    "text": "Qu'est-ce qu'un \"Hachage\" (Hash) cryptographique (ex : algorithmes SHA-256 ou MD5) ?",
+    "answers": [
+      { "id": "a", "label": "Une fonction mathématique à sens unique qui convertit une quantité de données de taille arbitraire en une chaîne de caractères de taille fixe et unique, impossible à inverser pour retrouver la donnée d'origine" },
+      { "id": "b", "label": "Une technique pour découper physiquement un disque dur en morceaux inutilisables" },
+      { "id": "c", "label": "Un protocole d'accélération graphique pour les jeux en réseau" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "securite-38",
+    "category": "securite-et-confidentialite",
+    "difficulty": "avance",
+    "text": "Dans l'architecture de sécurité d'un système, qu'est-ce qu'une attaque de type \"Homme du milieu\" (Man-in-the-Middle ou MitM) ?",
+    "answers": [
+      { "id": "a", "label": "Un pirate qui s'assoit physiquement entre deux ingénieurs réseau lors d'une réunion technique" },
+      { "id": "b", "label": "Une attaque où l'assaillant s'interpose secrètement dans la communication entre deux machines pour intercepter, écouter ou modifier les flux de données à l'insu des victimes" },
+      { "id": "c", "label": "Un bug de processeur divisant la vitesse de traitement par deux" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "securite-39",
+    "category": "securite-et-confidentialite",
+    "difficulty": "avance",
+    "text": "Que signifie adopter une architecture de sécurité réseau selon le modèle \"Zero Trust\" (Confiance Zéro) ?",
+    "answers": [
+      { "id": "a", "label": "Un modèle postulant qu'aucune confiance n'est accordée par défaut, exigeant une vérification continue, stricte et systématique de l'identité et des droits de chaque appareil et utilisateur, qu'il soit à l'extérieur ou déjà à l'intérieur du réseau de l'entreprise" },
+      { "id": "b", "label": "Ne plus faire confiance aux éditeurs de logiciels antivirus gratuits" },
+      { "id": "c", "label": "Interdire l'utilisation d'ordinateurs portables en dehors du bureau principal" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "securite-40",
+    "category": "securite-et-confidentialite",
+    "difficulty": "avance",
+    "text": "Qu'est-ce qu'un certificat \"SSL/TLS\" et quel rôle joue-t-il dans le protocole HTTPS ?",
+    "answers": [
+      { "id": "a", "label": "Une licence commerciale obligatoire à payer à l'État pour ouvrir un site internet marchand" },
+      { "id": "b", "label": "Un protocole matériel de protection des câbles réseau contre les interférences magnétiques" },
+      { "id": "c", "label": "Un fichier de données cryptographiques associant une clé publique à l'identité d'un site web, permettant d'assurer l'authentification du serveur et l'établissement d'une connexion chiffrée" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "securite-41",
+    "category": "securite-et-confidentialite",
+    "difficulty": "avance",
+    "text": "Qu'est-ce que l'attaque par débordement de tampon (Buffer Overflow) ?",
+    "answers": [
+      { "id": "a", "label": "Un problème de stockage sur le disque dur qui déborde de fichiers temporaires inutiles" },
+      { "id": "b", "label": "Une surchauffe de la mémoire vive due à une utilisation prolongée de vidéos haute définition" },
+      { "id": "c", "label": "Une faille logicielle où un programme écrit plus de données dans une zone de mémoire temporaire (tampon) que celle initialement allouée, écrasant les données adjacentes et permettant d'exécuter du code malveillant arbitraire au niveau du processeur" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "securite-42",
+    "category": "securite-et-confidentialite",
+    "difficulty": "avance",
+    "text": "Quel rôle technique joue le \"Sel cryptographique\" (Salting) lors du processus de hachage des mots de passe en base de données ?",
+    "answers": [
+      { "id": "a", "label": "Il augmente artificiellement la vitesse de calcul de l'algorithme par dix" },
+      { "id": "b", "label": "Il consiste à ajouter une chaîne de caractères aléatoire unique à chaque mot de passe avant son hachage, rendant l'utilisation d'attaques précalculées par tables de correspondance (Rainbow Tables) totalement inefficace" },
+      { "id": "c", "label": "Il sert à chiffrer les données graphiques des images de sécurité" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "securite-43",
+    "category": "securite-et-confidentialite",
+    "difficulty": "avance",
+    "text": "Dans le cadre de la gestion des identités, qu'est-ce que le protocole \"OAuth 2.0\" massivement utilisé sur le Web ?",
+    "answers": [
+      { "id": "a", "label": "Un protocole de chiffrement pour les transactions par carte bancaire hautement sécurisées" },
+      { "id": "b", "label": "Un standard d'autorisation ouvert permettant à une application tierce d'accéder de manière sécurisée à des ressources limitées d'un utilisateur sur un autre site (ex : \"Se connecter avec Google/Apple\") sans lui transmettre son mot de passe" },
+      { "id": "c", "label": "Un logiciel antivirus professionnel destiné aux serveurs de cloud computing" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "securite-44",
+    "category": "securite-et-confidentialite",
+    "difficulty": "avance",
+    "text": "Qu'est-ce qu'une attaque par injection de code SQL (SQL Injection) sur une application web ?",
+    "answers": [
+      { "id": "a", "label": "Une vulnérabilité où un attaquant parvient à insérer des commandes SQL malveillantes au sein des champs de saisie d'un formulaire web, forçant la base de données à exécuter des ordres non autorisés (ex : afficher ou supprimer toutes les données utilisateurs)" },
+      { "id": "b", "label": "Une tentative de destruction des composants physiques de la carte mère à l'aide d'un logiciel automatisé" },
+      { "id": "c", "label": "Une mise à jour forcée du système de gestion des bases de données du serveur cloud" }
+    ],
+    "correctId": "a",
+    "points": 10
+  }
+]

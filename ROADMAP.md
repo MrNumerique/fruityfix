@@ -26,24 +26,21 @@
   - [x] Contrôle de la partie (démarrer / pause / reset)
 - [x] `GameProvider` déplacé au root layout (accès global)
 - [x] Google Fonts supprimés (contrainte offline)
-- [ ] Vue joueur `/game` — scores en temps réel, état de la partie
+- [ ] Vue joueur `/game` — affichage nom + score + question en cours + réponses possibles
 - [ ] Modèle de données étendu (`pendingValidations`)
 
 ---
 
-## Phase 3 — Système de défis
-> Objectif : les QR codes déclenchent des pages de défi interactives.
+## Phase 3 — Système de quiz
+> Objectif : afficher des questions aux joueurs et gérer les réponses.
 
-- [ ] Structure des fichiers de config (`data/defis/[slug].json`)
-- [ ] Route dynamique `/defi/[slug]`
-- [ ] Types de défis implémentés :
-  - [ ] QCM
-  - [ ] Vrai / Faux
-  - [ ] Saisie libre
-  - [ ] Défi physique (soumission + validation admin)
-- [ ] API `/api/score` — mise à jour de score depuis un défi
-- [ ] File d'attente de validations admin pour les défis physiques
-- [ ] Génération / affichage des QR codes pour chaque défi
+- [ ] Structure des questions (`data/questions.json`) — question, réponses, bonne réponse, points
+- [ ] API `/api/questions` — lecture des questions
+- [ ] Vue joueur `/game` — affichage de la question active avec les réponses possibles
+- [ ] Logique de réponse — validation, attribution des points, passage à la question suivante
+- [ ] API `/api/score` — mise à jour du score d'un joueur
+- [ ] Contrôle admin — choisir / avancer la question active
+- [ ] Générateur de QR codes — un QR code par question encodant son `id`, affichable et imprimable depuis l'admin
 
 ---
 

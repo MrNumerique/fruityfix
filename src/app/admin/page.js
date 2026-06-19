@@ -4,9 +4,44 @@ import { useState } from "react";
 import { useGame } from "../game/context/GameContext";
 import { STATE_LABELS } from "@/lib/constants";
 
+const ConfirmModal = ({ title, description, confirmLabel, confirmClass, onConfirm, onCancel }) => (
+  <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+    <div className="bg-zinc-900 border border-zinc-700 rounded-2xl p-6 w-80 flex flex-col gap-4">
+      <h2 className="text-lg font-semibold">{title}</h2>
+      <p className="text-sm text-zinc-400">{description}</p>
+      <div className="flex gap-3 justify-end">
+        <button
+          onClick={onCancel}
+          className="px-4 py-2 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-sm font-medium transition-colors"
+        >
+          Annuler
+        </button>
+        <button
+          onClick={onConfirm}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${confirmClass}`}
+        >
+          {confirmLabel}
+        </button>
+      </div>
+    </div>
+  </div>
+);
+
 const AdminPage = () => {
   const { players, gameState, setGameState, addPlayer, updatePlayerScore, deletePlayer, resetGame } = useGame();
   const [newName, setNewName] = useState("");
+  const [showResetModal, setShowResetModal] = useState(false);
+  const [showTerminerModal, setShowTerminerModal] = useState(false);
+
+  const handleConfirmReset = () => {
+    resetGame();
+    setShowResetModal(false);
+  };
+
+  const handleConfirmTerminer = () => {
+    setGameState("over");
+    setShowTerminerModal(false);
+  };
 
   const releasePlayer = async (playerId) => {
     await fetch("/api/session", {
@@ -28,6 +63,27 @@ const AdminPage = () => {
 
   return (
     <div className="min-h-screen bg-zinc-950 text-white flex flex-col">
+      {showResetModal && (
+        <ConfirmModal
+          title="Réinitialiser la partie ?"
+          description="Tous les joueurs et scores seront supprimés. Cette action est irréversible."
+          confirmLabel="Confirmer"
+          confirmClass="bg-red-600 hover:bg-red-500"
+          onConfirm={handleConfirmReset}
+          onCancel={() => setShowResetModal(false)}
+        />
+      )}
+      {showTerminerModal && (
+        <ConfirmModal
+          title="Terminer la partie ?"
+          description="La partie sera marquée comme terminée. Les scores seront conservés."
+          confirmLabel="Terminer"
+          confirmClass="bg-zinc-600 hover:bg-zinc-500"
+          onConfirm={handleConfirmTerminer}
+          onCancel={() => setShowTerminerModal(false)}
+        />
+      )}
+
       <header className="w-full px-6 py-4 border-b border-zinc-800 flex items-center justify-between">
         <span className="text-lg font-bold tracking-tight">FruityFix — Admin</span>
         <span className={`text-xs font-medium px-3 py-1 rounded-full ${state.color}`}>
@@ -37,7 +93,6 @@ const AdminPage = () => {
 
       <main className="flex-1 flex flex-col gap-8 p-6 max-w-lg mx-auto w-full">
 
-        {/* Contrôle de partie */}
         <section>
           <h2 className="text-xs font-semibold text-zinc-500 uppercase tracking-widest mb-3">Partie</h2>
           <div className="flex gap-2 flex-wrap">
@@ -56,14 +111,14 @@ const AdminPage = () => {
               Pause
             </button>
             <button
-              onClick={() => setGameState("over")}
+              onClick={() => setShowTerminerModal(true)}
               disabled={gameState === "idle" || gameState === "over"}
               className="px-4 py-2 rounded-lg bg-zinc-700 hover:bg-zinc-600 disabled:opacity-30 disabled:cursor-not-allowed text-sm font-medium transition-colors"
             >
               Terminer
             </button>
             <button
-              onClick={resetGame}
+              onClick={() => setShowResetModal(true)}
               className="px-4 py-2 rounded-lg bg-red-800 hover:bg-red-700 text-sm font-medium transition-colors"
             >
               Reset
@@ -71,7 +126,6 @@ const AdminPage = () => {
           </div>
         </section>
 
-        {/* Joueurs */}
         <section>
           <h2 className="text-xs font-semibold text-zinc-500 uppercase tracking-widest mb-3">Joueurs</h2>
 
@@ -129,7 +183,6 @@ const AdminPage = () => {
             ))}
           </div>
 
-          {/* Ajouter un joueur */}
           <form onSubmit={handleAddPlayer} className="flex gap-2">
             <input
               type="text"

@@ -1,0 +1,652 @@
+[
+  {
+    "id": "creation-01",
+    "category": "creation-de-contenu",
+    "difficulty": "debutant",
+    "text": "Quel format d'image est à privilégier pour enregistrer un logo avec un fond transparent ?",
+    "answers": [
+      { "id": "a", "label": ".jpg (ou .jpeg)" },
+      { "id": "b", "label": ".png" },
+      { "id": "c", "label": ".gif animé" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-02",
+    "category": "creation-de-contenu",
+    "difficulty": "debutant",
+    "text": "Dans un logiciel de traitement de texte, à quoi sert l'outil \"Pinceau\" (ou Reproduire la mise en forme) ?",
+    "answers": [
+      { "id": "a", "label": "À dessiner des formes géométriques colorées sur la page" },
+      { "id": "b", "label": "À copier uniquement le style d'un texte (police, taille, couleur) pour l'appliquer instantanément sur un autre texte" },
+      { "id": "c", "label": "À effacer le texte sélectionné" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-03",
+    "category": "creation-de-contenu",
+    "difficulty": "debutant",
+    "text": "Qu'est-ce qu'un fichier au format .pdf ?",
+    "answers": [
+      { "id": "a", "label": "Un document modifiable uniquement sur tableur" },
+      { "id": "b", "label": "Un format de fichier universel qui fige la mise en page et les polices pour que le document s'affiche à l'identique sur tous les écrans et imprimantes" },
+      { "id": "c", "label": "Une image haute définition destinée aux professionnels du jeu vidéo" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-04",
+    "category": "creation-de-contenu",
+    "difficulty": "debutant",
+    "text": "Lorsque vous travaillez sur un document partagé en ligne (par exemple sur Google Docs ou OneDrive), comment enregistre-t-on ses modifications ?",
+    "answers": [
+      { "id": "a", "label": "Il faut cliquer frénétiquement sur un bouton \"Enregistrer\" toutes les 2 minutes" },
+      { "id": "b", "label": "Les modifications sont sauvegardées automatiquement en temps réel sur le Cloud à chaque frappe de touche" },
+      { "id": "c", "label": "Le document s'enregistre uniquement lorsqu'on ferme le navigateur" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-05",
+    "category": "creation-de-contenu",
+    "difficulty": "debutant",
+    "text": "Quel type de logiciel devez-vous utiliser pour créer un diaporama de présentation visuelle ?",
+    "answers": [
+      { "id": "a", "label": "Un logiciel de PAO" },
+      { "id": "b", "label": "Un logiciel de présentation (ex : PowerPoint, Canva, Keynote)" },
+      { "id": "c", "label": "Un gestionnaire de base de données" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-06",
+    "category": "creation-de-contenu",
+    "difficulty": "debutant",
+    "text": "Que signifie l'action d'aligner un texte en mode \"Justifié\" ?",
+    "answers": [
+      { "id": "a", "label": "Aligner tout le texte le long de la marge de gauche uniquement" },
+      { "id": "b", "label": "Répartir le texte de manière homogène pour qu'il s'aligne parfaitement sur les marges gauche ET droite" },
+      { "id": "c", "label": "Centrer le texte au milieu de la feuille" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-07",
+    "category": "creation-de-contenu",
+    "difficulty": "debutant",
+    "text": "Si vous trouvez une image magnifique sur Google Images, avez-vous le droit de l'utiliser librement pour l'afficher sur le site internet public de votre entreprise ?",
+    "answers": [
+      { "id": "a", "label": "Oui, tout ce qui est accessible sur Internet est gratuit et libre de droits" },
+      { "id": "b", "label": "Non, par défaut une œuvre appartient à son auteur et est protégée par le droit d'auteur, il faut vérifier sa licence d'utilisation" },
+      { "id": "c", "label": "Oui, à condition de modifier légèrement les couleurs de l'image" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-08",
+    "category": "creation-de-contenu",
+    "difficulty": "debutant",
+    "text": "Quel format de fichier est le standard universel pour compresser et diffuser de la musique ou des fichiers audio légers ?",
+    "answers": [
+      { "id": "a", "label": ".mp3" },
+      { "id": "b", "label": ".avi" },
+      { "id": "c", "label": ".html" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "creation-09",
+    "category": "creation-de-contenu",
+    "difficulty": "debutant",
+    "text": "Dans un outil comme Canva ou PowerPoint, qu'est-ce qu'un \"Gabarit\" (ou Template) ?",
+    "answers": [
+      { "id": "a", "label": "Un outil pour mesurer la taille de l'écran en centimètres" },
+      { "id": "b", "label": "Un modèle visuel pré-conçu avec des polices et des couleurs harmonisées, prêt à être personnalisé avec son propre contenu" },
+      { "id": "c", "label": "Un virus publicitaire" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-10",
+    "category": "creation-de-contenu",
+    "difficulty": "debutant",
+    "text": "Quelle extension correspond à un document créé avec le tableur Microsoft Excel ?",
+    "answers": [
+      { "id": "a", "label": ".xlsx" },
+      { "id": "b", "label": ".docx" },
+      { "id": "c", "label": ".pptx" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "creation-11",
+    "category": "creation-de-contenu",
+    "difficulty": "debutant",
+    "text": "Dans un traitement de texte, quelle est l'utilité d'appliquer des styles de titres prédéfinis (Titre 1, Titre 2) au lieu de simplement grossir le texte à la main ?",
+    "answers": [
+      { "id": "a", "label": "Cela permet de générer automatiquement une table des matières (sommaire) structurée et cliquable" },
+      { "id": "b", "label": "Cela accélère la vitesse d'impression du document" },
+      { "id": "c", "label": "Cela change la langue du dictionnaire automatique" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "creation-12",
+    "category": "creation-de-contenu",
+    "difficulty": "debutant",
+    "text": "Quel format vidéo est aujourd'hui le plus universel et compatible avec la quasi-totalité des smartphones, téléviseurs et navigateurs web ?",
+    "answers": [
+      { "id": "a", "label": ".mp4" },
+      { "id": "b", "label": ".wmv" },
+      { "id": "c", "label": ".mov" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "creation-13",
+    "category": "creation-de-contenu",
+    "difficulty": "debutant",
+    "text": "Qu'est-ce qu'un \"logiciel collaboratif en temps réel\" ?",
+    "answers": [
+      { "id": "a", "label": "Un logiciel qui fonctionne uniquement si l'ordinateur est à l'heure exacte" },
+      { "id": "b", "label": "Une application permettant à plusieurs utilisateurs situés à distance de modifier simultanément le même document et de voir les actions des autres en direct" },
+      { "id": "c", "label": "Un outil pour envoyer des fax numériques" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-14",
+    "category": "creation-de-contenu",
+    "difficulty": "debutant",
+    "text": "Que signifie faire une \"capture d'écran\" (Screenshot) ?",
+    "answers": [
+      { "id": "a", "label": "Prendre une photo physique de son écran avec son smartphone" },
+      { "id": "b", "label": "Enregistrer sous forme d'image numérique ce qui est affiché à l'instant T sur l'écran de l'appareil" },
+      { "id": "c", "label": "Verrouiller l'écran pour empêcher le piratage" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-15",
+    "category": "creation-de-contenu",
+    "difficulty": "debutant",
+    "text": "Quel composant textuel court permet de décrire une image pour les personnes malvoyantes ou lorsque l'image ne charge pas sur une page web ?",
+    "answers": [
+      { "id": "a", "label": "Le texte alternatif (Attribut Alt)" },
+      { "id": "b", "label": "La police d'écriture alternative" },
+      { "id": "c", "label": "Le titre cliquable" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "creation-16",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Quelle est la différence graphique fondamentale entre une image matricielle (Pixel) et une image vectorielle ?",
+    "answers": [
+      { "id": "a", "label": "L'image vectorielle perd toute sa qualité dès qu'on l'agrandit" },
+      { "id": "b", "label": "L'image vectorielle est composée de formules mathématiques géométriques, ce qui lui permet d'être agrandie à l'infini sans jamais perdre en netteté (pas de pixellisation)" },
+      { "id": "c", "label": "L'image matricielle ne peut pas afficher de couleurs" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-17",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Que signifie la mention \"CC-BY\" dans le cadre des licences Creative Commons ?",
+    "answers": [
+      { "id": "a", "label": "L'œuvre est strictement confidentielle et interdite au partage" },
+      { "id": "b", "label": "L'œuvre peut être partagée et modifiée librement, à la seule condition de citer obligatoirement le nom de l'auteur original" },
+      { "id": "c", "label": "L'œuvre est exclusivement réservée à une utilisation commerciale payante" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-18",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Lors de la modification d'un fichier audio ou vidéo, qu'est-ce qu'une modification dite \"non destructive\" ?",
+    "answers": [
+      { "id": "a", "label": "Une modification qui n'use pas les haut-parleurs de l'ordinateur" },
+      { "id": "b", "label": "Un système où le logiciel applique les effets de manière virtuelle sans modifier le fichier source original, permettant d'annuler ou d'ajuster les réglages à tout moment" },
+      { "id": "c", "label": "Une technique pour supprimer définitivement les silences d'un enregistrement" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-19",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce que le \"suivi des modifications\" (ou mode Suggestion) dans un outil de traitement de texte collaboratif ?",
+    "answers": [
+      { "id": "a", "label": "Une option pour vérifier les fautes de frappe de son clavier" },
+      { "id": "b", "label": "Une fonctionnalité qui affiche visuellement chaque ajout, suppression ou commentaire fait par un collaborateur, permettant à l'administrateur d'accepter ou de refuser les changements une par une" },
+      { "id": "c", "label": "Un historique des pannes de l'application" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-20",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Quel format d'image, moderne et open source, a été développé pour remplacer le JPEG et le PNG sur le web en offrant des images à la fois plus légères et de meilleure qualité ?",
+    "answers": [
+      { "id": "a", "label": ".webp" },
+      { "id": "b", "label": ".bmp" },
+      { "id": "c", "label": ".tiff" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "creation-21",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Dans un tableur, que permet de faire un \"Tableau Croisé Dynamique\" (TCD) ?",
+    "answers": [
+      { "id": "a", "label": "Colorier les lignes du tableau de manière esthétique et alternée" },
+      { "id": "b", "label": "Synthétiser, analyser et regrouper un grand volume de données brutes en quelques clics pour faire ressortir des tendances sans modifier la table initiale" },
+      { "id": "c", "label": "Fusionner deux fichiers Excel provenant d'ordinateurs différents" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-22",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Qu'indique la clause \"NC\" (Non-Commercial) sur une licence d'utilisation de contenu ?",
+    "answers": [
+      { "id": "a", "label": "Le contenu ne peut pas être partagé sur Internet" },
+      { "id": "b", "label": "L'utilisateur n'a pas le droit d'exploiter l'œuvre pour générer de l'argent ou en faire un usage commercial direct ou indirect" },
+      { "id": "c", "label": "Le contenu est réservé uniquement aux commerçants" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-23",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Quelle est la fonction principale d'un logiciel de PAO (Publication Assistée par Ordinateur) comme Adobe InDesign ou Affinity Publisher ?",
+    "answers": [
+      { "id": "a", "label": "Faire des calculs comptables automatisés" },
+      { "id": "b", "label": "Mettre en page des documents complexes destinés à l'impression ou à l'édition numérique (magazines, brochures, livres) avec un contrôle millimétré de la typographie et des blocs" },
+      { "id": "c", "label": "Monter des séquences vidéo complexes en haute définition" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-24",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce qu'une \"police de caractères de type Sans-Serif\" ?",
+    "answers": [
+      { "id": "a", "label": "Une police d'écriture qui n'a pas de lettres majuscules" },
+      { "id": "b", "label": "Une police d'écriture moderne sans empattements (lignes droites et épurées), fortement recommandée pour la lecture sur les écrans numériques" },
+      { "id": "c", "label": "Une police d'écriture manuscrite cursive" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-25",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce que le \"Détourage\" en retouche d'image ?",
+    "answers": [
+      { "id": "a", "label": "Tracer un cadre noir tout autour d'une photo pour l'isoler" },
+      { "id": "b", "label": "Isoler un sujet précis (un personnage, un produit) de son arrière-plan d'origine pour pouvoir le placer sur un autre fond" },
+      { "id": "c", "label": "Augmenter la netteté globale des visages" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-26",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Dans un outil d'édition en ligne, qu'est-ce que \"l'historique des versions\" d'un document ?",
+    "answers": [
+      { "id": "a", "label": "La liste des mises à jour logicielles de l'application" },
+      { "id": "b", "label": "Une fonction permettant de consulter les états passés du document à des dates précises et de restaurer une ancienne version en cas d'erreur ou de suppression accidentelle" },
+      { "id": "c", "label": "La liste des pays où le document a été ouvert" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-27",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Quel format est spécifiquement dédié aux images vectorielles sur le web pour permettre une intégration directe dans le code HTML ?",
+    "answers": [
+      { "id": "a", "label": ".svg" },
+      { "id": "b", "label": ".tiff" },
+      { "id": "c", "label": ".psd" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "creation-28",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Que se passe-t-il si vous intégrez une image en mode colorimétrique \"CMJN\" (CMYK) sur un site internet destiné à être vu uniquement sur écran ?",
+    "answers": [
+      { "id": "a", "label": "L'image refuse catégoriquement de s'afficher" },
+      { "id": "b", "label": "Les couleurs risquent d'apparaître ternes, faussées ou fluo car les écrans utilisent exclusivement le mode RVB (RGB)" },
+      { "id": "c", "label": "L'image fait planter le navigateur du visiteur" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-29",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Quelle est la fonction d'un compresseur dynamique dans le traitement d'une piste audio (pour un podcast par exemple) ?",
+    "answers": [
+      { "id": "a", "label": "Rendre la voix deux fois plus aiguë" },
+      { "id": "b", "label": "Réduire l'écart de volume entre les sons les plus forts et les sons les plus faibles pour rendre l'écoute plus homogène et agréable" },
+      { "id": "c", "label": "Accélérer le débit de parole du locuteur" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-30",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Dans un outil collaboratif, que signifie attribuer des droits d'accès en mode \"Lecteur seul\" (Viewer) à un collaborateur ?",
+    "answers": [
+      { "id": "a", "label": "Il peut modifier le texte mais pas supprimer les images" },
+      { "id": "b", "label": "Il peut uniquement ouvrir et lire le document, sans aucune possibilité d'y apporter des modifications, d'écrire ou de supprimer du contenu" },
+      { "id": "c", "label": "Il doit obligatoirement lire le document à haute voix via son micro" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-31",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce qu'une œuvre entrée dans le \"Domaine Public\" ?",
+    "answers": [
+      { "id": "a", "label": "Une œuvre appartenant exclusivement à l'État" },
+      { "id": "b", "label": "Une œuvre dont les droits patrimoniaux d'auteur ont expiré (généralement 70 ans après la mort de l'auteur en Europe), permettant à quiconque de l'utiliser, la modifier et la diffuser librement et gratuitement" },
+      { "id": "c", "label": "Une œuvre qui ne peut être lue que dans les bibliothèques publiques" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-32",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Lors du montage d'une vidéo, qu'est-ce que le processus de \"Dérushage\" ?",
+    "answers": [
+      { "id": "a", "label": "L'exportation finale de la vidéo sur YouTube" },
+      { "id": "b", "label": "L'étape préliminaire consistant à visionner l'intégralité des vidéos brutes filmées pour sélectionner les meilleures prises et éliminer les ratés avant de commencer le montage" },
+      { "id": "c", "label": "Le nettoyage de l'objectif de la caméra" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-33",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "À quoi sert l'utilisation de la \"Grille de mise en page\" (Grid System) en design graphique ?",
+    "answers": [
+      { "id": "a", "label": "À compter le nombre d'images présentes dans le document" },
+      { "id": "b", "label": "À structurer l'espace visuel à l'aide de lignes de repères verticales et horizontales afin d'aligner parfaitement les éléments et de créer une harmonie visuelle proportionnée" },
+      { "id": "c", "label": "À chiffrer le document pour l'impression" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-34",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Dans l'édition de texte, qu'est-ce qu'une \"faute d'inattention\" appelée veuve ou orpheline ?",
+    "answers": [
+      { "id": "a", "label": "Une ligne de texte isolée en haut ou en bas d'une page, coupée du reste de son paragraphe d'origine pour des raisons de mauvaise mise en page automatique" },
+      { "id": "b", "label": "Un mot écrit dans la mauvaise langue par erreur" },
+      { "id": "c", "label": "Une lettre manquante à la fin d'une phrase" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "creation-35",
+    "category": "creation-de-contenu",
+    "difficulty": "intermediaire",
+    "text": "Quel format de fichier compressé sans perte (Lossless) est privilégié par les professionnels du son pour archiver des enregistrements musicaux de haute qualité ?",
+    "answers": [
+      { "id": "a", "label": ".wav (ou .flac)" },
+      { "id": "b", "label": ".mp3" },
+      { "id": "c", "label": ".wma" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "creation-36",
+    "category": "creation-de-contenu",
+    "difficulty": "avance",
+    "text": "Qu'est-ce que le \"Code-Temporel\" (Timecode) utilisé de façon standard dans l'édition vidéo professionnelle ?",
+    "answers": [
+      { "id": "a", "label": "Une montre connectée portée par le monteur vidéo" },
+      { "id": "b", "label": "Un identifiant numérique unique attribué à chaque image d'une vidéo sous la forme Heures:Minutes:Secondes:Images permettant une synchronisation et un montage d'une précision absolue" },
+      { "id": "c", "label": "Le temps restant avant la fin de la période d'essai du logiciel" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-37",
+    "category": "creation-de-contenu",
+    "difficulty": "avance",
+    "text": "En traitement d'image numérique, qu'est-ce que la \"Profondeur de bits\" (Bit Depth) d'un fichier (ex : image 8 bits vs 16 bits) ?",
+    "answers": [
+      { "id": "a", "label": "La vitesse à laquelle l'image s'affiche sur un écran de smartphone" },
+      { "id": "b", "label": "Le nombre de nuances de couleurs distinctes qu'un pixel peut stocker pour chaque canal colorimétrique, déterminant la finesse des dégradés et la richesse des données exploitables en retouche" },
+      { "id": "c", "label": "La taille physique en centimètres de l'image imprimée" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-38",
+    "category": "creation-de-contenu",
+    "difficulty": "avance",
+    "text": "Quel type de licence Creative Commons est désigné par le sigle \"ND\" (NoDerivatives) ?",
+    "answers": [
+      { "id": "a", "label": "L'utilisateur n'a pas le droit de diffuser l'œuvre en dehors de son pays d'origine" },
+      { "id": "b", "label": "L'utilisateur peut partager l'œuvre originale mais a l'interdiction stricte de la modifier, de la transformer ou de l'intégrer dans une œuvre composite" },
+      { "id": "c", "label": "L'œuvre doit obligatoirement être distribuée de manière payante" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-39",
+    "category": "creation-de-contenu",
+    "difficulty": "avance",
+    "text": "Dans un logiciel de montage vidéo avancé, à quoi sert l'utilisation de fichiers \"Proxies\" (fichiers de doublure) ?",
+    "answers": [
+      { "id": "a", "label": "À masquer le titre de la vidéo aux yeux du grand public avant sa sortie" },
+      { "id": "b", "label": "À générer des copies légères et basse résolution des fichiers vidéos originaux très lourds (ex: 4K/8K) pour permettre un montage fluide sur l'ordinateur, les fichiers originaux étant réappliqués automatiquement lors de l'exportation finale" },
+      { "id": "c", "label": "À traduire automatiquement les voix des acteurs en anglais" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-40",
+    "category": "creation-de-contenu",
+    "difficulty": "avance",
+    "text": "Quelle est la spécificité technique d'un format de fichier photo \"RAW\" par rapport au format standard JPEG ?",
+    "answers": [
+      { "id": "a", "label": "Le fichier RAW est déjà retouché automatiquement par l'appareil pour être parfait" },
+      { "id": "b", "label": "Le fichier RAW contient l'intégralité des données brutes capturées par le capteur optique de l'appareil sans aucune compression destructive ni traitement de couleur, offrant une latitude de correction infinie en post-production" },
+      { "id": "c", "label": "Le fichier RAW est dix fois plus léger qu'un JPEG" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-41",
+    "category": "creation-de-contenu",
+    "difficulty": "avance",
+    "text": "Qu'est-ce que le crénage (ou Kerning) en typographie avancée ?",
+    "answers": [
+      { "id": "a", "label": "L'action de changer la couleur d'une lettre sur deux" },
+      { "id": "b", "label": "L'ajustement de l'espace optique entre deux lettres spécifiques pour compenser les vides visuels disgracieux créés par leurs formes particulières (ex : la rencontre entre un 'A' et un 'V')" },
+      { "id": "c", "label": "La traduction d'un texte d'une langue ancienne à une langue moderne" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-42",
+    "category": "creation-de-contenu",
+    "difficulty": "avance",
+    "text": "Lors de l'animation d'éléments graphiques en Motion Design, que permet de configurer l'outil d'interpolation des clés d'animation appelé \"Bézier\" (ou courbes d'accélération) ?",
+    "answers": [
+      { "id": "a", "label": "Le nombre d'images par seconde de la vidéo" },
+      { "id": "b", "label": "Le rythme, la fluidité et les variations de vitesse du mouvement (accélérations, décélérations) entre deux positions pour éviter un rendu mécanique rigide et linéaire" },
+      { "id": "c", "label": "Le chiffrement de la séquence d'images" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-43",
+    "category": "creation-de-contenu",
+    "difficulty": "avance",
+    "text": "Dans le cadre de la gestion des versions d'un code source ou d'un projet de contenu complexe, qu'est-ce qu'une opération de \"Merge\" (Fusion) sous un système comme Git ?",
+    "answers": [
+      { "id": "a", "label": "Supprimer définitivement l'ensemble de l'historique du projet pour repartir à zéro" },
+      { "id": "b", "label": "Combiner l'historique de développement et les modifications de deux branches de travail distinctes et parallèles au sein d'une branche commune principale" },
+      { "id": "c", "label": "Envoyer le projet par e-mail à tous les clients" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-44",
+    "category": "creation-de-contenu",
+    "difficulty": "avance",
+    "text": "Qu'est-ce qu'un \"Artefact de compression\" visible sur une image ou une vidéo numérique ?",
+    "answers": [
+      { "id": "a", "label": "Une option artistique pour donner un style rétro à sa création" },
+      { "id": "b", "label": "Une distorsion ou anomalie visuelle (blocs de pixels, flous étranges, vagues de couleurs) causée par un algorithme de compression trop agressif ayant détruit trop de données pour réduire le poids du fichier" },
+      { "id": "c", "label": "Un fichier secret caché à l'intérieur du document" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-45",
+    "category": "creation-de-contenu",
+    "difficulty": "avance",
+    "text": "Quelle est la fonction première d'une table de correspondance des couleurs appelée \"LUT\" (Look-Up Table) en étalonnage vidéo ou photo ?",
+    "answers": [
+      { "id": "a", "label": "Compter le nombre de couleurs uniques présentes dans une image" },
+      { "id": "b", "label": "Appliquer une matrice mathématique de conversion de couleurs pour transformer l'aspect visuel global d'une séquence afin de lui donner une identité esthétique ou cinématographique précise" },
+      { "id": "c", "label": "Réduire la résolution de la vidéo pour les écrans de smartphones" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-46",
+    "category": "creation-de-contenu",
+    "difficulty": "avance",
+    "text": "Que garantit la clause \"SA\" (ShareAlike / Partage dans les mêmes conditions) dans une licence Creative Commons ?",
+    "answers": [
+      { "id": "a", "label": "L'utilisateur est obligé de partager l'œuvre uniquement sur les réseaux sociaux américains" },
+      { "id": "b", "label": "Si l'utilisateur modifie ou s'inspire de l'œuvre originale pour créer une nouvelle œuvre dérivée, il est dans l'obligation légale de distribuer sa nouvelle création sous la même licence exacte ou une licence similaire" },
+      { "id": "c", "label": "L'œuvre ne peut être partagée qu'avec un maximum de 5 personnes à la fois" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-47",
+    "category": "creation-de-contenu",
+    "difficulty": "avance",
+    "text": "En typographie numérique, quelle est la spécificité technique majeure d'une police de caractères dite \"Variable Font\" (Police variable) ?",
+    "answers": [
+      { "id": "a", "label": "Elle change de police d'écriture de manière aléatoire toutes les dix lignes" },
+      { "id": "b", "label": "Elle intègre au sein d'un seul et unique fichier léger une infinité de déclinaisons de styles (graisses, inclinaisons, largeurs) ajustables précisément via des curseurs de réglages numériques" },
+      { "id": "c", "label": "Elle ne fonctionne que sur les sites internet écrits en HTML5" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-48",
+    "category": "creation-de-contenu",
+    "difficulty": "avance",
+    "text": "Quelle est la différence technique entre l'incrustation vidéo par \"Chromakey\" (Fond vert) et le détourage par \"Rotoscopie\" ?",
+    "answers": [
+      { "id": "a", "label": "La rotoscopie nécessite obligatoirement l'utilisation d'une lumière infrarouge" },
+      { "id": "b", "label": "Le Chromakey isole le sujet en supprimant automatiquement une couleur unie spécifique par calcul logiciel, tandis que la rotoscopie consiste à détourer manuellement, image par image, les contours d'un sujet en mouvement" },
+      { "id": "c", "label": "Le Chromakey ne fonctionne pas si la caméra bouge" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-49",
+    "category": "creation-de-contenu",
+    "difficulty": "avance",
+    "text": "Dans un tableur avancé, quel comportement technique adopte une référence dite \"Absolue\" (notée avec des symboles dollars, ex: $A$1) lorsqu'on étire une formule de calcul vers le bas ?",
+    "answers": [
+      { "id": "a", "label": "La formule s'efface automatiquement pour éviter une erreur de calcul" },
+      { "id": "b", "label": "La référence reste strictement bloquée et figée sur la cellule spécifiée (A1), sans s'incrémenter ni se décaler lors de la duplication de la cellule" },
+      { "id": "c", "label": "La cellule se convertit automatiquement en monnaie Dollars américaine" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "creation-50",
+    "category": "creation-de-contenu",
+    "difficulty": "avance",
+    "text": "Qu'est-ce que le processus de \"Transcodage\" dans la gestion des fichiers multimédias professionnels ?",
+    "answers": [
+      { "id": "a", "label": "Modifier le scénario d'un film à l'aide d'une intelligence artificielle algorithmique" },
+      { "id": "b", "label": "Convertir directement un fichier multimédia (audio ou vidéo) d'un codec ou format d'encodage vers un autre afin de garantir sa compatibilité, d'optimiser son poids ou d'adapter son format à une diffusion spécifique" },
+      { "id": "c", "label": "Nettoyer la piste audio d'une vidéo pour y supprimer les bruits parasites extérieurs" }
+    ],
+    "correctId": "b",
+    "points": 10
+  }
+]

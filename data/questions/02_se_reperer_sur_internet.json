@@ -1,0 +1,652 @@
+[
+  {
+    "id": "internet-01",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "debutant",
+    "text": "Dans une barre d'adresse de navigateur, que signifie la présence d'un petit cadenas fermé juste à côté de l'URL ?",
+    "answers": [
+      { "id": "a", "label": "Le site appartient à une banque" },
+      { "id": "b", "label": "La connexion entre votre appareil et le site est chiffrée et sécurisée (HTTPS)" },
+      { "id": "c", "label": "Le site est interdit aux mineurs" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-02",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "debutant",
+    "text": "Parmi les propositions suivantes, laquelle est un exemple de navigateur web ?",
+    "answers": [
+      { "id": "a", "label": "Google France" },
+      { "id": "b", "label": "Windows 11" },
+      { "id": "c", "label": "Mozilla Firefox" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "internet-03",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "debutant",
+    "text": "Qu'est-ce qu'un \"moteur de recherche\" ?",
+    "answers": [
+      { "id": "a", "label": "Un site web permettant de trouver des ressources en ligne à partir de mots-clés" },
+      { "id": "b", "label": "Un composant physique qui accélère la vitesse d'Internet" },
+      { "id": "c", "label": "Un logiciel pour envoyer des e-mails" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "internet-04",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "debutant",
+    "text": "Dans l'adresse web \"www.education.gouv.fr\", quelle partie constitue l'extension de domaine (ou TLD) ?",
+    "answers": [
+      { "id": "a", "label": "www." },
+      { "id": "b", "label": ".fr" },
+      { "id": "c", "label": "education" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-05",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "debutant",
+    "text": "Qu'est-ce qu'un \"lien hypertexte\" (ou lien) sur une page web ?",
+    "answers": [
+      { "id": "a", "label": "Un élément cliquable (texte ou image) qui redirige vers une autre page ou un autre site" },
+      { "id": "b", "label": "Un virus publicitaire très rapide" },
+      { "id": "c", "label": "Le câble qui relie la box internet à l'ordinateur" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "internet-06",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "debutant",
+    "text": "Quelle action permet d'enregistrer l'adresse d'un site web pour y revenir plus tard sans avoir à la retaper ?",
+    "answers": [
+      { "id": "a", "label": "Faire une capture d'écran" },
+      { "id": "b", "label": "Éteindre la box internet" },
+      { "id": "c", "label": "Ajouter le site aux \"Favoris\" (ou \"Marque-pages\") du navigateur" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "internet-07",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "debutant",
+    "text": "Qu'est-ce que \"l'historique de navigation\" ?",
+    "answers": [
+      { "id": "a", "label": "La liste des ordinateurs que vous avez achetés dans votre vie" },
+      { "id": "b", "label": "Une option pour accélérer le téléchargement des vidéos" },
+      { "id": "c", "label": "Le registre de toutes les pages web que vous avez visitées sur cet appareil" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "internet-08",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "debutant",
+    "text": "Si un site affiche une page d'erreur indiquant \"Erreur 404\", qu'est-ce que cela signifie ?",
+    "answers": [
+      { "id": "a", "label": "La page demandée n'existe pas ou plus à cette adresse" },
+      { "id": "b", "label": "Votre ordinateur a surchauffé" },
+      { "id": "c", "label": "Le site est payant" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "internet-09",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "debutant",
+    "text": "Quelle est la fonction principale de la \"navigation privée\" ?",
+    "answers": [
+      { "id": "a", "label": "Rendre vos actions totalement invisibles pour votre fournisseur d'accès ou votre employeur" },
+      { "id": "b", "label": "Ne pas enregistrer l'historique, les cookies et les données de formulaires sur la machine locale après la fermeture de la session" },
+      { "id": "c", "label": "Naviguer deux fois plus vite sur les sites gouvernementaux" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-10",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "debutant",
+    "text": "Lorsque vous téléchargez un fichier depuis Internet, dans quel dossier de votre ordinateur va-t-il par défaut ?",
+    "answers": [
+      { "id": "a", "label": "Documents" },
+      { "id": "b", "label": "Bureau" },
+      { "id": "c", "label": "Téléchargements (Downloads)" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "internet-11",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "debutant",
+    "text": "Quel symbole sépare le nom de l'utilisateur du nom de domaine dans une adresse e-mail ?",
+    "answers": [
+      { "id": "a", "label": "Le dièse (#)" },
+      { "id": "b", "label": "Le slash (/)" },
+      { "id": "c", "label": "L'arobase (@)" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "internet-12",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "debutant",
+    "text": "Qu'est-ce qu'un \"bandeau de cookies\" qui apparaît à l'entrée d'un site web ?",
+    "answers": [
+      { "id": "a", "label": "Une publicité pour une marque de biscuits" },
+      { "id": "b", "label": "Une obligation légale vous demandant d'accepter ou de refuser le suivi de vos données de navigation à des fins statistiques ou publicitaires" },
+      { "id": "c", "label": "Un formulaire d'inscription obligatoire" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-13",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "debutant",
+    "text": "Quel est le moyen le plus sûr de se rendre sur le site officiel de sa banque ?",
+    "answers": [
+      { "id": "a", "label": "Cliquer sur le lien reçu dans un SMS d'alerte" },
+      { "id": "b", "label": "Taper directement l'adresse officielle connue dans la barre d'adresse ou utiliser son application officielle dédiée" },
+      { "id": "c", "label": "Chercher \"Banque\" sur un forum de discussion et cliquer sur le premier lien proposé" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-14",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "debutant",
+    "text": "Que se passe-t-il si vous cliquez sur le bouton \"Actualiser\" (flèche en boucle) de votre navigateur ?",
+    "answers": [
+      { "id": "a", "label": "Le navigateur télécharge la version la plus récente de la page web actuelle auprès du serveur" },
+      { "id": "b", "label": "Le site change de langue automatiquement" },
+      { "id": "c", "label": "Le site s'efface de votre historique" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "internet-15",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "debutant",
+    "text": "Parmi les adresses suivantes, laquelle est une URL correctement structurée pour un site internet ?",
+    "answers": [
+      { "id": "a", "label": "http://www.mon-site.com" },
+      { "id": "b", "label": "www.mon-site@com" },
+      { "id": "c", "label": "http:\\www.mon-site.com" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "internet-16",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Quelle est la différence fondamentale entre Internet et le Web (World Wide Web) ?",
+    "answers": [
+      { "id": "a", "label": "C'est exactement la même chose, ce sont deux synonymes parfaits" },
+      { "id": "b", "label": "Internet est le réseau physique mondial d'ordinateurs connectés ; le Web est l'un des services qui fonctionne sur ce réseau (via les pages HTML)" },
+      { "id": "c", "label": "Le Web est filaire alors qu'Internet passe uniquement par les satellites" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-17",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Pour affiner une recherche sur Google et trouver l'expression exacte \"voiture électrique bleue\" sans que les mots soient séparés, quel opérateur faut-il utiliser ?",
+    "answers": [
+      { "id": "a", "label": "Mettre l'expression entre guillemets : \"voiture électrique bleue\"" },
+      { "id": "b", "label": "Mettre un hashtag devant chaque mot : #voiture #électrique #bleue" },
+      { "id": "c", "label": "Écrire toute la requête en majuscules" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "internet-18",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Que signifie l'acronyme URL ?",
+    "answers": [
+      { "id": "a", "label": "Universal Resource Locator (Localisateur universel de ressource)" },
+      { "id": "b", "label": "United Network Language" },
+      { "id": "c", "label": "User Recovery Link" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "internet-19",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Comment fonctionne un \"moteur de recherche alternatif\" axé sur la vie privée comme DuckDuckGo ou Qwant ?",
+    "answers": [
+      { "id": "a", "label": "Ils bloquent l'accès à Internet aux personnes non inscrites" },
+      { "id": "b", "label": "Ils n'enregistrent pas votre historique de recherche et ne vous ciblent pas avec des publicités basées sur vos données personnelles" },
+      { "id": "c", "label": "Ils n'affichent que des sites internet d'actualités positives" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-20",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce que le cache d'un navigateur internet ?",
+    "answers": [
+      { "id": "a", "label": "Un espace secret pour stocker ses mots de passe personnels" },
+      { "id": "b", "label": "Un espace de stockage temporaire où le navigateur garde des copies d'éléments des sites visités (images, logos) pour accélérer les visites futures" },
+      { "id": "c", "label": "Un outil pour masquer son adresse IP" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-21",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Si vous souhaitez exclure un mot de votre recherche web (par exemple chercher des recettes de gâteau mais sans chocolat), quel opérateur utilisez-vous sur la plupart des moteurs ?",
+    "answers": [
+      { "id": "a", "label": "Le signe moins juste avant le mot : gâteau -chocolat" },
+      { "id": "b", "label": "Le mot clé NO : gâteau NO chocolat" },
+      { "id": "c", "label": "Un point d'interrogation : gâteau ?chocolat" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "internet-22",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce que le protocole \"FTP\" (File Transfer Protocol) ?",
+    "answers": [
+      { "id": "a", "label": "Un protocole pour regarder des vidéos en streaming haute définition" },
+      { "id": "b", "label": "Un protocole réseau standard utilisé pour transférer des fichiers entre un ordinateur local et un serveur distant sur Internet" },
+      { "id": "c", "label": "Une option de sécurité pour bloquer les e-mails publicitaires" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-23",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce qu'une extension de navigateur (ou add-on) ?",
+    "answers": [
+      { "id": "a", "label": "Un câble pour rallonger la portée de sa box" },
+      { "id": "b", "label": "Un petit programme optionnel installé au sein du navigateur pour lui ajouter des fonctionnalités (ex : bloqueur de pub, traducteur)" },
+      { "id": "c", "label": "Une mise à jour obligatoire payante" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-24",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "À quoi sert l'adresse IP d'un appareil connecté à Internet ?",
+    "answers": [
+      { "id": "a", "label": "À mesurer la quantité d'électricité consommée par la machine" },
+      { "id": "b", "label": "À identifier de manière unique cet appareil sur le réseau afin qu'il puisse envoyer et recevoir des paquets de données" },
+      { "id": "c", "label": "À stocker les favoris sur le Cloud" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-25",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Quel danger représente l'accès à ses comptes bancaires depuis un réseau Wi-Fi public ouvert (sans mot de passe, dans un café ou une gare) ?",
+    "answers": [
+      { "id": "a", "label": "La batterie du téléphone va se vider instantanément" },
+      { "id": "b", "label": "Les données en transit peuvent être interceptées ou écoutées par un tiers malveillant connecté au même réseau ouvert" },
+      { "id": "c", "label": "Le Wi-Fi public détruit l'historique de l'appareil" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-26",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Quelle est la principale caractéristique d'un flux RSS ?",
+    "answers": [
+      { "id": "a", "label": "Un format de fichier vidéo très lourd" },
+      { "id": "b", "label": "Un système permettant de s'abonner aux nouveautés d'un site web pour recevoir les mises à jour en temps réel sans avoir à le visiter manuellement" },
+      { "id": "c", "label": "Un protocole de chiffrement des données de carte bancaire" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-27",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Dans une démarche d'évaluation de l'information en ligne, qu'est-ce que le principe de \"croisement des sources\" ?",
+    "answers": [
+      { "id": "a", "label": "Lire deux fois le même article sur le même site internet" },
+      { "id": "b", "label": "Vérifier si une même information est rapportée par plusieurs médias ou auteurs indépendants les uns des autres pour valider sa véracité" },
+      { "id": "c", "label": "Partager l'information sur deux réseaux sociaux différents" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-28",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Que signifie l'acronyme FAI ?",
+    "answers": [
+      { "id": "a", "label": "Fournisseur d'Accès à Internet" },
+      { "id": "b", "label": "Fichier d'Analyse Informatique" },
+      { "id": "c", "label": "Format d'Image Interactif" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "internet-29",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Quelle est l'utilité d'utiliser le mode \"Affichage Lecture\" présent sur certains navigateurs récents ?",
+    "answers": [
+      { "id": "a", "label": "Traduire automatiquement le site en anglais" },
+      { "id": "b", "label": "Épurer la page web en supprimant la publicité, les menus complexes et les scripts visuels pour ne garder que le texte de l'article et ses illustrations principales" },
+      { "id": "c", "label": "Augmenter la luminosité maximale de l'écran" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-30",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce qu'un nom de domaine de premier niveau national (ccTLD) ?",
+    "answers": [
+      { "id": "a", "label": "Un nom de domaine réservé aux entreprises de plus de 500 salariés" },
+      { "id": "b", "label": "Une extension de deux lettres réservée à un pays ou un territoire dépendant (ex : .fr, .ca, .be)" },
+      { "id": "c", "label": "L'adresse IP de la box principale du pays" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-31",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Que se passe-t-il lorsque votre navigateur rencontre un certificat de sécurité \"périmé\" ou \"invalide\" en arrivant sur un site ?",
+    "answers": [
+      { "id": "a", "label": "L'ordinateur s'éteint pour se protéger" },
+      { "id": "b", "label": "Le navigateur affiche un message d'avertissement critique et bloque l'accès direct par sécurité car l'identité du site ne peut être certifiée" },
+      { "id": "c", "label": "Le navigateur corrige le certificat tout seul en tâche de fond" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-32",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Parmi ces comportements, lequel indique une potentielle tentative de désinformation sur un site d'actualités ?",
+    "answers": [
+      { "id": "a", "label": "La présence de sources citées et de liens vers des rapports officiels" },
+      { "id": "b", "label": "Un titre sensationnaliste (\"Putaclic\"), l'absence de nom d'auteur identifiable et des fautes d'orthographe grossières dans le corps du texte" },
+      { "id": "c", "label": "La mise à jour régulière de la date de publication de l'article" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-33",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "À quoi sert l'outil \"Inspecteur Web\" (ou Outils de développement) intégré aux navigateurs modernes (F12) ?",
+    "answers": [
+      { "id": "a", "label": "À pirater des sites gouvernementaux à distance" },
+      { "id": "b", "label": "À visualiser le code source (HTML/CSS), analyser les requêtes réseau et déboguer l'affichage en temps réel d'une page web" },
+      { "id": "c", "label": "À augmenter le débit de téléchargement de sa ligne fibre" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-34",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce qu'un \"Intranet\" ?",
+    "answers": [
+      { "id": "a", "label": "Un réseau internet qui fonctionne uniquement à l'intérieur d'un avion" },
+      { "id": "b", "label": "Un réseau informatique privé, interne à une entité (entreprise, université) et accessible uniquement à ses membres autorisés" },
+      { "id": "c", "label": "L'ancien nom d'Internet dans les années 1980" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-35",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "intermediaire",
+    "text": "Que signifie l'expression \"Le Web Profond\" (Deep Web) ?",
+    "answers": [
+      { "id": "a", "label": "La partie d'Internet qui se trouve physiquement sous l'océan via les câbles sous-marins" },
+      { "id": "b", "label": "L'ensemble des pages web qui ne sont pas indexées par les moteurs de recherche traditionnels (ex : vos e-mails, vos comptes bancaires sécurisés, des bases de données privées)" },
+      { "id": "c", "label": "Un réseau de sites illégaux accessible uniquement par mot de passe payant" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-36",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "avance",
+    "text": "Quel est le rôle exact du système DNS (Domain Name System) sur Internet ?",
+    "answers": [
+      { "id": "a", "label": "Protéger le réseau contre les attaques par déni de service (DDoS)" },
+      { "id": "b", "label": "Traduire les noms de domaine textuels lisibles (ex : wikipedia.org) en adresses IP numériques compréhensibles par les machines (ex : 91.198.174.192)" },
+      { "id": "c", "label": "Compresser les paquets de données vidéo lors de leur routage" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-37",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "avance",
+    "text": "Quelle est la différence majeure entre une adresse IPv4 et une adresse IPv6 ?",
+    "answers": [
+      { "id": "a", "label": "IPv6 est payante alors qu'IPv4 est gratuite" },
+      { "id": "b", "label": "IPv4 est codée sur 32 bits (environ 4 milliards d'adresses), tandis qu'IPv6 est codée sur 128 bits, offrant un volume d'adresses quasi illimité pour faire face à la pénurie d'adresses globales" },
+      { "id": "c", "label": "IPv6 ne fonctionne qu'avec la fibre optique" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-38",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "avance",
+    "text": "Qu'est-ce qu'un \"Proxy\" dans l'architecture d'un réseau internet ?",
+    "answers": [
+      { "id": "a", "label": "Un protocole d'accélération d'affichage 3D" },
+      { "id": "b", "label": "Un serveur intermédiaire qui agit comme écran entre un utilisateur et le reste d'Internet, permettant de filtrer le trafic, de mettre en cache des données ou d'anonymiser la requête locale" },
+      { "id": "c", "label": "Un type de câble réseau renforcé" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-39",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "avance",
+    "text": "Comment fonctionne techniquement une attaque par empoisonnement du cache DNS (DNS Spoofing) ?",
+    "answers": [
+      { "id": "a", "label": "Le pirate coupe physiquement les câbles réseau de l'infrastructure" },
+      { "id": "b", "label": "Le pirate introduit de fausses informations dans les serveurs DNS de sorte que lorsqu'un utilisateur tape une URL légitime, il est redirigé à son insu vers un serveur frauduleux géré par le pirate" },
+      { "id": "c", "label": "Le pirate surcharge la mémoire vive de la box de l'utilisateur avec des cookies publicitaires" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-40",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "avance",
+    "text": "Que signifie l'en-tête HTTP \"User-Agent\" envoyé par votre navigateur à chaque serveur web visité ?",
+    "answers": [
+      { "id": "a", "label": "Le nom du propriétaire de l'abonnement internet" },
+      { "id": "b", "label": "Une chaîne de caractères identifiant de manière précise le type de navigateur, sa version, et le système d'exploitation utilisé par le visiteur" },
+      { "id": "c", "label": "Un code d'autorisation militaire chiffré" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-41",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "avance",
+    "text": "Quel protocole de routage sécurisé permet d'établir une connexion chiffrée de bout en bout appelée \"tunnel\", masquant votre adresse IP réelle et votre trafic auprès de votre propre FAI ?",
+    "answers": [
+      { "id": "a", "label": "Le protocole FTP" },
+      { "id": "b", "label": "Le VPN (Virtual Private Network)" },
+      { "id": "c", "label": "Le protocole SMTP" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-42",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "avance",
+    "text": "Dans l'architecture du Web, quelle est la fonction principale d'un fichier \"robots.txt\" placé à la racine d'un site internet ?",
+    "answers": [
+      { "id": "a", "label": "Bloquer les virus informatiques agressifs" },
+      { "id": "b", "label": "Donner des instructions aux robots d'indexation des moteurs de recherche (comme Googlebot) sur les répertoires qu'ils ont le droit ou l'interdiction d'explorer" },
+      { "id": "c", "label": "Stocker le code JavaScript des animations graphiques" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-43",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "avance",
+    "text": "Qu'est-ce que le protocole \"BGP\" (Border Gateway Protocol) sur l'Internet mondial ?",
+    "answers": [
+      { "id": "a", "label": "Un système de gestion des adresses e-mail d'entreprises" },
+      { "id": "b", "label": "Le protocole de routage dynamique qui permet aux grands réseaux autonomes composant Internet d'échanger des informations sur les routes disponibles pour acheminer les paquets de données" },
+      { "id": "c", "label": "Un logiciel antivirus professionnel" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-44",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "avance",
+    "text": "Quelle est la différence technique entre les requêtes HTTP de type \"GET\" et de type \"POST\" ?",
+    "answers": [
+      { "id": "a", "label": "GET est sécurisée alors que POST ne l'est pas" },
+      { "id": "b", "label": "GET demande des données à une ressource spécifiée (les paramètres apparaissent souvent dans l'URL), tandis que POST envoie des données au serveur pour qu'elles soient traitées dans le corps de la requête (ex : un formulaire de paiement)" },
+      { "id": "c", "label": "GET fonctionne uniquement pour le texte et POST pour les images" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-45",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "avance",
+    "text": "Qu'est-ce que l'ICANN (Internet Corporation for Assigned Names and Numbers) ?",
+    "answers": [
+      { "id": "a", "label": "Un groupe de pirates internationaux très recherchés" },
+      { "id": "b", "label": "L'autorité internationale à but non lucratif chargée de coordonner les systèmes d'identificateurs uniques d'Internet, notamment la gestion des adresses IP et l'attribution des extensions de noms de domaine racine" },
+      { "id": "c", "label": "Le syndicat européen des fournisseurs d'accès internet" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-46",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "avance",
+    "text": "Quel code d'état HTTP renvoie un serveur web pour indiquer qu'une ressource est protégée et que l'utilisateur n'a pas les droits d'accès requis (Accès Refusé) ?",
+    "answers": [
+      { "id": "a", "label": "HTTP 200 Okay" },
+      { "id": "b", "label": "HTTP 403 Forbidden" },
+      { "id": "c", "label": "HTTP 500 Internal Server Error" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-47",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "avance",
+    "text": "Comment se définit le concept de \"Neutralité du Net\" ?",
+    "answers": [
+      { "id": "a", "label": "L'obligation pour chaque citoyen d'avoir un avis neutre sur les technologies numériques" },
+      { "id": "b", "label": "Le principe fondateur garantissant que les opérateurs réseau doivent traiter tous les flux de données de manière égale, sans discrimination, blocage ou ralentissement en fonction du contenu, de l'expéditeur ou du destinataire" },
+      { "id": "c", "label": "L'interdiction d'utiliser des images sur les sites d'actualités" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-48",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "avance",
+    "text": "Quelle est l'utilité technique du protocole d'extension \"DNSSEC\" ?",
+    "answers": [
+      { "id": "a", "label": "Accélérer la vitesse de résolution des noms de domaine par dix" },
+      { "id": "b", "label": "Sécuriser les échanges DNS en y ajoutant des signatures cryptographiques afin de certifier l'authenticité de la réponse et d'empêcher le piratage par empoisonnement de cache" },
+      { "id": "c", "label": "Rendre les sites internet complètement invisibles aux moteurs de recherche" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-49",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "avance",
+    "text": "Dans le développement web, à quoi correspond l'architecture d'API de type \"REST\" (REpresentational State Transfer) ?",
+    "answers": [
+      { "id": "a", "label": "Un logiciel de mise en veille des serveurs informatiques la nuit" },
+      { "id": "b", "label": "Un style d'architecture logicielle définissant un ensemble de contraintes de conception utilisant les verbes HTTP standards pour permettre à deux applications distantes de s'échanger des données de façon standardisée" },
+      { "id": "c", "label": "Un protocole de sécurisation des écrans tactiles" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "internet-50",
+    "category": "se-reperer-sur-internet",
+    "difficulty": "avance",
+    "text": "Qu'est-ce que le réseau \"Tor\" (The Onion Router) et comment assure-t-il l'anonymat technique de ses utilisateurs ?",
+    "answers": [
+      { "id": "a", "label": "Un système de câbles en cuivre torsadés très résistants" },
+      { "id": "b", "label": "Un réseau superposé décentralisé qui fait rebondir le trafic à travers plusieurs nœuds de routage chiffrés (couches d'oignon) à travers le monde, rendant l'analyse de trafic et l'identification de l'adresse IP source extrêmement difficiles" },
+      { "id": "c", "label": "Un outil grand public permettant de télécharger des logiciels piratés sans connexion internet" }
+    ],
+    "correctId": "b",
+    "points": 10
+  }
+]

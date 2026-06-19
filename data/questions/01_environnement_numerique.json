@@ -1,0 +1,652 @@
+[
+  {
+    "id": "env-num-01",
+    "category": "environnement-numerique",
+    "difficulty": "debutant",
+    "text": "Qu'est-ce qu'un système d'exploitation ?",
+    "answers": [
+      { "id": "a", "label": "Le programme principal qui gère le matériel et les autres logiciels" },
+      { "id": "b", "label": "Un logiciel de montage vidéo" },
+      { "id": "c", "label": "Une pièce physique à l'intérieur de l'ordinateur" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-02",
+    "category": "environnement-numerique",
+    "difficulty": "debutant",
+    "text": "Quelle est l'utilité principale de la mémoire vive (RAM) ?",
+    "answers": [
+      { "id": "a", "label": "Stocker vos photos et vidéos de manière permanente" },
+      { "id": "b", "label": "Stocker temporairement les données des programmes en cours d'exécution" },
+      { "id": "c", "label": "Protéger l'ordinateur contre la surchauffe" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-03",
+    "category": "environnement-numerique",
+    "difficulty": "debutant",
+    "text": "Quel raccourci clavier universel permet de copier un élément sélectionné ?",
+    "answers": [
+      { "id": "a", "label": "Ctrl + V (ou Cmd + V)" },
+      { "id": "b", "label": "Ctrl + X (ou Cmd + X)" },
+      { "id": "c", "label": "Ctrl + C (ou Cmd + C)" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "env-num-04",
+    "category": "environnement-numerique",
+    "difficulty": "debutant",
+    "text": "Quelle extension de fichier indique généralement un document texte simple, sans mise en forme ?",
+    "answers": [
+      { "id": "a", "label": ".docx" },
+      { "id": "b", "label": ".txt" },
+      { "id": "c", "label": ".pdf" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-05",
+    "category": "environnement-numerique",
+    "difficulty": "debutant",
+    "text": "Qu'est-ce qu'un périphérique d'entrée ?",
+    "answers": [
+      { "id": "a", "label": "Un outil qui envoie des informations à l'ordinateur (ex. : un clavier)" },
+      { "id": "b", "label": "Un outil qui reçoit des informations de l'ordinateur (ex. : un écran)" },
+      { "id": "c", "label": "Un câble d'alimentation" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-06",
+    "category": "environnement-numerique",
+    "difficulty": "debutant",
+    "text": "Où vont les fichiers juste après avoir été supprimés de votre espace de stockage principal ?",
+    "answers": [
+      { "id": "a", "label": "Ils sont définitivement détruits instantanément" },
+      { "id": "b", "label": "Dans la Corbeille" },
+      { "id": "c", "label": "Sur Internet" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-07",
+    "category": "environnement-numerique",
+    "difficulty": "debutant",
+    "text": "Quelle action permet de fermer proprement une application plantée sous Windows ?",
+    "answers": [
+      { "id": "a", "label": "Débrancher la prise de courant" },
+      { "id": "b", "label": "Ouvrir le Gestionnaire des tâches (Ctrl + Alt + Suppr) et cliquer sur \"Fin de tâche\"" },
+      { "id": "c", "label": "Appuyer frénétiquement sur la barre d'espace" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-08",
+    "category": "environnement-numerique",
+    "difficulty": "debutant",
+    "text": "Que signifie l'acronyme CPU ?",
+    "answers": [
+      { "id": "a", "label": "Central Processing Unit (Le processeur)" },
+      { "id": "b", "label": "Computer Power Utility" },
+      { "id": "c", "label": "Cable Protection Universal" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-09",
+    "category": "environnement-numerique",
+    "difficulty": "debutant",
+    "text": "Pour libérer de l'espace de stockage rapidement, quelle action est la plus efficace ?",
+    "answers": [
+      { "id": "a", "label": "Changer le fond d'écran" },
+      { "id": "b", "label": "Nettoyer l'écran avec un chiffon adapté" },
+      { "id": "c", "label": "Supprimer des applications lourdes ou de vieilles vidéos inutilisées" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "env-num-10",
+    "category": "environnement-numerique",
+    "difficulty": "debutant",
+    "text": "Quelle connectique est aujourd'hui la plus universelle pour recharger et transférer des données sur les appareils récents ?",
+    "answers": [
+      { "id": "a", "label": "Le port VGA" },
+      { "id": "b", "label": "Le port USB-C" },
+      { "id": "c", "label": "Le port Péritel" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-11",
+    "category": "environnement-numerique",
+    "difficulty": "debutant",
+    "text": "Quel logiciel est un exemple de système d'exploitation mobile ?",
+    "answers": [
+      { "id": "a", "label": "iOS" },
+      { "id": "b", "label": "Google Chrome" },
+      { "id": "c", "label": "Microsoft Excel" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-12",
+    "category": "environnement-numerique",
+    "difficulty": "debutant",
+    "text": "Que se passe-t-il si vous éteignez votre ordinateur sans enregistrer votre document en cours ?",
+    "answers": [
+      { "id": "a", "label": "Les modifications non enregistrées sont perdues (sauf option de récupération automatique)" },
+      { "id": "b", "label": "Le document est automatiquement imprimé" },
+      { "id": "c", "label": "Le fichier s'envoie par email" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-13",
+    "category": "environnement-numerique",
+    "difficulty": "debutant",
+    "text": "Quel composant sert à stocker vos fichiers (photos, logiciels) de façon permanente, même l'appareil éteint ?",
+    "answers": [
+      { "id": "a", "label": "Le processeur" },
+      { "id": "b", "label": "Le disque dur ou SSD" },
+      { "id": "c", "label": "La carte son" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-14",
+    "category": "environnement-numerique",
+    "difficulty": "debutant",
+    "text": "Qu'indique l'apparition d'un petit point rouge ou d'une notification à côté de l'icône des paramètres de votre appareil ?",
+    "answers": [
+      { "id": "a", "label": "Une mise à jour du système ou d'une application est disponible" },
+      { "id": "b", "label": "L'appareil va exploser" },
+      { "id": "c", "label": "Votre espace de stockage est totalement vide" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-15",
+    "category": "environnement-numerique",
+    "difficulty": "debutant",
+    "text": "Quelle est la fonction principale d'un logiciel de traitement de texte ?",
+    "answers": [
+      { "id": "a", "label": "Calculer des formules mathématiques complexes" },
+      { "id": "b", "label": "Retoucher des images professionnelles" },
+      { "id": "c", "label": "Rédiger, mettre en page et modifier des documents textuels (courriers, rapports)" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "env-num-16",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Quelle est la différence majeure entre un disque dur classique (HDD) et un disque SSD ?",
+    "answers": [
+      { "id": "a", "label": "Le HDD est beaucoup plus rapide que le SSD" },
+      { "id": "b", "label": "Le SSD ne peut stocker que du texte" },
+      { "id": "c", "label": "Le SSD n'a pas de pièces mécaniques en mouvement, ce qui le rend beaucoup plus rapide et résistant" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "env-num-17",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Quel raccourci permet de basculer rapidement d'une fenêtre ouverte à une autre sous Windows et Linux ?",
+    "answers": [
+      { "id": "a", "label": "Alt + Tab" },
+      { "id": "b", "label": "Ctrl + P" },
+      { "id": "c", "label": "Windows + L" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-18",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce qu'un pilote informatique (ou driver) ?",
+    "answers": [
+      { "id": "a", "label": "Le constructeur de l'ordinateur" },
+      { "id": "b", "label": "Un programme qui permet au système d'exploitation de reconnaître et d'utiliser un composant matériel (ex: une carte graphique)" },
+      { "id": "c", "label": "Une clé d'activation payante" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-19",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Quelle extension correspond à un fichier d'installation de logiciel sous l'environnement macOS ?",
+    "answers": [
+      { "id": "a", "label": ".dmg" },
+      { "id": "b", "label": ".exe" },
+      { "id": "c", "label": ".apk" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-20",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Que signifie \"compresser\" un dossier (créer un fichier .zip) ?",
+    "answers": [
+      { "id": "a", "label": "Masquer le dossier pour que personne ne le voie" },
+      { "id": "b", "label": "Convertir tous les fichiers en images" },
+      { "id": "c", "label": "Réduire la taille globale des fichiers en éliminant les redondances algorithmiques pour faciliter leur envoi" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "env-num-21",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce que le \"Cloud Computing\" (l'informatique en nuage) ?",
+    "answers": [
+      { "id": "a", "label": "L'utilisation de serveurs distants via Internet pour stocker, gérer et traiter des données au lieu du disque local" },
+      { "id": "b", "label": "Une technologie pour améliorer l'écran de l'ordinateur" },
+      { "id": "c", "label": "Un réseau accessible uniquement par temps pluvieux" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-22",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce que le \"64 bits\" par rapport au \"32 bits\" pour un processeur ou un système d'exploitation ?",
+    "answers": [
+      { "id": "a", "label": "L'affichage d'une palette de 64 couleurs au lieu de 32" },
+      { "id": "b", "label": "La capacité à traiter de plus grands volumes de données et à gérer plus de 4 Go de mémoire RAM" },
+      { "id": "c", "label": "Une vitesse de connexion Internet doublée" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-23",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Quelle manipulation logicielle permet de redonner de la vélocité à un disque dur classique (HDD) dont les fragments de fichiers sont éparpillés ?",
+    "answers": [
+      { "id": "a", "label": "Une mise à jour du navigateur web" },
+      { "id": "b", "label": "Un formatage complet" },
+      { "id": "c", "label": "Une défragmentation" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "env-num-24",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Quel type de logiciel est distribué sous une licence \"Open Source\" ?",
+    "answers": [
+      { "id": "a", "label": "Un logiciel strictement secret appartenant à l'armée" },
+      { "id": "b", "label": "Un logiciel utilisable uniquement pendant une période d'essai de 30 jours" },
+      { "id": "c", "label": "Un logiciel dont le code source est public, modifiable et améliorable par n'importe qui" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "env-num-25",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Comment appelle-t-on le programme de base, ancré dans une puce de la carte mère, qui s'exécute en premier lors de l'allumage pour tester le matériel ?",
+    "answers": [
+      { "id": "a", "label": "Le pare-feu" },
+      { "id": "b", "label": "Le BIOS (ou UEFI)" },
+      { "id": "c", "label": "Le noyau système" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-26",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce qu'une \"extension de fichier\" (les lettres après le point) ?",
+    "answers": [
+      { "id": "a", "label": "Le nom du créateur du document" },
+      { "id": "b", "label": "Un suffixe indiquant au système d'exploitation quel type de logiciel utiliser pour ouvrir le fichier" },
+      { "id": "c", "label": "Un code secret pour chiffrer le document" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-27",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Quel outil système permet de voir en temps réel l'utilisation des ressources matérielles (pourcentage de CPU, RAM, Disque sollicités) ?",
+    "answers": [
+      { "id": "a", "label": "Le Gestionnaire des tâches (ou Moniteur d'activité sur Mac)" },
+      { "id": "b", "label": "Le panneau de configuration esthétique" },
+      { "id": "c", "label": "L'explorateur de fichiers" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-28",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Quelle est la fonction première d'une carte graphique (GPU) ?",
+    "answers": [
+      { "id": "a", "label": "Générer et accélérer le calcul des images destinées à être affichées sur l'écran" },
+      { "id": "b", "label": "Stocker les données textuelles à long terme" },
+      { "id": "c", "label": "Connecter l'ordinateur aux réseaux Wi-Fi" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-29",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Qu'est-ce qu'un \"raccourci\" (ou lien symbolique) sur un bureau d'ordinateur ?",
+    "answers": [
+      { "id": "a", "label": "Un fichier contenant l'intégralité du logiciel dupliqué" },
+      { "id": "b", "label": "Une commande pour accélérer la vitesse de l'appareil" },
+      { "id": "c", "label": "Un petit fichier pointant vers l'emplacement réel d'un élément (dossier ou application)" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "env-num-30",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Que se passe-t-il si deux fichiers portant exactement le même nom sont placés dans le même dossier de destination ?",
+    "answers": [
+      { "id": "a", "label": "Ils fusionnent automatiquement pour créer un nouveau document hybride" },
+      { "id": "b", "label": "L'ordinateur redémarre instantanément" },
+      { "id": "c", "label": "Le système d'exploitation demande si l'on souhaite remplacer le fichier existant ou renommer le nouveau venu" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "env-num-31",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Quel est le rôle principal d'une suite bureautique ?",
+    "answers": [
+      { "id": "a", "label": "Gérer l'allumage des périphériques externes" },
+      { "id": "b", "label": "Nettoyer la base de données du disque dur" },
+      { "id": "c", "label": "Regrouper un ensemble d'outils logiciels destinés à la création de documents, de feuilles de calcul et de présentations" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "env-num-32",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Sur une clé USB formatée en format FAT32, quelle limitation technique majeure rencontre-t-on ?",
+    "answers": [
+      { "id": "a", "label": "Impossible d'y stocker plus de 10 fichiers" },
+      { "id": "b", "label": "Impossible d'y copier un fichier unique pesant plus de 4 Go" },
+      { "id": "c", "label": "La clé ne fonctionne pas sur les ports USB-C" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-33",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Quel format de fichier compressé est une alternative libre et open source au format .zip ou .rar ?",
+    "answers": [
+      { "id": "a", "label": ".7z (ou .tar.gz)" },
+      { "id": "b", "label": ".exe" },
+      { "id": "c", "label": ".docx" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-34",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "Que signifie faire une \"image système\" (Ghost / Sauvegarde système) ?",
+    "answers": [
+      { "id": "a", "label": "Créer une copie conforme et exacte à un instant T de l'intégralité de votre disque dur (système, logiciels et fichiers inclus)" },
+      { "id": "b", "label": "Prendre en photo l'écran physique de sa machine" },
+      { "id": "c", "label": "Modifier le thème visuel pour le rendre plus sombre" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-35",
+    "category": "environnement-numerique",
+    "difficulty": "intermediaire",
+    "text": "À quoi correspond la mémoire \"Cache\" d'un processeur ?",
+    "answers": [
+      { "id": "a", "label": "Une mémoire ultra-rapide intégrée au CPU stockant les instructions les plus fréquemment utilisées" },
+      { "id": "b", "label": "Une zone secrète pour cacher des données privées" },
+      { "id": "c", "label": "L'espace de stockage restant sur le Cloud" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-36",
+    "category": "environnement-numerique",
+    "difficulty": "avance",
+    "text": "Qu'est-ce qu'un système de fichiers (File System) comme NTFS ou ext4 ?",
+    "answers": [
+      { "id": "a", "label": "Une application pour dessiner des arborescences de dossiers" },
+      { "id": "b", "label": "Un protocole réseau de partage de documents" },
+      { "id": "c", "label": "La structure invisible dictant la manière dont les données sont nommées, stockées et organisées physiquement sur le disque" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "env-num-37",
+    "category": "environnement-numerique",
+    "difficulty": "avance",
+    "text": "En informatique, quelle est l'utilité première de la virtualisation (ex : utiliser VirtualBox ou VMware) ?",
+    "answers": [
+      { "id": "a", "label": "Faire tourner un ou plusieurs systèmes d'exploitation isolés (invités) au sein de son propre système d'exploitation actuel (hôte)" },
+      { "id": "b", "label": "Augmenter artificiellement la taille de l'écran physique" },
+      { "id": "c", "label": "Nettoyer physiquement la poussière à l'intérieur de l'unité centrale" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-38",
+    "category": "environnement-numerique",
+    "difficulty": "avance",
+    "text": "Qu'est-ce que le \"noyau\" (Kernel) d'un système d'exploitation informatique ?",
+    "answers": [
+      { "id": "a", "label": "L'interface graphique avec ses icônes et fenêtres" },
+      { "id": "b", "label": "Le composant central gérant les ressources matérielles et assurant la communication entre le matériel et le logiciel" },
+      { "id": "c", "label": "Le bouton d'alimentation physique" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-39",
+    "category": "environnement-numerique",
+    "difficulty": "avance",
+    "text": "Que se passe-t-il lors d'un phénomène de \"Throttling\" thermique sur un ordinateur ?",
+    "answers": [
+      { "id": "a", "label": "L'ordinateur augmente sa vitesse de calcul pour évacuer la chaleur" },
+      { "id": "b", "label": "L'écran s'éteint mais les calculs s'accélèrent" },
+      { "id": "c", "label": "Le processeur réduit volontairement sa fréquence de fonctionnement pour faire baisser sa température et éviter des dommages physiques" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "env-num-40",
+    "category": "environnement-numerique",
+    "difficulty": "avance",
+    "text": "Quelle est la différence fondamentale entre les architectures de processeurs x86/x64 et l'architecture ARM ?",
+    "answers": [
+      { "id": "a", "label": "L'architecture x86 est uniquement dédiée aux téléphones portables" },
+      { "id": "b", "label": "ARM est une marque de mémoire vive" },
+      { "id": "c", "label": "ARM utilise un jeu d'instructions réduit (RISC) optimisé pour l'efficacité énergétique, tandis que x86 (CISC) privilégie la puissance brute au détriment de la consommation" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "env-num-41",
+    "category": "environnement-numerique",
+    "difficulty": "avance",
+    "text": "Qu'est-ce qu'une variable d'environnement dans un système d'exploitation ?",
+    "answers": [
+      { "id": "a", "label": "Un capteur mesurant la température ambiante de la pièce" },
+      { "id": "b", "label": "Une valeur dynamique stockée par le système, accessible par les programmes, définissant des paramètres de configuration (ex : le chemin d'accès aux fichiers exécutables)" },
+      { "id": "c", "label": "Un outil pour nettoyer la corbeille automatiquement" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-42",
+    "category": "environnement-numerique",
+    "difficulty": "avance",
+    "text": "Que permet de faire la commande \"chmod\" dans un environnement basé sur Unix (Linux/macOS) ?",
+    "answers": [
+      { "id": "a", "label": "Modifier les permissions d'accès (lecture, écriture, exécution) d'un fichier ou d'un répertoire pour différents profils utilisateurs" },
+      { "id": "b", "label": "Redémarrer l'interface graphique du système" },
+      { "id": "c", "label": "Vérifier l'état de santé thermique du disque dur" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-43",
+    "category": "environnement-numerique",
+    "difficulty": "avance",
+    "text": "Dans le cadre de la gestion des fichiers, qu'est-ce qu'un lien physique (Hard Link) par rapport à un lien symbolique (Symlink) sous Linux/Unix ?",
+    "answers": [
+      { "id": "a", "label": "Le lien physique est simplement un raccourci visuel coloré" },
+      { "id": "b", "label": "Le lien physique pointe directement vers l'inode (l'adresse physique des données sur le disque), faisant de lui une copie d'accès identique qui survit même si le fichier d'origine est renommé ou déplacé" },
+      { "id": "c", "label": "Le lien physique nécessite un câble physique pour fonctionner" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-44",
+    "category": "environnement-numerique",
+    "difficulty": "avance",
+    "text": "Qu'indique un écran bleu de la mort (BSOD) sur le système d'exploitation Windows ?",
+    "answers": [
+      { "id": "a", "label": "Une erreur système fatale au niveau du noyau (Kernel), souvent causée par un pilote défectueux ou une panne matérielle (RAM/Hardware) impliquant un arrêt de sécurité immédiat" },
+      { "id": "b", "label": "Une mise à jour esthétique réussie" },
+      { "id": "c", "label": "Une tentative d'intrusion de piratage bloquée par le pare-feu" }
+    ],
+    "correctId": "a",
+    "points": 10
+  },
+  {
+    "id": "env-num-45",
+    "category": "environnement-numerique",
+    "difficulty": "avance",
+    "text": "Qu'est-ce que la technologie RAID 1 appliquée au stockage de données ?",
+    "answers": [
+      { "id": "a", "label": "Une technique pour compresser les vidéos en très haute définition" },
+      { "id": "b", "label": "Une configuration de stockage par effet miroir (Mirroring) dupliquant en temps réel les données sur deux disques durs pour assurer une tolérance totale à la panne de l'un d'eux" },
+      { "id": "c", "label": "Un protocole de sécurité Wi-Fi militaire" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-46",
+    "category": "environnement-numerique",
+    "difficulty": "avance",
+    "text": "Quel est l'avantage principal d'un système de fichiers doté de la fonctionnalité de \"Journalisation\" (Journaling) comme le NTFS ou ext4 ?",
+    "answers": [
+      { "id": "a", "label": "Il permet de rédiger un journal intime chiffré directement dans l'OS" },
+      { "id": "b", "label": "Il enregistre les modifications imminentes dans un journal dédié avant de les appliquer, limitant grandement le risque de corruption de données en cas de coupure de courant soudaine" },
+      { "id": "c", "label": "Il augmente la capacité de stockage globale du disque dur" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-47",
+    "category": "environnement-numerique",
+    "difficulty": "avance",
+    "text": "Quelle commande textuelle permet de lister les connexions réseau actives et les ports ouverts sur une machine locale (Windows/Linux) ?",
+    "answers": [
+      { "id": "a", "label": "ipconfig (ou ifconfig)" },
+      { "id": "b", "label": "chkdsk" },
+      { "id": "c", "label": "netstat" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "env-num-48",
+    "category": "environnement-numerique",
+    "difficulty": "avance",
+    "text": "Quelle est la fonction principale de l'hyperviseur de Type 1 (Bare Metal) par rapport à l'hyperviseur de Type 2 ?",
+    "answers": [
+      { "id": "a", "label": "Il est plus joli visuellement" },
+      { "id": "b", "label": "Il s'exécute directement sur le matériel physique de la machine sans nécessiter de système d'exploitation hôte préalable, maximisant les performances des machines virtuelles" },
+      { "id": "c", "label": "Il gère uniquement la vitesse de rotation des ventilateurs" }
+    ],
+    "correctId": "b",
+    "points": 10
+  },
+  {
+    "id": "env-num-49",
+    "category": "environnement-numerique",
+    "difficulty": "avance",
+    "text": "Qu'est-ce que le swap (ou espace d'échange) sur un système d'exploitation ?",
+    "answers": [
+      { "id": "a", "label": "L'échange de fichiers entre deux utilisateurs connectés en réseau" },
+      { "id": "b", "label": "Un type de processeur graphique amovible" },
+      { "id": "c", "label": "Une zone du disque dur ou du SSD utilisée par le système comme extension artificielle de la mémoire RAM lorsque celle-ci est saturée" }
+    ],
+    "correctId": "c",
+    "points": 10
+  },
+  {
+    "id": "env-num-50",
+    "category": "environnement-numerique",
+    "difficulty": "avance",
+    "text": "Qu'est-ce que le registre système sous Windows ?",
+    "answers": [
+      { "id": "a", "label": "Un carnet d'adresses pour les emails des utilisateurs" },
+      { "id": "b", "label": "Une base de données hiérarchique centralisée contenant les configurations, paramètres et options du système d'exploitation et des logiciels installés" },
+      { "id": "c", "label": "Un dossier contenant la liste de toutes les touches du clavier" }
+    ],
+    "correctId": "b",
+    "points": 10
+  }
+]

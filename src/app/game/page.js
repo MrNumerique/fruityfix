@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useGame } from "./context/GameContext";
 import { useRouter } from "next/navigation";
-import { STATE_LABELS } from "@/lib/constants";
+import QrScanner from "./components/QrScanner";
 
 const GamePage = () => {
   const { players, gameState } = useGame();
   const router = useRouter();
   const [currentPlayer, setCurrentPlayer] = useState(null);
+  const [question, setQuestion] = useState(null);
+  const [selected, setSelected] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     const stored = localStorage.getItem("fruityfix_player");
@@ -32,42 +35,98 @@ const GamePage = () => {
       });
   }, [router]);
 
-  const sorted = [...players].sort((a, b) => b.score - a.score);
+  const handleScan = useCallback((text) => {
+    const questionId = text.trim();
+    fetch("/api/questions")
+      .then((r) => r.json())
+      .then((questions) => {
+        const found = questions.find((q) => q.id === questionId);
+        if (!found) {
+          setError(`Question introuvable : "${questionId}"`);
+          return;
+        }
+        setQuestion(found);
+        setSelected(null);
+        setError(null);
+      });
+  }, []);
+
+  const handleAnswer = (answerId) => {
+    if (selected) return;
+    setSelected(answerId);
+  };
+
+  const handleRescan = () => {
+    setQuestion(null);
+    setSelected(null);
+    setError(null);
+  };
+
+  const getAnswerClass = (answerId) => {
+    if (!selected) return "bg-zinc-800 hover:bg-zinc-700 border border-zinc-700";
+    if (answerId === question.correctId) return "bg-green-800 border border-green-600";
+    if (answerId === selected) return "bg-red-900 border border-red-700";
+    return "bg-zinc-800 border border-zinc-700 opacity-40";
+  };
+
   const me = players.find((p) => p.id === currentPlayer?.id);
 
   return (
     <div className="w-full max-w-sm flex flex-col gap-6">
-      <p className="text-center text-zinc-400 text-sm">{STATE_LABELS[gameState]?.label ?? "…"}</p>
 
       {me && (
-        <div className="bg-zinc-800 rounded-2xl px-6 py-5 text-center">
-          <p className="text-zinc-400 text-xs uppercase tracking-widest mb-1">Mon score</p>
-          <p className="text-5xl font-bold">{me.score}</p>
-          <p className="text-zinc-500 text-sm mt-1">pts</p>
+        <div className="flex items-center justify-between bg-zinc-800 rounded-2xl px-5 py-4">
+          <span className="font-semibold text-lg">{me.name}</span>
+          <span className="font-mono text-2xl font-bold">
+            {me.score} <span className="text-sm text-zinc-400">pts</span>
+          </span>
         </div>
       )}
 
-      {players.length > 0 && (
-        <div className="flex flex-col gap-2">
-          <p className="text-xs font-semibold text-zinc-500 uppercase tracking-widest">Classement</p>
-          {sorted.map((player, index) => (
-            <div
-              key={player.id}
-              className={`flex items-center justify-between rounded-xl px-4 py-3 ${
-                player.id === currentPlayer?.id
-                  ? "bg-blue-900/50 border border-blue-700"
-                  : "bg-zinc-800"
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-zinc-500 text-sm w-4">{index + 1}</span>
-                <span className="font-medium">{player.name}</span>
-              </div>
-              <span className="font-mono text-sm text-zinc-300">{player.score} pts</span>
-            </div>
-          ))}
+      {gameState !== "playing" && (
+        <div className="text-center text-zinc-500 text-sm py-8">
+          En attente du démarrage de la partie…
         </div>
       )}
+
+      {gameState === "playing" && !question && (
+        <>
+          <QrScanner onScan={handleScan} />
+          {error && <p className="text-red-400 text-sm text-center">{error}</p>}
+        </>
+      )}
+
+      {gameState === "playing" && question && (
+        <>
+          <div className="bg-zinc-800 rounded-2xl px-5 py-6 text-center">
+            <p className="text-base font-medium leading-relaxed">{question.text}</p>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            {question.answers.map((answer) => (
+              <button
+                key={answer.id}
+                onClick={() => handleAnswer(answer.id)}
+                disabled={!!selected}
+                className={`w-full rounded-xl px-4 py-4 text-left text-sm font-medium transition-colors flex items-center gap-3 ${getAnswerClass(answer.id)}`}
+              >
+                <span className="uppercase text-zinc-400 font-mono w-4">{answer.id}</span>
+                <span>{answer.label}</span>
+              </button>
+            ))}
+          </div>
+
+          {selected && (
+            <button
+              onClick={handleRescan}
+              className="w-full py-3 rounded-xl bg-zinc-700 hover:bg-zinc-600 text-sm font-medium transition-colors text-center"
+            >
+              Scanner une autre case →
+            </button>
+          )}
+        </>
+      )}
+
     </div>
   );
 };

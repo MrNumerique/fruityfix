@@ -1,28 +1,25 @@
 {
   "players": [
     {
-      "id": "22b30f45-0df7-45b1-8da0-21e2906eb237",
-      "name": "test",
+      "id": "c4bbdd5a-d7d2-4a70-b21b-e28714fbebcc",
+      "name": "joueur 1",
       "score": 0,
-      "sessionToken": "6fc7133f-6933-41ab-8f45-c8be93a063f2"
+      "sessionToken": "3470e6cb-b4c5-4268-aa1d-80baa8975ce4"
     },
     {
-      "id": "99b37da5-9177-4008-b12a-f6e0ae0bae52",
-      "name": "prout",
-      "score": 0,
-      "sessionToken": null
+      "id": "6e9887e6-472f-44be-b3b6-8ba3691be558",
+      "name": "joueur 2",
+      "score": 0
     },
     {
-      "id": "c4b03a32-d252-4044-9e14-c642f63dbb25",
-      "name": "jean",
-      "score": 0,
-      "sessionToken": null
+      "id": "ee153f1b-19f6-4788-aa81-1de15519dfc1",
+      "name": "joueur 3",
+      "score": 0
     },
     {
-      "id": "c0042046-2b01-46fd-9b40-f0bd344ae3b6",
-      "name": "neige",
-      "score": 0,
-      "sessionToken": null
+      "id": "6debf59b-9f82-47b3-a169-37cc13d0eb1a",
+      "name": "joueur 4",
+      "score": 0
     }
   ],
   "gameState": "idle"
