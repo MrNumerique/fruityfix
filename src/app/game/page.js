@@ -1,17 +1,19 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { useGame } from "./context/GameContext";
 import { useRouter } from "next/navigation";
-import QrScanner from "./components/QrScanner";
 
 const GamePage = () => {
   const { players, gameState } = useGame();
   const router = useRouter();
   const [currentPlayer, setCurrentPlayer] = useState(null);
   const [question, setQuestion] = useState(null);
+  const [action, setAction] = useState(null);
   const [selected, setSelected] = useState(null);
-  const [error, setError] = useState(null);
+  const [answered, setAnswered] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem("fruityfix_player");
@@ -35,25 +37,54 @@ const GamePage = () => {
       });
   }, [router]);
 
-  const handleScan = useCallback((text) => {
-    const questionId = text.trim();
-    fetch("/api/questions")
+  const handleDrawQuestion = () => {
+    setLoading(true);
+    fetch("/api/game")
       .then((r) => r.json())
-      .then((questions) => {
-        const found = questions.find((q) => q.id === questionId);
-        if (!found) {
-          setError(`Question introuvable : "${questionId}"`);
+      .then((data) => {
+        const serverPlayer = data.players.find((p) => p.id === currentPlayer?.id);
+        if (!serverPlayer?.questionToken) {
+          setLoading(false);
           return;
         }
-        setQuestion(found);
-        setSelected(null);
-        setError(null);
+        return fetch("/api/questions")
+          .then((r) => r.json())
+          .then((questions) => {
+            const remaining = questions.filter((q) => !answered.includes(q.id));
+            if (remaining.length === 0) { setLoading(false); return; }
+            const picked = remaining[Math.floor(Math.random() * remaining.length)];
+            setQuestion(picked);
+            setSelected(null);
+            setLoading(false);
+          });
       });
-  }, []);
+  };
+
+  const handleDrawAction = () => {
+    setLoading(true);
+    fetch("/api/game")
+      .then((r) => r.json())
+      .then((data) => {
+        const serverPlayer = data.players.find((p) => p.id === currentPlayer?.id);
+        if (!serverPlayer?.actionToken) {
+          setLoading(false);
+          return;
+        }
+        return fetch("/api/actions")
+          .then((r) => r.json())
+          .then((actions) => {
+            const picked = actions[Math.floor(Math.random() * actions.length)];
+            setAction(picked);
+            setSubmitted(false);
+            setLoading(false);
+          });
+      });
+  };
 
   const handleAnswer = (answerId) => {
     if (selected) return;
     setSelected(answerId);
+    setAnswered((prev) => [...prev, question.id]);
 
     if (answerId === question.correctId && currentPlayer) {
       fetch("/api/score", {
@@ -62,12 +93,25 @@ const GamePage = () => {
         body: JSON.stringify({ playerId: currentPlayer.id, points: question.points }),
       });
     }
+
+    fetch("/api/question-token", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ playerId: currentPlayer.id, value: false }),
+    });
   };
 
-  const handleRescan = () => {
-    setQuestion(null);
-    setSelected(null);
-    setError(null);
+  const handleSubmitAction = () => {
+    fetch("/api/validations", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "submit",
+        playerId: currentPlayer.id,
+        actionId: action.id,
+        actionText: action.text,
+      }),
+    }).then(() => setSubmitted(true));
   };
 
   const getAnswerClass = (answerId) => {
@@ -97,11 +141,23 @@ const GamePage = () => {
         </div>
       )}
 
-      {gameState === "playing" && !question && (
-        <>
-          <QrScanner onScan={handleScan} />
-          {error && <p className="text-red-400 text-sm text-center">{error}</p>}
-        </>
+      {gameState === "playing" && !question && !action && (
+        <div className="flex flex-col items-center gap-4 py-8">
+          <button
+            onClick={handleDrawQuestion}
+            disabled={loading}
+            className="w-full px-6 py-4 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 rounded-2xl text-base font-semibold transition-colors"
+          >
+            {loading ? "Chargement…" : "Répondre à une question"}
+          </button>
+          <button
+            onClick={handleDrawAction}
+            disabled={loading}
+            className="w-full px-6 py-4 bg-purple-600 hover:bg-purple-500 disabled:opacity-50 rounded-2xl text-base font-semibold transition-colors"
+          >
+            {loading ? "Chargement…" : "Réaliser une action"}
+          </button>
+        </div>
       )}
 
       {gameState === "playing" && question && (
@@ -126,11 +182,39 @@ const GamePage = () => {
 
           {selected && (
             <button
-              onClick={handleRescan}
+              onClick={() => { window.location.href = "/"; }}
               className="w-full py-3 rounded-xl bg-zinc-700 hover:bg-zinc-600 text-sm font-medium transition-colors text-center"
             >
-              Scanner une autre case →
+              Retour à l&apos;accueil →
             </button>
+          )}
+        </>
+      )}
+
+      {gameState === "playing" && action && (
+        <>
+          <div className="bg-zinc-800 rounded-2xl px-5 py-6 text-center flex flex-col gap-2">
+            <p className="text-xs text-purple-400 uppercase tracking-widest font-semibold">Action à réaliser</p>
+            <p className="text-base font-medium leading-relaxed">{action.text}</p>
+          </div>
+
+          {!submitted ? (
+            <button
+              onClick={handleSubmitAction}
+              className="w-full py-4 rounded-2xl bg-purple-600 hover:bg-purple-500 text-base font-semibold transition-colors"
+            >
+              Action réalisée ✓
+            </button>
+          ) : (
+            <div className="flex flex-col items-center gap-3">
+              <p className="text-zinc-400 text-sm text-center">En attente de validation par l&apos;admin…</p>
+              <button
+                onClick={() => { window.location.href = "/"; }}
+                className="w-full py-3 rounded-xl bg-zinc-700 hover:bg-zinc-600 text-sm font-medium transition-colors text-center"
+              >
+                Retour à l&apos;accueil →
+              </button>
+            </div>
           )}
         </>
       )}

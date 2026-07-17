@@ -1,0 +1,17 @@
+[
+  {
+    "id": "action-email",
+    "text": "Envoie un email à la personne de ton choix en lui expliquant ce qu'est le phishing.",
+    "points": 20
+  },
+  {
+    "id": "action-mdp",
+    "text": "Montre à l'admin un mot de passe sécurisé que tu viens de créer (12 caractères min, majuscule, chiffre, symbole).",
+    "points": 20
+  },
+  {
+    "id": "action-wifi",
+    "text": "Retrouve le nom du réseau WiFi auquel tu es connecté et dis à l'admin s'il est sécurisé ou non.",
+    "points": 15
+  }
+]

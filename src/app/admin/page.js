@@ -28,10 +28,11 @@ const ConfirmModal = ({ title, description, confirmLabel, confirmClass, onConfir
 );
 
 const AdminPage = () => {
-  const { players, gameState, setGameState, addPlayer, updatePlayerScore, deletePlayer, resetGame } = useGame();
+  const { players, gameState, pendingValidations, setGameState, addPlayer, updatePlayerScore, deletePlayer, setQuestionToken, setActionToken, validateAction, rejectAction, resetGame } = useGame();
   const [newName, setNewName] = useState("");
   const [showResetModal, setShowResetModal] = useState(false);
   const [showTerminerModal, setShowTerminerModal] = useState(false);
+  const [validationPoints, setValidationPoints] = useState({});
 
   const handleConfirmReset = () => {
     resetGame();
@@ -157,6 +158,28 @@ const AdminPage = () => {
                   </button>
                 )}
 
+                <button
+                  onClick={() => setQuestionToken(player.id, !player.questionToken)}
+                  className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
+                    player.questionToken
+                      ? "bg-blue-700 hover:bg-blue-600 text-white"
+                      : "bg-zinc-700 hover:bg-zinc-600 text-zinc-400"
+                  }`}
+                >
+                  {player.questionToken ? "Q ✓" : "Q"}
+                </button>
+
+                <button
+                  onClick={() => setActionToken(player.id, !player.actionToken)}
+                  className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
+                    player.actionToken
+                      ? "bg-purple-700 hover:bg-purple-600 text-white"
+                      : "bg-zinc-700 hover:bg-zinc-600 text-zinc-400"
+                  }`}
+                >
+                  {player.actionToken ? "A ✓" : "A"}
+                </button>
+
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => updatePlayerScore(player.id, player.score - 1)}
@@ -199,6 +222,50 @@ const AdminPage = () => {
             </button>
           </form>
         </section>
+
+        {pendingValidations.length > 0 && (
+          <section>
+            <h2 className="text-xs font-semibold text-zinc-500 uppercase tracking-widest mb-3">Actions en attente</h2>
+            <div className="flex flex-col gap-3">
+              {pendingValidations.map((v) => {
+                const player = players.find((p) => p.id === v.playerId);
+                const pts = validationPoints[v.id] ?? v.points ?? 20;
+                return (
+                  <div key={v.id} className="bg-zinc-800 rounded-xl px-4 py-4 flex flex-col gap-3">
+                    <div>
+                      <p className="text-xs text-purple-400 font-semibold mb-1">{player?.name ?? "Joueur inconnu"}</p>
+                      <p className="text-sm text-zinc-300">{v.actionText}</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="number"
+                        min={0}
+                        value={pts}
+                        onChange={(e) => setValidationPoints((prev) => ({ ...prev, [v.id]: Number(e.target.value) }))}
+                        className="w-20 bg-zinc-700 rounded-lg px-3 py-1 text-sm font-mono text-center outline-none focus:ring-2 focus:ring-zinc-500"
+                      />
+                      <span className="text-xs text-zinc-500">pts</span>
+                      <div className="flex gap-2 ml-auto">
+                        <button
+                          onClick={() => rejectAction(v.id)}
+                          className="px-3 py-1 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-xs font-medium transition-colors text-zinc-400"
+                        >
+                          Rejeter
+                        </button>
+                        <button
+                          onClick={() => validateAction(v.id, v.playerId, pts)}
+                          className="px-3 py-1 rounded-lg bg-purple-700 hover:bg-purple-600 text-xs font-medium transition-colors"
+                        >
+                          Valider
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         <div className="flex flex-col gap-2 items-center">
           <a href="/admin/qrcodes" className="text-xs text-zinc-400 hover:text-white transition-colors text-center">

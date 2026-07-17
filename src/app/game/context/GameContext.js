@@ -6,7 +6,8 @@ const GameContext = createContext(null);
 
 export const GameProvider = ({ children }) => {
   const [players, setPlayers] = useState([]);
-  const [gameState, setGameState] = useState("idle"); // idle | playing | paused | over
+  const [gameState, setGameState] = useState("idle");
+  const [pendingValidations, setPendingValidations] = useState([]);
 
   useEffect(() => {
     fetch("/api/game")
@@ -14,6 +15,7 @@ export const GameProvider = ({ children }) => {
       .then((data) => {
         setPlayers(data.players ?? []);
         setGameState(data.gameState ?? "idle");
+        setPendingValidations(data.pendingValidations ?? []);
       });
   }, []);
 
@@ -48,9 +50,57 @@ export const GameProvider = ({ children }) => {
     save(next, gameState);
   };
 
+  const setQuestionToken = (id, value) => {
+    fetch("/api/question-token", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ playerId: id, value }),
+    }).then(() => {
+      setPlayers((prev) =>
+        prev.map((p) => (p.id === id ? { ...p, questionToken: value } : p))
+      );
+    });
+  };
+
+  const setActionToken = (id, value) => {
+    fetch("/api/action-token", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ playerId: id, value }),
+    }).then(() => {
+      setPlayers((prev) =>
+        prev.map((p) => (p.id === id ? { ...p, actionToken: value } : p))
+      );
+    });
+  };
+
+  const validateAction = (validationId, playerId, points) => {
+    fetch("/api/validations", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "validate", validationId, playerId, points }),
+    }).then(() => {
+      setPendingValidations((prev) => prev.filter((v) => v.id !== validationId));
+      setPlayers((prev) =>
+        prev.map((p) => (p.id === playerId ? { ...p, score: p.score + points } : p))
+      );
+    });
+  };
+
+  const rejectAction = (validationId) => {
+    fetch("/api/validations", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "reject", validationId }),
+    }).then(() => {
+      setPendingValidations((prev) => prev.filter((v) => v.id !== validationId));
+    });
+  };
+
   const resetGame = () => {
     setPlayers([]);
     setGameState("idle");
+    setPendingValidations([]);
     save([], "idle");
   };
 
@@ -59,10 +109,15 @@ export const GameProvider = ({ children }) => {
       value={{
         players,
         gameState,
+        pendingValidations,
         setGameState: handleSetGameState,
         addPlayer,
         updatePlayerScore,
         deletePlayer,
+        setQuestionToken,
+        setActionToken,
+        validateAction,
+        rejectAction,
         resetGame,
       }}
     >
