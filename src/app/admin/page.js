@@ -200,9 +200,14 @@ const AdminPage = () => {
           </form>
         </section>
 
-        <a href="/" className="text-xs text-zinc-600 hover:text-zinc-400 transition-colors text-center">
-          ← Retour à l&apos;accueil
-        </a>
+        <div className="flex flex-col gap-2 items-center">
+          <a href="/admin/qrcodes" className="text-xs text-zinc-400 hover:text-white transition-colors text-center">
+            QR Codes des questions →
+          </a>
+          <a href="/" className="text-xs text-zinc-600 hover:text-zinc-400 transition-colors text-center">
+            ← Retour à l&apos;accueil
+          </a>
+        </div>
       </main>
     </div>
   );

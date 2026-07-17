@@ -54,6 +54,14 @@ const GamePage = () => {
   const handleAnswer = (answerId) => {
     if (selected) return;
     setSelected(answerId);
+
+    if (answerId === question.correctId && currentPlayer) {
+      fetch("/api/score", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ playerId: currentPlayer.id, points: question.points }),
+      });
+    }
   };
 
   const handleRescan = () => {
