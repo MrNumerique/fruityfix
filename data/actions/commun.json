@@ -1,0 +1,191 @@
+[
+  {
+    "id": "com-deb-01",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Ouvrez Internet et tapez le mot \"Recette crêpes\". Cliquez sur le premier site de cuisine et enfin cliquez sur la flèche \"Retour\" pour revenir à la page des résultats de recherche.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-02",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Ajouter un site en favoris et le réouvrir par les favoris.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-03",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Revenir à la page précédente.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-04",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Aller sur Google.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-05",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Aller sur un site web.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-06",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Écrire un nouvel e-mail, ajouter un destinataire, un objet, un message textuel et l'envoyer.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-07",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Aller dans le dossier \"Spam\" ou \"Indésirables\" de votre boîte mail et le vider entièrement.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-08",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Envoyer un email à soi-même.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-09",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Reconnaître un message suspect ou une arnaque.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-10",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Désinstaller une application.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-11",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Installer une application.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-12",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Se connecter au WiFi.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-13",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Activer le Bluetooth.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-14",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Envoyer une image à quelqu'un.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-15",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Faire un copier-coller d'un fichier.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-16",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Créer un dossier.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-17",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Rechercher une image parmi de nombreux fichiers.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-18",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Aller sur un réseau social.",
+    "points": 15
+  },
+  {
+    "id": "com-deb-19",
+    "category": "commun",
+    "difficulty": "debutant",
+    "text": "Créer un compte sur un réseau social avec un e-mail.",
+    "points": 15
+  },
+  {
+    "id": "com-int-01",
+    "category": "commun",
+    "difficulty": "intermediaire",
+    "text": "Ouvrir une fenêtre privée.",
+    "points": 25
+  },
+  {
+    "id": "com-int-02",
+    "category": "commun",
+    "difficulty": "intermediaire",
+    "text": "Ouvrir l'historique de navigation.",
+    "points": 25
+  },
+  {
+    "id": "com-int-03",
+    "category": "commun",
+    "difficulty": "intermediaire",
+    "text": "Recopier une URL.",
+    "points": 25
+  },
+  {
+    "id": "com-int-04",
+    "category": "commun",
+    "difficulty": "intermediaire",
+    "text": "Créer un nouvel e-mail qui se termine par @gmail.com.",
+    "points": 25
+  },
+  {
+    "id": "com-int-05",
+    "category": "commun",
+    "difficulty": "intermediaire",
+    "text": "Changer un format dans un autre format (PDF en PNG).",
+    "points": 25
+  },
+  {
+    "id": "com-int-06",
+    "category": "commun",
+    "difficulty": "intermediaire",
+    "text": "Scanner une feuille avec un motif ou une image dessus.",
+    "points": 25
+  },
+  {
+    "id": "com-int-07",
+    "category": "commun",
+    "difficulty": "intermediaire",
+    "text": "Imprimer une image ou un texte.",
+    "points": 25
+  },
+  {
+    "id": "com-int-08",
+    "category": "commun",
+    "difficulty": "intermediaire",
+    "text": "Savoir repérer, identifier et faire 3 différents caractères numériques.",
+    "points": 25
+  }
+]

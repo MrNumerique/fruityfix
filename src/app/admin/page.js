@@ -28,11 +28,12 @@ const ConfirmModal = ({ title, description, confirmLabel, confirmClass, onConfir
 );
 
 const AdminPage = () => {
-  const { players, gameState, pendingValidations, setGameState, addPlayer, updatePlayerScore, deletePlayer, setQuestionToken, setActionToken, validateAction, rejectAction, resetGame } = useGame();
+  const { players, gameState, pendingValidations, dragonParticipants, setGameState, addPlayer, updatePlayerScore, deletePlayer, setPlayerDifficulty, setPlayerActionCategory, setQuestionToken, setActionToken, validateAction, rejectAction, joinDragon, resolveDragon, resetGame } = useGame();
   const [newName, setNewName] = useState("");
   const [showResetModal, setShowResetModal] = useState(false);
   const [showTerminerModal, setShowTerminerModal] = useState(false);
   const [validationPoints, setValidationPoints] = useState({});
+  const [dragonPointsLost, setDragonPointsLost] = useState(10);
 
   const handleConfirmReset = () => {
     resetGame();
@@ -112,8 +113,15 @@ const AdminPage = () => {
               Pause
             </button>
             <button
+              onClick={() => setGameState("dragon")}
+              disabled={gameState !== "playing"}
+              className="px-4 py-2 rounded-lg bg-red-700 hover:bg-red-600 disabled:opacity-30 disabled:cursor-not-allowed text-sm font-medium transition-colors"
+            >
+              🐉 Combat Dragon
+            </button>
+            <button
               onClick={() => setShowTerminerModal(true)}
-              disabled={gameState === "idle" || gameState === "over"}
+              disabled={gameState === "idle" || gameState === "over" || gameState === "dragon"}
               className="px-4 py-2 rounded-lg bg-zinc-700 hover:bg-zinc-600 disabled:opacity-30 disabled:cursor-not-allowed text-sm font-medium transition-colors"
             >
               Terminer
@@ -134,135 +142,201 @@ const AdminPage = () => {
             <p className="text-zinc-600 text-sm mb-4">Aucun joueur pour l&apos;instant.</p>
           )}
 
-          <div className="flex flex-col gap-2 mb-4">
+          <div className="flex flex-col gap-3 mb-4">
             {players.map((player) => (
-              <div
-                key={player.id}
-                className="flex items-center justify-between bg-zinc-800 rounded-xl px-4 py-3 gap-3"
-              >
-                <div className="flex flex-col flex-1 min-w-0">
-                  <span className="font-medium truncate">{player.name}</span>
-                  {player.sessionToken ? (
-                    <span className="text-xs text-green-500">Connecté</span>
-                  ) : (
-                    <span className="text-xs text-zinc-600">En attente</span>
+              <div key={player.id} className="bg-zinc-800 rounded-xl overflow-hidden">
+
+                {/* Ligne haute : nom + score + supprimer */}
+                <div className="flex items-center gap-3 px-4 py-3 border-b border-zinc-700">
+                  <div className="flex-1 min-w-0">
+                    <span className="font-semibold truncate block">{player.name}</span>
+                    <span className={`text-xs ${player.sessionToken ? "text-green-500" : "text-zinc-500"}`}>
+                      {player.sessionToken ? "Connecté" : "En attente"}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <button
+                      onClick={() => updatePlayerScore(player.id, player.score - 1)}
+                      className="w-8 h-8 flex items-center justify-center rounded-lg bg-zinc-700 hover:bg-zinc-600 text-lg font-bold transition-colors"
+                    >
+                      −
+                    </button>
+                    <span className="w-16 text-center font-mono text-sm">{player.score} pts</span>
+                    <button
+                      onClick={() => updatePlayerScore(player.id, player.score + 1)}
+                      className="w-8 h-8 flex items-center justify-center rounded-lg bg-zinc-700 hover:bg-zinc-600 text-lg font-bold transition-colors"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <button
+                    onClick={() => deletePlayer(player.id)}
+                    className="w-8 h-8 flex items-center justify-center rounded-lg bg-red-900/50 hover:bg-red-800 text-red-400 transition-colors text-sm"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                {/* Validation en attente */}
+                {pendingValidations.filter((v) => v.playerId === player.id).map((v) => {
+                  const pts = validationPoints[v.id] ?? v.points ?? 20;
+                  return (
+                    <div key={v.id} className="border-b border-zinc-700 px-4 py-3 flex flex-col gap-2 bg-purple-950/30">
+                      <p className="text-xs text-purple-400 font-semibold uppercase tracking-wide">Action à valider</p>
+                      <p className="text-sm text-zinc-200">{v.actionText}</p>
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="number"
+                          min={0}
+                          value={pts}
+                          onChange={(e) => setValidationPoints((prev) => ({ ...prev, [v.id]: Number(e.target.value) }))}
+                          className="w-20 bg-zinc-700 rounded-lg px-3 py-1 text-sm font-mono text-center outline-none focus:ring-2 focus:ring-zinc-500"
+                        />
+                        <span className="text-xs text-zinc-500">pts</span>
+                        <div className="flex gap-2 ml-auto">
+                          <button
+                            onClick={() => rejectAction(v.id)}
+                            className="px-3 py-1.5 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-xs font-semibold transition-colors text-zinc-400"
+                          >
+                            Rejeter
+                          </button>
+                          <button
+                            onClick={() => validateAction(v.id, v.playerId, pts)}
+                            className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-xs font-semibold transition-colors"
+                          >
+                            Valider
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+
+                {/* Ligne basse : tokens + config */}
+                <div className="flex flex-wrap items-center gap-2 px-4 py-3">
+                  <button
+                    onClick={() => setQuestionToken(player.id, !player.questionToken)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                      player.questionToken
+                        ? "bg-blue-600 hover:bg-blue-500 text-white"
+                        : "bg-zinc-700 hover:bg-zinc-600 text-zinc-400"
+                    }`}
+                  >
+                    {player.questionToken ? "Question ✓" : "Question"}
+                  </button>
+
+                  <button
+                    onClick={() => setActionToken(player.id, !player.actionToken)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                      player.actionToken
+                        ? "bg-purple-600 hover:bg-purple-500 text-white"
+                        : "bg-zinc-700 hover:bg-zinc-600 text-zinc-400"
+                    }`}
+                  >
+                    {player.actionToken ? "Action ✓" : "Action"}
+                  </button>
+
+                  {player.sessionToken && (
+                    <button
+                      onClick={() => releasePlayer(player.id)}
+                      className="px-3 py-1.5 rounded-lg bg-yellow-800 hover:bg-yellow-700 text-yellow-300 text-xs font-semibold transition-colors"
+                    >
+                      Libérer session
+                    </button>
                   )}
+
+                  <div className="flex items-center gap-1 ml-auto">
+                    <select
+                      value={player.difficulty ?? "debutant"}
+                      onChange={(e) => setPlayerDifficulty(player.id, e.target.value)}
+                      className="bg-zinc-700 text-xs rounded px-2 py-1 outline-none text-zinc-300"
+                    >
+                      <option value="debutant">Débutant</option>
+                      <option value="intermediaire">Intermédiaire</option>
+                      <option value="avance">Avancé</option>
+                    </select>
+                  </div>
+
+                  <div className="flex gap-3 w-full pt-1">
+                    {["telephone", "ordinateur"].map((cat) => {
+                      const categories = player.actionCategories ?? ["telephone", "ordinateur"];
+                      return (
+                        <label key={cat} className="flex items-center gap-1.5 text-xs text-zinc-400 cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={categories.includes(cat)}
+                            onChange={(e) => setPlayerActionCategory(player.id, cat, e.target.checked)}
+                            className="accent-purple-500"
+                          />
+                          {cat === "telephone" ? "Téléphone" : "Ordinateur"}
+                        </label>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                {player.sessionToken && (
-                  <button
-                    onClick={() => releasePlayer(player.id)}
-                    className="px-3 py-1 rounded-lg bg-yellow-800 hover:bg-yellow-700 text-yellow-300 text-xs font-medium transition-colors"
-                  >
-                    Libérer
-                  </button>
-                )}
-
-                <button
-                  onClick={() => setQuestionToken(player.id, !player.questionToken)}
-                  className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
-                    player.questionToken
-                      ? "bg-blue-700 hover:bg-blue-600 text-white"
-                      : "bg-zinc-700 hover:bg-zinc-600 text-zinc-400"
-                  }`}
-                >
-                  {player.questionToken ? "Q ✓" : "Q"}
-                </button>
-
-                <button
-                  onClick={() => setActionToken(player.id, !player.actionToken)}
-                  className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
-                    player.actionToken
-                      ? "bg-purple-700 hover:bg-purple-600 text-white"
-                      : "bg-zinc-700 hover:bg-zinc-600 text-zinc-400"
-                  }`}
-                >
-                  {player.actionToken ? "A ✓" : "A"}
-                </button>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => updatePlayerScore(player.id, player.score - 1)}
-                    className="w-8 h-8 flex items-center justify-center rounded-lg bg-zinc-700 hover:bg-zinc-600 text-lg font-bold transition-colors"
-                  >
-                    −
-                  </button>
-                  <span className="w-12 text-center font-mono text-sm">{player.score} pts</span>
-                  <button
-                    onClick={() => updatePlayerScore(player.id, player.score + 1)}
-                    className="w-8 h-8 flex items-center justify-center rounded-lg bg-zinc-700 hover:bg-zinc-600 text-lg font-bold transition-colors"
-                  >
-                    +
-                  </button>
-                </div>
-
-                <button
-                  onClick={() => deletePlayer(player.id)}
-                  className="w-8 h-8 flex items-center justify-center rounded-lg bg-red-900/50 hover:bg-red-800 text-red-400 transition-colors text-sm"
-                >
-                  ✕
-                </button>
               </div>
             ))}
           </div>
 
-          <form onSubmit={handleAddPlayer} className="flex gap-2">
-            <input
-              type="text"
-              value={newName}
-              onChange={(e) => setNewName(e.target.value)}
-              placeholder="Nom du joueur"
-              className="flex-1 bg-zinc-800 rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-zinc-500 placeholder:text-zinc-600"
-            />
-            <button
-              type="submit"
-              className="px-4 py-2 bg-blue-700 hover:bg-blue-600 rounded-lg text-sm font-medium transition-colors"
-            >
-              Ajouter
-            </button>
-          </form>
+          {players.length >= 4 ? (
+            <p className="text-zinc-500 text-sm text-center py-2">Maximum 4 joueurs atteint.</p>
+          ) : (
+            <form onSubmit={handleAddPlayer} className="flex gap-2">
+              <input
+                type="text"
+                value={newName}
+                onChange={(e) => setNewName(e.target.value)}
+                placeholder="Nom du joueur"
+                className="flex-1 bg-zinc-800 rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-zinc-500 placeholder:text-zinc-600"
+              />
+              <button
+                type="submit"
+                className="px-4 py-2 bg-blue-700 hover:bg-blue-600 rounded-lg text-sm font-medium transition-colors"
+              >
+                Ajouter
+              </button>
+            </form>
+          )}
         </section>
 
-        {pendingValidations.length > 0 && (
-          <section>
-            <h2 className="text-xs font-semibold text-zinc-500 uppercase tracking-widest mb-3">Actions en attente</h2>
-            <div className="flex flex-col gap-3">
-              {pendingValidations.map((v) => {
-                const player = players.find((p) => p.id === v.playerId);
-                const pts = validationPoints[v.id] ?? v.points ?? 20;
-                return (
-                  <div key={v.id} className="bg-zinc-800 rounded-xl px-4 py-4 flex flex-col gap-3">
-                    <div>
-                      <p className="text-xs text-purple-400 font-semibold mb-1">{player?.name ?? "Joueur inconnu"}</p>
-                      <p className="text-sm text-zinc-300">{v.actionText}</p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="number"
-                        min={0}
-                        value={pts}
-                        onChange={(e) => setValidationPoints((prev) => ({ ...prev, [v.id]: Number(e.target.value) }))}
-                        className="w-20 bg-zinc-700 rounded-lg px-3 py-1 text-sm font-mono text-center outline-none focus:ring-2 focus:ring-zinc-500"
-                      />
-                      <span className="text-xs text-zinc-500">pts</span>
-                      <div className="flex gap-2 ml-auto">
-                        <button
-                          onClick={() => rejectAction(v.id)}
-                          className="px-3 py-1 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-xs font-medium transition-colors text-zinc-400"
-                        >
-                          Rejeter
-                        </button>
-                        <button
-                          onClick={() => validateAction(v.id, v.playerId, pts)}
-                          className="px-3 py-1 rounded-lg bg-purple-700 hover:bg-purple-600 text-xs font-medium transition-colors"
-                        >
-                          Valider
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+        {gameState === "dragon" && (
+          <section className="bg-red-950/30 border border-red-900/50 rounded-2xl p-5 flex flex-col gap-4">
+            <div>
+              <h2 className="text-sm font-bold text-red-400 uppercase tracking-widest mb-1">🐉 Combat Dragon</h2>
+              <p className="text-xs text-zinc-400">
+                Participants : {dragonParticipants.length === 0
+                  ? "aucun pour l'instant…"
+                  : players.filter((p) => dragonParticipants.includes(p.id)).map((p) => p.name).join(", ")}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-zinc-400">Points perdus si défaite :</span>
+              <input
+                type="number"
+                min={0}
+                value={dragonPointsLost}
+                onChange={(e) => setDragonPointsLost(Number(e.target.value))}
+                className="w-20 bg-zinc-800 rounded-lg px-3 py-1 text-sm font-mono text-center outline-none focus:ring-2 focus:ring-red-800"
+              />
+            </div>
+
+            <div className="flex gap-3">
+              <button
+                onClick={() => resolveDragon("victory")}
+                disabled={dragonParticipants.length === 0}
+                className="flex-1 py-3 rounded-xl bg-green-700 hover:bg-green-600 disabled:opacity-30 disabled:cursor-not-allowed text-sm font-semibold transition-colors"
+              >
+                Dragon vaincu ⚔️
+              </button>
+              <button
+                onClick={() => resolveDragon("defeat", dragonPointsLost)}
+                disabled={dragonParticipants.length === 0}
+                className="flex-1 py-3 rounded-xl bg-red-800 hover:bg-red-700 disabled:opacity-30 disabled:cursor-not-allowed text-sm font-semibold transition-colors"
+              >
+                Dragon résiste 🐉
+              </button>
             </div>
           </section>
         )}

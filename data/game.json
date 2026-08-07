@@ -1,30 +1,27 @@
 {
   "players": [
     {
-      "id": "185cd0c5-3d0b-40fb-abcc-bc11f5b64ebe",
-      "name": "Test",
-      "score": 0,
-      "sessionToken": "15d69898-fbcd-43d4-a059-229661768045",
-      "questionToken": true,
-      "actionToken": false
+      "id": "eec3c694-d47e-4319-b1ef-75ddcea3dc6d",
+      "name": "test",
+      "score": 1,
+      "sessionToken": "c52c2a11-984e-4b15-bf0f-72d28a10fa7b"
     },
     {
-      "id": "f3d663ea-a890-4d8f-8978-b9a2c78e5676",
-      "name": "Jean",
+      "id": "d965dea5-47e6-498a-bcde-b03fd41dc3b1",
+      "name": "jean",
       "score": 0
     },
     {
-      "id": "23828317-5255-4313-bfb0-f6aa93675079",
-      "name": "Prout",
-      "score": 10,
-      "sessionToken": "cb95a075-e2e6-427a-866c-07461a19099d",
-      "questionToken": false
+      "id": "96f750ce-4e7b-4521-8a43-97e6aa7de731",
+      "name": "prout",
+      "score": 0
     },
     {
-      "id": "1fefff1d-07b9-4e73-bfe8-08381ba3253e",
-      "name": "Moi",
+      "id": "910a3fd5-ee2f-4099-a146-3c43d30940a2",
+      "name": "moi",
       "score": 0
     }
   ],
-  "gameState": "playing"
+  "gameState": "over",
+  "pendingValidations": []
 }

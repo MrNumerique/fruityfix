@@ -1,0 +1,198 @@
+[
+  {
+    "id": "ord-deb-01",
+    "category": "ordinateur",
+    "difficulty": "debutant",
+    "text": "Ouvrez le traitement de texte (ou un bloc-notes) et écrivez votre prénom en MAJUSCULES et votre nom en minuscules.",
+    "points": 15
+  },
+  {
+    "id": "ord-deb-02",
+    "category": "ordinateur",
+    "difficulty": "debutant",
+    "text": "Augmentez le volume sonore de l'ordinateur au maximum, puis coupez complètement le son d'un coup.",
+    "points": 15
+  },
+  {
+    "id": "ord-deb-03",
+    "category": "ordinateur",
+    "difficulty": "debutant",
+    "text": "Mettre un fichier sur le bureau.",
+    "points": 15
+  },
+  {
+    "id": "ord-deb-04",
+    "category": "ordinateur",
+    "difficulty": "debutant",
+    "text": "Allumez un ordinateur.",
+    "points": 15
+  },
+  {
+    "id": "ord-deb-05",
+    "category": "ordinateur",
+    "difficulty": "debutant",
+    "text": "Vider la corbeille.",
+    "points": 15
+  },
+  {
+    "id": "ord-deb-06",
+    "category": "ordinateur",
+    "difficulty": "debutant",
+    "text": "Utiliser la souris, le clavier et le pavé tactile.",
+    "points": 15
+  },
+  {
+    "id": "ord-deb-07",
+    "category": "ordinateur",
+    "difficulty": "debutant",
+    "text": "Enregistrer sous quelque chose dans un dossier.",
+    "points": 15
+  },
+  {
+    "id": "ord-deb-08",
+    "category": "ordinateur",
+    "difficulty": "debutant",
+    "text": "Renommer un fichier.",
+    "points": 15
+  },
+  {
+    "id": "ord-deb-09",
+    "category": "ordinateur",
+    "difficulty": "debutant",
+    "text": "Renommer un dossier.",
+    "points": 15
+  },
+  {
+    "id": "ord-deb-10",
+    "category": "ordinateur",
+    "difficulty": "debutant",
+    "text": "Changer le fond d'écran.",
+    "points": 15
+  },
+  {
+    "id": "ord-deb-11",
+    "category": "ordinateur",
+    "difficulty": "debutant",
+    "text": "Ajouter une image ou un document à un e-mail.",
+    "points": 15
+  },
+  {
+    "id": "ord-deb-12",
+    "category": "ordinateur",
+    "difficulty": "debutant",
+    "text": "Sélectionner plusieurs fichiers en même temps.",
+    "points": 15
+  },
+  {
+    "id": "ord-deb-13",
+    "category": "ordinateur",
+    "difficulty": "debutant",
+    "text": "Trier des fichiers par date ou par nom.",
+    "points": 15
+  },
+  {
+    "id": "ord-deb-14",
+    "category": "ordinateur",
+    "difficulty": "debutant",
+    "text": "Créer un favori sur le Bureau (Raccourci).",
+    "points": 15
+  },
+  {
+    "id": "ord-deb-15",
+    "category": "ordinateur",
+    "difficulty": "debutant",
+    "text": "Trouvez le bouton pour éjecter proprement votre clé USB avant de la débrancher physiquement en toute sécurité.",
+    "points": 15
+  },
+  {
+    "id": "ord-deb-16",
+    "category": "ordinateur",
+    "difficulty": "debutant",
+    "text": "Afficher deux fenêtres côte à côte.",
+    "points": 15
+  },
+  {
+    "id": "ord-int-01",
+    "category": "ordinateur",
+    "difficulty": "intermediaire",
+    "text": "Faire une capture d'écran sur ordinateur.",
+    "points": 25
+  },
+  {
+    "id": "ord-int-02",
+    "category": "ordinateur",
+    "difficulty": "intermediaire",
+    "text": "Changer la date et l'heure de l'ordinateur.",
+    "points": 25
+  },
+  {
+    "id": "ord-int-03",
+    "category": "ordinateur",
+    "difficulty": "intermediaire",
+    "text": "Changer le périphérique audio.",
+    "points": 25
+  },
+  {
+    "id": "ord-int-04",
+    "category": "ordinateur",
+    "difficulty": "intermediaire",
+    "text": "Changer le clavier en une autre langue.",
+    "points": 25
+  },
+  {
+    "id": "ord-int-05",
+    "category": "ordinateur",
+    "difficulty": "intermediaire",
+    "text": "Créer un PowerPoint.",
+    "points": 25
+  },
+  {
+    "id": "ord-int-06",
+    "category": "ordinateur",
+    "difficulty": "intermediaire",
+    "text": "Créer un bloc-notes.",
+    "points": 25
+  },
+  {
+    "id": "ord-int-07",
+    "category": "ordinateur",
+    "difficulty": "intermediaire",
+    "text": "Ouvrir les paramètres de l'ordinateur.",
+    "points": 25
+  },
+  {
+    "id": "ord-int-08",
+    "category": "ordinateur",
+    "difficulty": "intermediaire",
+    "text": "Zoomer et dézoomer sur une page web.",
+    "points": 25
+  },
+  {
+    "id": "ord-int-09",
+    "category": "ordinateur",
+    "difficulty": "intermediaire",
+    "text": "Compresser et décompresser un dossier.",
+    "points": 25
+  },
+  {
+    "id": "ord-int-10",
+    "category": "ordinateur",
+    "difficulty": "intermediaire",
+    "text": "Traduire une page web entière.",
+    "points": 25
+  },
+  {
+    "id": "ord-int-11",
+    "category": "ordinateur",
+    "difficulty": "intermediaire",
+    "text": "Rechercher un mot spécifique dans une page ou un document.",
+    "points": 25
+  },
+  {
+    "id": "ord-int-12",
+    "category": "ordinateur",
+    "difficulty": "intermediaire",
+    "text": "Faire un raccourci clavier.",
+    "points": 25
+  }
+]

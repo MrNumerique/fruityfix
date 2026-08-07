@@ -5,7 +5,7 @@ import { useGame } from "./context/GameContext";
 import { useRouter } from "next/navigation";
 
 const GamePage = () => {
-  const { players, gameState } = useGame();
+  const { players, gameState, dragonParticipants, joinDragon } = useGame();
   const router = useRouter();
   const [currentPlayer, setCurrentPlayer] = useState(null);
   const [question, setQuestion] = useState(null);
@@ -14,6 +14,12 @@ const GamePage = () => {
   const [answered, setAnswered] = useState([]);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [toast, setToast] = useState(null);
+
+  const showToast = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast(null), 3000);
+  };
 
   useEffect(() => {
     const stored = localStorage.getItem("fruityfix_player");
@@ -44,13 +50,15 @@ const GamePage = () => {
       .then((data) => {
         const serverPlayer = data.players.find((p) => p.id === currentPlayer?.id);
         if (!serverPlayer?.questionToken) {
+          showToast("Attendez que le MJ vous attribue une question.");
           setLoading(false);
           return;
         }
+        const difficulty = serverPlayer.difficulty ?? "debutant";
         return fetch("/api/questions")
           .then((r) => r.json())
           .then((questions) => {
-            const remaining = questions.filter((q) => !answered.includes(q.id));
+            const remaining = questions.filter((q) => !answered.includes(q.id) && q.difficulty === difficulty);
             if (remaining.length === 0) { setLoading(false); return; }
             const picked = remaining[Math.floor(Math.random() * remaining.length)];
             setQuestion(picked);
@@ -67,13 +75,21 @@ const GamePage = () => {
       .then((data) => {
         const serverPlayer = data.players.find((p) => p.id === currentPlayer?.id);
         if (!serverPlayer?.actionToken) {
+          showToast("Attendez que le MJ vous attribue une action.");
           setLoading(false);
           return;
         }
+        const difficulty = serverPlayer.difficulty ?? "debutant";
+        const categories = serverPlayer.actionCategories ?? ["telephone", "ordinateur"];
         return fetch("/api/actions")
           .then((r) => r.json())
           .then((actions) => {
-            const picked = actions[Math.floor(Math.random() * actions.length)];
+            const filtered = actions.filter((a) =>
+              a.difficulty === difficulty &&
+              (a.category === "commun" || categories.includes(a.category))
+            );
+            if (filtered.length === 0) { showToast("Aucune action disponible pour ce niveau."); setLoading(false); return; }
+            const picked = filtered[Math.floor(Math.random() * filtered.length)];
             setAction(picked);
             setSubmitted(false);
             setLoading(false);
@@ -122,6 +138,49 @@ const GamePage = () => {
   };
 
   const me = players.find((p) => p.id === currentPlayer?.id);
+  const ranked = dragonParticipants.length > 0
+    ? players.filter((p) => dragonParticipants.includes(p.id))
+    : players;
+  const sorted = [...ranked].sort((a, b) => b.score - a.score);
+
+  const medals = ["🥇", "🥈", "🥉"];
+  const podiumColors = [
+    "bg-yellow-500/10 border-yellow-500/40",
+    "bg-zinc-400/10 border-zinc-400/40",
+    "bg-orange-700/10 border-orange-700/40",
+  ];
+
+  if (gameState === "over") {
+    return (
+      <div className="w-full max-w-sm flex flex-col gap-6 animate-fade-in">
+        <div className="text-center">
+          <p className="text-3xl mb-1">🏆</p>
+          <h1 className="text-2xl font-bold">Fin de partie !</h1>
+          <p className="text-zinc-500 text-sm mt-1">Voici le classement final</p>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          {sorted.map((player, index) => (
+            <div
+              key={player.id}
+              className={`flex items-center gap-4 rounded-2xl px-5 py-4 border ${
+                index < 3 ? podiumColors[index] : "bg-zinc-800/50 border-zinc-700"
+              } ${player.id === currentPlayer?.id ? "ring-2 ring-white/20" : ""}`}
+            >
+              <span className="text-2xl w-8 text-center">
+                {index < 3 ? medals[index] : <span className="text-zinc-500 font-mono text-sm">{index + 1}</span>}
+              </span>
+              <span className={`flex-1 font-semibold ${player.id === currentPlayer?.id ? "text-white" : "text-zinc-200"}`}>
+                {player.name}
+                {player.id === currentPlayer?.id && <span className="ml-2 text-xs text-zinc-400">(toi)</span>}
+              </span>
+              <span className="font-mono font-bold text-lg">{player.score}<span className="text-xs text-zinc-400 ml-1">pts</span></span>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full max-w-sm flex flex-col gap-6">
@@ -135,9 +194,40 @@ const GamePage = () => {
         </div>
       )}
 
-      {gameState !== "playing" && (
+      {gameState === "idle" || gameState === "paused" ? (
         <div className="text-center text-zinc-500 text-sm py-8">
           En attente du démarrage de la partie…
+        </div>
+      ) : null}
+
+      {gameState === "dragon" && currentPlayer && (
+        <div className="flex flex-col items-center gap-6 py-4">
+          <div className="text-center">
+            <p className="text-6xl mb-3">🐉</p>
+            <h2 className="text-xl font-bold text-red-400">Combat final !</h2>
+            <p className="text-zinc-400 text-sm mt-1">Veux-tu attaquer le dragon ?</p>
+          </div>
+          {dragonParticipants.includes(currentPlayer.id) ? (
+            <div className="text-center">
+              <p className="text-green-400 font-semibold">⚔️ Tu attaques le dragon !</p>
+              <p className="text-zinc-500 text-sm mt-1">En attente du résultat…</p>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-3 w-full">
+              <button
+                onClick={() => joinDragon(currentPlayer.id)}
+                className="w-full py-4 rounded-2xl bg-red-700 hover:bg-red-600 text-base font-semibold transition-colors"
+              >
+                ⚔️ Attaquer le dragon
+              </button>
+              <button
+                onClick={() => { window.location.href = "/"; }}
+                className="w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-sm font-medium transition-colors text-zinc-400"
+              >
+                Passer
+              </button>
+            </div>
+          )}
         </div>
       )}
 
@@ -217,6 +307,12 @@ const GamePage = () => {
             </div>
           )}
         </>
+      )}
+
+      {toast && (
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-zinc-700 text-white text-sm font-medium px-5 py-3 rounded-2xl shadow-lg text-center max-w-xs">
+          {toast}
+        </div>
       )}
 
     </div>

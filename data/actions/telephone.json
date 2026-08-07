@@ -1,0 +1,79 @@
+[
+  {
+    "id": "tel-deb-01",
+    "category": "telephone",
+    "difficulty": "debutant",
+    "text": "Faire une capture d'écran sur téléphone.",
+    "points": 15
+  },
+  {
+    "id": "tel-deb-02",
+    "category": "telephone",
+    "difficulty": "debutant",
+    "text": "Bloquer un numéro de téléphone.",
+    "points": 15
+  },
+  {
+    "id": "tel-deb-03",
+    "category": "telephone",
+    "difficulty": "debutant",
+    "text": "Régler la luminosité de l'écran.",
+    "points": 15
+  },
+  {
+    "id": "tel-deb-04",
+    "category": "telephone",
+    "difficulty": "debutant",
+    "text": "Activer le mode \"Ne pas déranger\" ou \"Silencieux\".",
+    "points": 15
+  },
+  {
+    "id": "tel-deb-05",
+    "category": "telephone",
+    "difficulty": "debutant",
+    "text": "Utiliser le téléphone comme une lampe de poche.",
+    "points": 15
+  },
+  {
+    "id": "tel-deb-06",
+    "category": "telephone",
+    "difficulty": "debutant",
+    "text": "Passer en mode Avion.",
+    "points": 15
+  },
+  {
+    "id": "tel-deb-07",
+    "category": "telephone",
+    "difficulty": "debutant",
+    "text": "Activer le mode \"Économie d'énergie\".",
+    "points": 15
+  },
+  {
+    "id": "tel-int-01",
+    "category": "telephone",
+    "difficulty": "intermediaire",
+    "text": "Changer sa sonnerie de téléphone.",
+    "points": 25
+  },
+  {
+    "id": "tel-int-02",
+    "category": "telephone",
+    "difficulty": "intermediaire",
+    "text": "Vérifier l'espace de stockage restant.",
+    "points": 25
+  },
+  {
+    "id": "tel-int-03",
+    "category": "telephone",
+    "difficulty": "intermediaire",
+    "text": "Scanner un QR Code.",
+    "points": 25
+  },
+  {
+    "id": "tel-int-04",
+    "category": "telephone",
+    "difficulty": "intermediaire",
+    "text": "Partager sa connexion internet.",
+    "points": 25
+  }
+]
