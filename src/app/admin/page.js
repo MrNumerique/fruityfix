@@ -28,10 +28,13 @@ const ConfirmModal = ({ title, description, confirmLabel, confirmClass, onConfir
 );
 
 const AdminPage = () => {
-  const { players, gameState, pendingValidations, dragonParticipants, setGameState, addPlayer, updatePlayerScore, deletePlayer, setPlayerDifficulty, setPlayerActionCategory, setQuestionToken, setActionToken, validateAction, rejectAction, joinDragon, resolveDragon, resetGame } = useGame();
+  const { players, gameState, pendingValidations, dragonParticipants, setGameState, addPlayer, updatePlayerScore, deletePlayer, setPlayerDifficulty, setPlayerActionCategory, setQuestionToken, setActionToken, validateAction, rejectAction, startDragon, resolveDragon, resetGame } = useGame();
   const [newName, setNewName] = useState("");
   const [showResetModal, setShowResetModal] = useState(false);
   const [showTerminerModal, setShowTerminerModal] = useState(false);
+  const [showDragonModal, setShowDragonModal] = useState(false);
+  const [selectedForRanking, setSelectedForRanking] = useState([]);
+  const [selectedForDragon, setSelectedForDragon] = useState([]);
   const [validationPoints, setValidationPoints] = useState({});
   const [dragonPointsLost, setDragonPointsLost] = useState(10);
 
@@ -40,8 +43,23 @@ const AdminPage = () => {
     setShowResetModal(false);
   };
 
+  const handleOpenDragon = () => {
+    setSelectedForDragon(players.map((p) => p.id));
+    setShowDragonModal(true);
+  };
+
+  const handleConfirmDragon = () => {
+    startDragon(selectedForDragon);
+    setShowDragonModal(false);
+  };
+
+  const handleOpenTerminer = () => {
+    setSelectedForRanking(players.map((p) => p.id));
+    setShowTerminerModal(true);
+  };
+
   const handleConfirmTerminer = () => {
-    setGameState("over");
+    resolveDragon("victory", 0, selectedForRanking);
     setShowTerminerModal(false);
   };
 
@@ -75,15 +93,84 @@ const AdminPage = () => {
           onCancel={() => setShowResetModal(false)}
         />
       )}
+      {showDragonModal && (
+        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+          <div className="bg-zinc-900 border border-zinc-700 rounded-2xl p-6 w-80 flex flex-col gap-4">
+            <h2 className="text-lg font-semibold">🐉 Combat Dragon</h2>
+            <p className="text-sm text-zinc-400">Sélectionne les joueurs qui participent à l&apos;attaque.</p>
+            <div className="flex flex-col gap-2">
+              {players.map((p) => (
+                <label key={p.id} className="flex items-center gap-3 bg-zinc-800 rounded-xl px-4 py-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={selectedForDragon.includes(p.id)}
+                    onChange={(e) => setSelectedForDragon((prev) =>
+                      e.target.checked ? [...prev, p.id] : prev.filter((id) => id !== p.id)
+                    )}
+                    className="accent-red-500 w-4 h-4"
+                  />
+                  <span className="flex-1 font-medium">{p.name}</span>
+                  <span className="font-mono text-sm text-zinc-400">{p.score} pts</span>
+                </label>
+              ))}
+            </div>
+            <div className="flex gap-3 justify-end">
+              <button
+                onClick={() => setShowDragonModal(false)}
+                className="px-4 py-2 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-sm font-medium transition-colors"
+              >
+                Annuler
+              </button>
+              <button
+                onClick={handleConfirmDragon}
+                disabled={selectedForDragon.length === 0}
+                className="px-4 py-2 rounded-lg bg-red-700 hover:bg-red-600 disabled:opacity-30 disabled:cursor-not-allowed text-sm font-medium transition-colors"
+              >
+                Lancer l&apos;attaque
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {showTerminerModal && (
-        <ConfirmModal
-          title="Terminer la partie ?"
-          description="La partie sera marquée comme terminée. Les scores seront conservés."
-          confirmLabel="Terminer"
-          confirmClass="bg-zinc-600 hover:bg-zinc-500"
-          onConfirm={handleConfirmTerminer}
-          onCancel={() => setShowTerminerModal(false)}
-        />
+        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+          <div className="bg-zinc-900 border border-zinc-700 rounded-2xl p-6 w-80 flex flex-col gap-4">
+            <h2 className="text-lg font-semibold">Terminer la partie</h2>
+            <p className="text-sm text-zinc-400">Sélectionne les joueurs qui apparaîtront dans le classement final.</p>
+            <div className="flex flex-col gap-2">
+              {players.map((p) => (
+                <label key={p.id} className="flex items-center gap-3 bg-zinc-800 rounded-xl px-4 py-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={selectedForRanking.includes(p.id)}
+                    onChange={(e) => setSelectedForRanking((prev) =>
+                      e.target.checked ? [...prev, p.id] : prev.filter((id) => id !== p.id)
+                    )}
+                    className="accent-blue-500 w-4 h-4"
+                  />
+                  <span className="flex-1 font-medium">{p.name}</span>
+                  <span className="font-mono text-sm text-zinc-400">{p.score} pts</span>
+                </label>
+              ))}
+            </div>
+            <div className="flex gap-3 justify-end">
+              <button
+                onClick={() => setShowTerminerModal(false)}
+                className="px-4 py-2 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-sm font-medium transition-colors"
+              >
+                Annuler
+              </button>
+              <button
+                onClick={handleConfirmTerminer}
+                disabled={selectedForRanking.length === 0}
+                className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-30 disabled:cursor-not-allowed text-sm font-medium transition-colors"
+              >
+                Terminer
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       <header className="w-full px-6 py-4 border-b border-zinc-800 flex items-center justify-between">
@@ -113,14 +200,14 @@ const AdminPage = () => {
               Pause
             </button>
             <button
-              onClick={() => setGameState("dragon")}
+              onClick={handleOpenDragon}
               disabled={gameState !== "playing"}
               className="px-4 py-2 rounded-lg bg-red-700 hover:bg-red-600 disabled:opacity-30 disabled:cursor-not-allowed text-sm font-medium transition-colors"
             >
               🐉 Combat Dragon
             </button>
             <button
-              onClick={() => setShowTerminerModal(true)}
+              onClick={handleOpenTerminer}
               disabled={gameState === "idle" || gameState === "over" || gameState === "dragon"}
               className="px-4 py-2 rounded-lg bg-zinc-700 hover:bg-zinc-600 disabled:opacity-30 disabled:cursor-not-allowed text-sm font-medium transition-colors"
             >
