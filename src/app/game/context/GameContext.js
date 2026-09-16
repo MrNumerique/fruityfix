@@ -10,7 +10,7 @@ export const GameProvider = ({ children }) => {
   const [pendingValidations, setPendingValidations] = useState([]);
   const [dragonParticipants, setDragonParticipants] = useState([]);
 
-  const syncFromServer = () => {
+  useEffect(() => {
     fetch("/api/game")
       .then((r) => r.json())
       .then((data) => {
@@ -19,12 +19,6 @@ export const GameProvider = ({ children }) => {
         setPendingValidations(data.pendingValidations ?? []);
         setDragonParticipants(data.dragonParticipants ?? []);
       });
-  };
-
-  useEffect(() => {
-    syncFromServer();
-    const interval = setInterval(syncFromServer, 3000);
-    return () => clearInterval(interval);
   }, []);
 
   const save = (nextPlayers, nextGameState, nextValidations, nextDragon) => {
@@ -112,32 +106,24 @@ export const GameProvider = ({ children }) => {
     save(players, gameState, nextValidations, dragonParticipants);
   };
 
-  const startDragon = (participants) => {
-    setDragonParticipants(participants);
-    setGameState("dragon");
-    save(players, "dragon", pendingValidations, participants);
-  };
-
   const joinDragon = (playerId) => {
     const next = [...new Set([...dragonParticipants, playerId])];
     setDragonParticipants(next);
     save(players, gameState, pendingValidations, next);
   };
 
-  const resolveDragon = (outcome, pointsLost, overrideParticipants) => {
-    const participants = overrideParticipants ?? dragonParticipants;
+  const resolveDragon = (outcome, pointsLost) => {
     let nextPlayers = players;
     if (outcome === "defeat") {
       nextPlayers = players.map((p) =>
-        participants.includes(p.id)
+        dragonParticipants.includes(p.id)
           ? { ...p, score: Math.max(0, p.score - pointsLost) }
           : p
       );
       setPlayers(nextPlayers);
     }
-    setDragonParticipants(participants);
     setGameState("over");
-    save(nextPlayers, "over", pendingValidations, participants);
+    save(nextPlayers, "over", pendingValidations, dragonParticipants);
   };
 
   const resetGame = () => {
@@ -165,7 +151,6 @@ export const GameProvider = ({ children }) => {
         setActionToken,
         validateAction,
         rejectAction,
-        startDragon,
         joinDragon,
         resolveDragon,
         resetGame,

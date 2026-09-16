@@ -3,7 +3,7 @@
     {
       "id": "eec3c694-d47e-4319-b1ef-75ddcea3dc6d",
       "name": "test",
-      "score": 0,
+      "score": 1,
       "sessionToken": "c52c2a11-984e-4b15-bf0f-72d28a10fa7b"
     },
     {
@@ -23,8 +23,5 @@
     }
   ],
   "gameState": "over",
-  "pendingValidations": [],
-  "dragonParticipants": [
-    "eec3c694-d47e-4319-b1ef-75ddcea3dc6d"
-  ]
+  "pendingValidations": []
 }

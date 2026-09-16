@@ -1,6 +1,6 @@
 # FruityFix — Avancement du projet
 
-## État actuel : Phase 3 complète ✓
+## État actuel : Socle technique ✓
 
 ---
 
@@ -20,60 +20,40 @@
 > Objectif : pouvoir démarrer une vraie partie avec de vrais joueurs.
 
 - [x] Page d'accueil joueur — sélection d'identité (localStorage)
-- [x] Interface admin `/admin` refactorisée (cartes joueurs)
-  - [x] Créer / supprimer des joueurs (max 4)
+- [x] Interface admin `/admin`
+  - [x] Créer / supprimer des joueurs
   - [x] Attribuer / retirer des points manuellement
-  - [x] Contrôle de la partie (démarrer / pause / terminer / reset avec modales)
-  - [x] Token question et token action par joueur
-  - [x] Niveau de difficulté par joueur (débutant / intermédiaire / avancé)
-  - [x] Catégories d'action par joueur (téléphone / ordinateur)
-  - [x] Validation des actions physiques directement sur la carte joueur
-- [x] `GameProvider` au root layout — persistance complète dans `game.json`
+  - [x] Contrôle de la partie (démarrer / pause / reset)
+- [x] `GameProvider` déplacé au root layout (accès global)
 - [x] Google Fonts supprimés (contrainte offline)
-- [x] Favicon dragon 🐉
-- [x] Modèle de données étendu (`pendingValidations`, `dragonParticipants`)
+- [ ] Vue joueur `/game` — affichage nom + score + question en cours + réponses possibles
+- [ ] Modèle de données étendu (`pendingValidations`)
 
 ---
 
-## Phase 3 — Système de quiz & actions
-> Objectif : afficher des questions et actions aux joueurs, gérer les réponses.
+## Phase 3 — Système de quiz
+> Objectif : afficher des questions aux joueurs et gérer les réponses.
 
-- [x] Banque de questions par catégorie (`data/questions/`) — 4 fichiers thématiques
-- [x] Banque d'actions (`data/actions/`) — téléphone, ordinateur, commun
-- [x] API `/api/questions` + `/api/actions` — lecture des fichiers
-- [x] API `/api/score` — mise à jour du score
-- [x] API `/api/validations` — soumission et validation des actions physiques
-- [x] Vue joueur `/game` — tirage aléatoire question ou action selon token
-- [x] Filtrage par difficulté et catégorie au tirage
-- [x] Feedback visuel réponse (vert/rouge) + attribution automatique des points
-- [x] Toast si token absent ou aucune question disponible
-- [x] Générateur de QR codes (`/admin/qrcodes`) — imprimable
+- [ ] Structure des questions (`data/questions.json`) — question, réponses, bonne réponse, points
+- [ ] API `/api/questions` — lecture des questions
+- [ ] Vue joueur `/game` — affichage de la question active avec les réponses possibles
+- [ ] Logique de réponse — validation, attribution des points, passage à la question suivante
+- [ ] API `/api/score` — mise à jour du score d'un joueur
+- [ ] Contrôle admin — choisir / avancer la question active
+- [ ] Générateur de QR codes — un QR code par question encodant son `id`, affichable et imprimable depuis l'admin
 
 ---
 
-## Phase 4 — Combat Dragon
-> Objectif : conclure la partie avec un combat final.
-
-- [x] Phase `dragon` — état de jeu dédié
-- [x] Joueur choisit d'attaquer ou de passer
-- [x] Admin voit les participants en temps réel
-- [x] Résolution : dragon vaincu (pas de perte) ou dragon résiste (points perdus)
-- [x] Classement final — seuls les participants au combat apparaissent
-- [x] Page de classement final avec podium 🥇🥈🥉
-
----
-
-## Phase 5 — Contenu
+## Phase 4 — Contenu
 > Objectif : remplir le jeu avec des défis sur les thématiques numériques.
 
-- [x] Questions par thématique (environnement numérique, internet, création de contenu, sécurité)
-- [x] Actions téléphone, ordinateur, communes — niveaux débutant et intermédiaire
-- [ ] Relecture et validation du contenu des questions
-- [ ] Lier les actions aux cases du plateau physique (plan QR codes)
+- [ ] Définir les thématiques (ex. sécurité, email, réseaux sociaux, vie privée…)
+- [ ] Écrire les premiers défis par thématique
+- [ ] Lier les défis aux cases du plateau physique (plan QR codes)
 
 ---
 
-## Phase 6 — Finitions & déploiement Pi
+## Phase 5 — Finitions & déploiement Pi
 > Objectif : le jeu tourne sans accroc sur le Raspberry Pi en conditions réelles.
 
 - [ ] Vérifier l'absence de ressources externes (offline first)
