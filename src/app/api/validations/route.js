@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
-import { getGame, setGame } from "@/lib/redis";
+import fs from "fs";
+import path from "path";
+
+const filePath = path.join(process.cwd(), "data", "game.json");
 
 export const POST = async (req) => {
   const { action, validationId, playerId, points, actionId, actionText } = await req.json();
-  const data = await getGame();
+  const data = JSON.parse(fs.readFileSync(filePath, "utf-8"));
   if (!data.pendingValidations) data.pendingValidations = [];
 
   if (action === "submit") {
@@ -30,6 +33,6 @@ export const POST = async (req) => {
     data.pendingValidations = data.pendingValidations.filter((v) => v.id !== validationId);
   }
 
-  await setGame(data);
+  fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
   return NextResponse.json({ ok: true });
 };
