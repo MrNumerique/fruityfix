@@ -1,0 +1,74 @@
+[
+  {
+    "id": "vf-sec-01",
+    "category": "securite-et-quotidien",
+    "text": "Face à un écran, on cligne des yeux deux fois plus souvent que d'habitude.",
+    "answer": false,
+    "explanation": "C'est l'inverse : environ 7 fois par minute au lieu de 20, ce qui assèche les yeux. Pensez à faire des pauses.",
+    "points": 5
+  },
+  {
+    "id": "vf-sec-02",
+    "category": "securite-et-quotidien",
+    "text": "Le piratage éthique consiste à faire appel à de « gentils pirates » (hackers « chapeau blanc ») pour trouver les failles d'un système.",
+    "answer": true,
+    "explanation": "Ils signalent les failles à l'entreprise pour qu'elle les corrige, avant que des pirates malveillants les exploitent.",
+    "points": 5
+  },
+  {
+    "id": "vf-sec-03",
+    "category": "securite-et-quotidien",
+    "text": "Le tout premier antivirus commercialisé s'appelait « Flush » et a été créé en 1987.",
+    "answer": false,
+    "explanation": "Aucun antivirus ne s'appelait ainsi. Parmi les premiers, en 1987, on trouve « Flu Shot » sur PC et celui de G Data sur Atari ST.",
+    "points": 5
+  },
+  {
+    "id": "vf-sec-04",
+    "category": "securite-et-quotidien",
+    "text": "Les cyberattaques les plus courantes exploitent souvent l'erreur humaine plutôt qu'une faille informatique.",
+    "answer": true,
+    "explanation": "Un faux e-mail qui pousse à cliquer ou à donner son mot de passe (hameçonnage) reste l'attaque la plus fréquente.",
+    "points": 5
+  },
+  {
+    "id": "vf-sec-05",
+    "category": "securite-et-quotidien",
+    "text": "La peur d'être séparé de son téléphone portable porte un nom : la nomophobie.",
+    "answer": true,
+    "explanation": "Le mot vient de l'anglais « no mobile phone phobia ».",
+    "points": 5
+  },
+  {
+    "id": "vf-sec-06",
+    "category": "securite-et-quotidien",
+    "text": "Faire une sauvegarde sur un disque externe protège à 100 % contre la perte de données.",
+    "answer": false,
+    "explanation": "Aucune protection n'est sûre à 100 % : un disque externe peut aussi tomber en panne ou être perdu. L'idéal est d'avoir plusieurs copies, dont une ailleurs.",
+    "points": 5
+  },
+  {
+    "id": "vf-sec-07",
+    "category": "securite-et-quotidien",
+    "text": "Le mode « navigation privée » rend votre navigation invisible, même pour votre fournisseur d'accès à Internet.",
+    "answer": false,
+    "explanation": "Il empêche seulement votre appareil d'enregistrer l'historique. Votre fournisseur d'accès et les sites visités voient toujours votre activité.",
+    "points": 5
+  },
+  {
+    "id": "vf-sec-08",
+    "category": "securite-et-quotidien",
+    "text": "Éteindre puis rallumer un appareil règle souvent les bugs simples, car cela vide la mémoire vive.",
+    "answer": true,
+    "explanation": "Au redémarrage, les programmes repartent de zéro, sans les erreurs accumulées.",
+    "points": 5
+  },
+  {
+    "id": "vf-sec-09",
+    "category": "securite-et-quotidien",
+    "text": "Nettoyer un écran avec un produit inadapté peut abîmer définitivement son revêtement antireflet.",
+    "answer": true,
+    "explanation": "Un chiffon microfibre légèrement humide suffit. Évitez l'alcool et les produits ménagers.",
+    "points": 5
+  }
+]

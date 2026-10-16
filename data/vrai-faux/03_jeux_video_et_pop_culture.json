@@ -1,0 +1,114 @@
+[
+  {
+    "id": "vf-jeu-01",
+    "category": "jeux-video-et-pop-culture",
+    "text": "Dans son tout premier jeu, en 1981, Mario s'appelait « Jumpman » et était déjà plombier.",
+    "answer": false,
+    "explanation": "Dans Donkey Kong, il était charpentier. Il n'est devenu plombier qu'en 1983, dans Mario Bros.",
+    "points": 5
+  },
+  {
+    "id": "vf-jeu-02",
+    "category": "jeux-video-et-pop-culture",
+    "text": "La PlayStation est née après l'annulation d'un projet commun entre Sony et Nintendo pour un lecteur CD-ROM.",
+    "answer": true,
+    "explanation": "Nintendo a abandonné le projet, et Sony a décidé de créer sa propre console.",
+    "points": 5
+  },
+  {
+    "id": "vf-jeu-03",
+    "category": "jeux-video-et-pop-culture",
+    "text": "« Tennis for Two » (1958), l'un des tout premiers jeux vidéo, s'affichait sur l'écran d'un appareil de laboratoire scientifique.",
+    "answer": true,
+    "explanation": "Il tournait sur un oscilloscope, lors d'une journée portes ouvertes d'un laboratoire américain.",
+    "points": 5
+  },
+  {
+    "id": "vf-jeu-04",
+    "category": "jeux-video-et-pop-culture",
+    "text": "Le célèbre « Konami Code » (Haut, Haut, Bas, Bas…) fonctionne dans de nombreux jeux et sites web pour déclencher des secrets.",
+    "answer": true,
+    "explanation": "La suite complète est Haut, Haut, Bas, Bas, Gauche, Droite, Gauche, Droite, B, A. Elle est apparue dans les jeux Konami des années 1980.",
+    "points": 5
+  },
+  {
+    "id": "vf-jeu-05",
+    "category": "jeux-video-et-pop-culture",
+    "text": "Le nom de la console Nintendo Wii a été choisi parce qu'il ressemble au mot anglais « We » (nous) et évoque le jeu à plusieurs.",
+    "answer": true,
+    "explanation": "Les deux « i » rappellent aussi deux joueurs côte à côte avec leur manette.",
+    "points": 5
+  },
+  {
+    "id": "vf-jeu-06",
+    "category": "jeux-video-et-pop-culture",
+    "text": "Dans Pac-Man, un fantôme vous poursuit, deux essaient de vous couper la route et le dernier se déplace complètement au hasard.",
+    "answer": false,
+    "explanation": "Aucun n'est vraiment aléatoire : Clyde, le fantôme orange, vous poursuit de loin mais s'enfuit vers son coin quand il est trop proche.",
+    "points": 5
+  },
+  {
+    "id": "vf-jeu-07",
+    "category": "jeux-video-et-pop-culture",
+    "text": "Le jeu Space Invaders (1978) a provoqué une véritable pénurie de pièces de monnaie au Japon.",
+    "answer": false,
+    "explanation": "C'est une légende urbaine : aucune trace de pénurie n'a été retrouvée. Le jeu a tout de même connu un succès énorme.",
+    "points": 5
+  },
+  {
+    "id": "vf-jeu-08",
+    "category": "jeux-video-et-pop-culture",
+    "text": "Le premier jeu sur téléphone portable devenu célèbre dans le monde entier est le jeu du serpent (Snake), sur les téléphones Nokia en 1997.",
+    "answer": true,
+    "explanation": "Il était installé d'office sur des millions de téléphones Nokia.",
+    "points": 5
+  },
+  {
+    "id": "vf-jeu-09",
+    "category": "jeux-video-et-pop-culture",
+    "text": "Charles Martinet est toujours la voix officielle de Mario aujourd'hui.",
+    "answer": false,
+    "explanation": "Il a prêté sa voix à Mario du début des années 1990 jusqu'en 2023. C'est désormais l'acteur Kevin Afghani.",
+    "points": 5
+  },
+  {
+    "id": "vf-jeu-10",
+    "category": "jeux-video-et-pop-culture",
+    "text": "Le créateur des Sims a eu l'idée du jeu après avoir perdu sa maison dans un incendie et avoir dû tout reconstruire.",
+    "answer": true,
+    "explanation": "Will Wright a perdu sa maison dans un grand incendie en Californie en 1991.",
+    "points": 5
+  },
+  {
+    "id": "vf-jeu-11",
+    "category": "jeux-video-et-pop-culture",
+    "text": "La célèbre musique de Tetris a été composée spécialement pour le jeu, dans les années 1980.",
+    "answer": false,
+    "explanation": "C'est une chanson populaire russe du XIXe siècle, appelée Korobeïniki.",
+    "points": 5
+  },
+  {
+    "id": "vf-jeu-12",
+    "category": "jeux-video-et-pop-culture",
+    "text": "Dans le jeu Animal Crossing, le temps passe au même rythme que dans la vraie vie grâce à l'horloge interne de la console.",
+    "answer": true,
+    "explanation": "S'il est 22 h chez vous, il fait nuit dans le jeu, et les saisons suivent le calendrier réel.",
+    "points": 5
+  },
+  {
+    "id": "vf-jeu-13",
+    "category": "jeux-video-et-pop-culture",
+    "text": "Le créateur de Final Fantasy a choisi le mot « Final » car il pensait arrêter les jeux vidéo si celui-ci ne marchait pas.",
+    "answer": true,
+    "explanation": "Hironobu Sakaguchi l'a raconté lui-même. On dit souvent que le studio était au bord de la faillite, mais c'est exagéré.",
+    "points": 5
+  },
+  {
+    "id": "vf-jeu-14",
+    "category": "jeux-video-et-pop-culture",
+    "text": "Le mot « geek » désignait à l'origine des artistes de fêtes foraines qui faisaient des numéros étranges et choquants.",
+    "answer": true,
+    "explanation": "Aux États-Unis, au tournant du XXe siècle. Il n'a pris son sens de « passionné de technologie » que bien plus tard.",
+    "points": 5
+  }
+]

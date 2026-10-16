@@ -1,0 +1,74 @@
+[
+  {
+    "id": "vf-ia-01",
+    "category": "ia-et-algorithmes",
+    "text": "Le premier programme d'intelligence artificielle capable de jouer seul aux dames date de 2001.",
+    "answer": false,
+    "explanation": "Il date de 1951 : il a été écrit par Christopher Strachey, au Royaume-Uni.",
+    "points": 5
+  },
+  {
+    "id": "vf-ia-02",
+    "category": "ia-et-algorithmes",
+    "text": "Les « captchas » où l'on coche les feux rouges ou les passages piétons servent aussi à entraîner des IA à reconnaître le monde réel.",
+    "answer": true,
+    "explanation": "En répondant, vous aidez les machines à apprendre à reconnaître les objets sur les images.",
+    "points": 5
+  },
+  {
+    "id": "vf-ia-03",
+    "category": "ia-et-algorithmes",
+    "text": "En 1997, le superordinateur Deep Blue d'IBM a perdu son match contre le champion du monde d'échecs Garry Kasparov.",
+    "answer": false,
+    "explanation": "Deep Blue a gagné : c'était la première fois qu'une machine battait un champion du monde en match.",
+    "points": 5
+  },
+  {
+    "id": "vf-ia-04",
+    "category": "ia-et-algorithmes",
+    "text": "Une IA ne comprend pas le sens des mots : elle transforme le texte en grands tableaux de nombres pour calculer des probabilités.",
+    "answer": true,
+    "explanation": "Elle prédit le mot le plus probable à partir de tout ce qu'elle a vu pendant son entraînement.",
+    "points": 5
+  },
+  {
+    "id": "vf-ia-05",
+    "category": "ia-et-algorithmes",
+    "text": "Le « test de Turing » consiste à faire discuter un humain avec une machine pour voir s'il devine qu'il parle à un ordinateur.",
+    "answer": true,
+    "explanation": "Il a été imaginé en 1950 par le mathématicien britannique Alan Turing.",
+    "points": 5
+  },
+  {
+    "id": "vf-ia-06",
+    "category": "ia-et-algorithmes",
+    "text": "Les voitures autonomes se repèrent uniquement grâce au GPS.",
+    "answer": false,
+    "explanation": "Elles combinent caméras, radars et souvent des capteurs laser (LiDAR) qui recréent une carte 3D de leur environnement en temps réel.",
+    "points": 5
+  },
+  {
+    "id": "vf-ia-07",
+    "category": "ia-et-algorithmes",
+    "text": "Le langage binaire (0 et 1) est le seul langage que le processeur comprend directement.",
+    "answer": true,
+    "explanation": "Tous les autres langages de programmation sont traduits en binaire avant d'être exécutés.",
+    "points": 5
+  },
+  {
+    "id": "vf-ia-08",
+    "category": "ia-et-algorithmes",
+    "text": "Les filtres anti-spam reposent sur des employés qui lisent les e-mails pour trier les publicités.",
+    "answer": false,
+    "explanation": "Ce sont des algorithmes qui calculent la probabilité qu'un e-mail soit indésirable, à partir des mots et de l'expéditeur.",
+    "points": 5
+  },
+  {
+    "id": "vf-ia-09",
+    "category": "ia-et-algorithmes",
+    "text": "Un arbre de décision est un algorithme simple qui fonctionne par une suite de choix de type « oui » ou « non ».",
+    "answer": true,
+    "explanation": "Par exemple : « Le message contient-il un lien ? Oui → l'expéditeur est-il connu ? Non → suspect ».",
+    "points": 5
+  }
+]

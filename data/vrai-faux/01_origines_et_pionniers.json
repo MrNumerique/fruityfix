@@ -1,0 +1,90 @@
+[
+  {
+    "id": "vf-ori-01",
+    "category": "origines-et-pionniers",
+    "text": "En 1947, des ingénieurs ont retrouvé un vrai papillon de nuit coincé dans un ordinateur et l'ont noté comme le « premier vrai cas de bug ».",
+    "answer": true,
+    "explanation": "L'équipe de Grace Hopper l'a collé dans le cahier de bord du Harvard Mark II. Le mot « bug » existait déjà avant, mais cette anecdote l'a rendu célèbre.",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-02",
+    "category": "origines-et-pionniers",
+    "text": "L'ENIAC, l'un des premiers ordinateurs (1946), pesait 3 tonnes et tenait sur un grand bureau.",
+    "answer": false,
+    "explanation": "Il pesait environ 30 tonnes et occupait une pièce entière.",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-03",
+    "category": "origines-et-pionniers",
+    "text": "Ada Lovelace a écrit le tout premier algorithme informatique en 1843, bien avant l'existence des ordinateurs.",
+    "answer": true,
+    "explanation": "Elle l'a écrit pour la « machine analytique » de Charles Babbage, une machine qui n'a jamais été terminée.",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-04",
+    "category": "origines-et-pionniers",
+    "text": "Le premier microprocesseur commercialisé par Intel en 1971 servait à faire fonctionner une console de jeux vidéo.",
+    "answer": false,
+    "explanation": "L'Intel 4004 a été conçu pour une calculatrice de la marque japonaise Busicom.",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-05",
+    "category": "origines-et-pionniers",
+    "text": "La première webcam a été inventée à l'Université de Cambridge pour surveiller le niveau d'une cafetière sans se déplacer.",
+    "answer": true,
+    "explanation": "En 1991, des chercheurs filmaient la cafetière de leur couloir pour savoir s'il restait du café avant de se lever.",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-06",
+    "category": "origines-et-pionniers",
+    "text": "Le langage de programmation « Python » ne doit pas son nom au serpent, mais à la troupe d'humoristes britanniques Monty Python.",
+    "answer": true,
+    "explanation": "Son créateur, Guido van Rossum, était fan de leur série « Monty Python's Flying Circus ».",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-07",
+    "category": "origines-et-pionniers",
+    "text": "Le tout premier logo d'Apple, en 1976, était déjà la pomme croquée.",
+    "answer": false,
+    "explanation": "Le premier logo représentait Isaac Newton assis sous un pommier. La pomme croquée est arrivée dès 1977.",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-08",
+    "category": "origines-et-pionniers",
+    "text": "Le mot « pixel » est la contraction de « Picture Element » (élément d'image).",
+    "answer": true,
+    "explanation": "Un pixel est le plus petit point d'une image numérique.",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-09",
+    "category": "origines-et-pionniers",
+    "text": "Avant de fonder Microsoft, Bill Gates et Paul Allen avaient créé une entreprise de jeux vidéo.",
+    "answer": false,
+    "explanation": "Leur première entreprise, Traf-O-Data, analysait le trafic routier à partir de compteurs placés sur les routes.",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-10",
+    "category": "origines-et-pionniers",
+    "text": "Le nom « Google » vient d'une faute d'orthographe du mot « googol », qui désigne un 1 suivi de 100 zéros.",
+    "answer": true,
+    "explanation": "Le nom évoque l'immense quantité d'informations que le moteur de recherche veut organiser.",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-11",
+    "category": "origines-et-pionniers",
+    "text": "Le Fortran, premier langage de programmation de haut niveau largement utilisé, a été créé en 1997.",
+    "answer": false,
+    "explanation": "Il a été créé en 1957 chez IBM, et il est encore utilisé aujourd'hui pour des calculs scientifiques.",
+    "points": 5
+  }
+]

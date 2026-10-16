@@ -1,0 +1,130 @@
+[
+  {
+    "id": "vf-mat-01",
+    "category": "materiel-et-hardware",
+    "text": "Le QR code a été inventé en 2010 pour être scanné avec les smartphones.",
+    "answer": false,
+    "explanation": "Il a été inventé au Japon en 1994 pour suivre les pièces détachées dans les usines automobiles du groupe Toyota.",
+    "points": 5
+  },
+  {
+    "id": "vf-mat-02",
+    "category": "materiel-et-hardware",
+    "text": "Le Raspberry Pi a été inventé en Angleterre pour permettre aux élèves d'apprendre à coder sur un ordinateur bon marché.",
+    "answer": true,
+    "explanation": "Il coûte quelques dizaines d'euros. D'ailleurs, ce jeu tourne sur un Raspberry Pi !",
+    "points": 5
+  },
+  {
+    "id": "vf-mat-03",
+    "category": "materiel-et-hardware",
+    "text": "La toute première souris d'ordinateur (1964) était en plastique et avait trois boutons.",
+    "answer": false,
+    "explanation": "Le prototype de Douglas Engelbart était un boîtier en bois avec un seul bouton.",
+    "points": 5
+  },
+  {
+    "id": "vf-mat-04",
+    "category": "materiel-et-hardware",
+    "text": "Le « cloud » n'a rien de virtuel : les données sont enregistrées sur de vrais disques durs dans d'immenses bâtiments appelés data centers.",
+    "answer": true,
+    "explanation": "Ces centres de données consomment beaucoup d'électricité, notamment pour refroidir les machines.",
+    "points": 5
+  },
+  {
+    "id": "vf-mat-05",
+    "category": "materiel-et-hardware",
+    "text": "Les claviers AZERTY et QWERTY ont été conçus pour éloigner les lettres souvent utilisées ensemble, afin que les tiges des machines à écrire ne se coincent pas.",
+    "answer": true,
+    "explanation": "Cette disposition date des machines à écrire du XIXe siècle, et nous l'avons gardée sur nos ordinateurs.",
+    "points": 5
+  },
+  {
+    "id": "vf-mat-06",
+    "category": "materiel-et-hardware",
+    "text": "Les disques SSD sont plus rapides que les disques durs classiques parce que leur disque tourne beaucoup plus vite.",
+    "answer": false,
+    "explanation": "Un SSD n'a aucune pièce qui bouge : il stocke les données sur des puces de mémoire électronique.",
+    "points": 5
+  },
+  {
+    "id": "vf-mat-07",
+    "category": "materiel-et-hardware",
+    "text": "Au début des années 2000, les cartes mémoires d'appareil photo pouvaient déjà stocker des milliers de photos.",
+    "answer": false,
+    "explanation": "Elles ne faisaient souvent que 8 ou 16 Mo, soit à peine quelques photos de smartphone d'aujourd'hui.",
+    "points": 5
+  },
+  {
+    "id": "vf-mat-08",
+    "category": "materiel-et-hardware",
+    "text": "Une carte graphique (GPU) est un processeur spécialisé dans les milliers de petits calculs simultanés, parfaits pour la 3D.",
+    "answer": true,
+    "explanation": "Cette capacité la rend aussi très utile pour entraîner les intelligences artificielles.",
+    "points": 5
+  },
+  {
+    "id": "vf-mat-09",
+    "category": "materiel-et-hardware",
+    "text": "Le symbole du bouton d'allumage (un cercle coupé par un trait) représente une ampoule stylisée.",
+    "answer": false,
+    "explanation": "Il combine les chiffres binaires 0 (le cercle, éteint) et 1 (le trait, allumé).",
+    "points": 5
+  },
+  {
+    "id": "vf-mat-10",
+    "category": "materiel-et-hardware",
+    "text": "Une décharge d'électricité statique est sans danger pour les composants d'un ordinateur tant qu'on ne la sent pas.",
+    "answer": false,
+    "explanation": "Une décharge trop faible pour être sentie peut déjà abîmer un composant. Touchez une surface métallique avant d'ouvrir un ordinateur.",
+    "points": 5
+  },
+  {
+    "id": "vf-mat-11",
+    "category": "materiel-et-hardware",
+    "text": "La puce des cartes bancaires sans contact n'a pas de pile : elle utilise l'énergie envoyée par le terminal de paiement pour s'allumer.",
+    "answer": true,
+    "explanation": "Le terminal émet un champ qui alimente la puce pendant quelques instants, juste le temps du paiement.",
+    "points": 5
+  },
+  {
+    "id": "vf-mat-12",
+    "category": "materiel-et-hardware",
+    "text": "Les ordinateurs quantiques n'utilisent pas des bits (0 ou 1) mais des qubits, capables d'être à la fois 0 et 1.",
+    "answer": true,
+    "explanation": "C'est ce qu'on appelle la superposition, qui permet en théorie certains calculs beaucoup plus rapides.",
+    "points": 5
+  },
+  {
+    "id": "vf-mat-13",
+    "category": "materiel-et-hardware",
+    "text": "La poussière est un ennemi de l'ordinateur : elle empêche la chaleur de s'évacuer et peut provoquer des pannes par surchauffe.",
+    "answer": true,
+    "explanation": "Dépoussiérer régulièrement les grilles d'aération prolonge la vie de l'appareil.",
+    "points": 5
+  },
+  {
+    "id": "vf-mat-14",
+    "category": "materiel-et-hardware",
+    "text": "Le BIOS est le tout premier programme qui démarre quand on allume un ordinateur, pour vérifier le matériel avant de lancer Windows.",
+    "answer": true,
+    "explanation": "Sur les ordinateurs récents, il a été remplacé par l'UEFI, qui joue le même rôle.",
+    "points": 5
+  },
+  {
+    "id": "vf-mat-15",
+    "category": "materiel-et-hardware",
+    "text": "Le connecteur USB-C ne peut se brancher que dans un seul sens.",
+    "answer": false,
+    "explanation": "Il est réversible : il n'y a pas de mauvais sens pour le brancher.",
+    "points": 5
+  },
+  {
+    "id": "vf-mat-16",
+    "category": "materiel-et-hardware",
+    "text": "Une image numérique est composée de milliers de pixels : plus il y en a, plus l'image est détaillée.",
+    "answer": true,
+    "explanation": "Une photo de smartphone compte souvent plus de 12 millions de pixels.",
+    "points": 5
+  }
+]

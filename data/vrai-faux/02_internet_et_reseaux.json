@@ -1,0 +1,58 @@
+[
+  {
+    "id": "vf-net-01",
+    "category": "internet-et-reseaux",
+    "text": "L'essentiel du trafic Internet entre les continents passe par d'immenses câbles sous-marins, et non par des satellites.",
+    "answer": true,
+    "explanation": "Plus de 99 % des échanges entre continents passent par des centaines de câbles posés au fond des océans.",
+    "points": 5
+  },
+  {
+    "id": "vf-net-02",
+    "category": "internet-et-reseaux",
+    "text": "Chaque seconde, environ 3 000 e-mails sont envoyés à travers le monde.",
+    "answer": false,
+    "explanation": "C'est plutôt environ 3 à 4 millions d'e-mails par seconde, soit plus de 300 milliards par jour.",
+    "points": 5
+  },
+  {
+    "id": "vf-net-03",
+    "category": "internet-et-reseaux",
+    "text": "La première vidéo publiée sur YouTube, « Me at the zoo » (Moi au zoo), dure plus d'une heure.",
+    "answer": false,
+    "explanation": "Elle dure seulement 19 secondes : on y voit l'un des fondateurs de YouTube devant les éléphants d'un zoo, en 2005.",
+    "points": 5
+  },
+  {
+    "id": "vf-net-04",
+    "category": "internet-et-reseaux",
+    "text": "Le terme « spam » vient d'un sketch des Monty Python où le mot « Spam », une marque de viande en boîte, est répété sans arrêt.",
+    "answer": true,
+    "explanation": "Comme dans le sketch, les messages indésirables envahissent tout et empêchent d'entendre le reste.",
+    "points": 5
+  },
+  {
+    "id": "vf-net-05",
+    "category": "internet-et-reseaux",
+    "text": "En français, le symbole # du hashtag s'appelle un dièse.",
+    "answer": false,
+    "explanation": "Il s'appelle un croisillon (ou « octothorpe »). Le dièse musical ♯ se ressemble, mais ses traits sont penchés différemment.",
+    "points": 5
+  },
+  {
+    "id": "vf-net-06",
+    "category": "internet-et-reseaux",
+    "text": "L'un des tout premiers « mèmes » d'Internet, largement partagé en 1996, était l'animation d'un bébé qui danse en 3D.",
+    "answer": true,
+    "explanation": "On l'appelait le « Dancing Baby ». Il circulait par e-mail, bien avant les réseaux sociaux.",
+    "points": 5
+  },
+  {
+    "id": "vf-net-07",
+    "category": "internet-et-reseaux",
+    "text": "Le wifi utilise des ondes radio bien plus puissantes que celles d'un four à micro-ondes.",
+    "answer": false,
+    "explanation": "C'est la même famille d'ondes, mais une box wifi émet environ 0,1 watt, contre près de 1 000 watts pour un micro-ondes.",
+    "points": 5
+  }
+]
