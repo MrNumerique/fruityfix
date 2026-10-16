@@ -43,6 +43,14 @@ const GamePage = () => {
       });
   }, [router]);
 
+  const showOnScreen = (type, text) => {
+    fetch("/api/screen", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ playerName: currentPlayer?.name, type, text }),
+    });
+  };
+
   const handleDrawQuestion = () => {
     setLoading(true);
     fetch("/api/game")
@@ -62,6 +70,7 @@ const GamePage = () => {
             if (remaining.length === 0) { setLoading(false); return; }
             const picked = remaining[Math.floor(Math.random() * remaining.length)];
             setQuestion(picked);
+            showOnScreen("question", picked.text);
             setSelected(null);
             setLoading(false);
           });
@@ -91,6 +100,7 @@ const GamePage = () => {
             if (filtered.length === 0) { showToast("Aucune action disponible pour ce niveau."); setLoading(false); return; }
             const picked = filtered[Math.floor(Math.random() * filtered.length)];
             setAction(picked);
+            showOnScreen("action", picked.text);
             setSubmitted(false);
             setLoading(false);
           });

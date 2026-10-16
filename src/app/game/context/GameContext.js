@@ -146,6 +146,7 @@ export const GameProvider = ({ children }) => {
     setPendingValidations([]);
     setDragonParticipants([]);
     save([], "idle", [], []);
+    fetch("/api/screen", { method: "DELETE" });
   };
 
   return (
