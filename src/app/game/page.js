@@ -43,11 +43,11 @@ const GamePage = () => {
       });
   }, [router]);
 
-  const showOnScreen = (type, text) => {
+  const showOnScreen = (type, text, player) => {
     fetch("/api/screen", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ playerName: currentPlayer?.name, type, text }),
+      body: JSON.stringify({ playerName: player.characterName || player.name, type, text }),
     });
   };
 
@@ -70,7 +70,7 @@ const GamePage = () => {
             if (remaining.length === 0) { setLoading(false); return; }
             const picked = remaining[Math.floor(Math.random() * remaining.length)];
             setQuestion(picked);
-            showOnScreen("question", picked.text);
+            showOnScreen("question", picked.text, serverPlayer);
             setSelected(null);
             setLoading(false);
           });
@@ -100,7 +100,7 @@ const GamePage = () => {
             if (filtered.length === 0) { showToast("Aucune action disponible pour ce niveau."); setLoading(false); return; }
             const picked = filtered[Math.floor(Math.random() * filtered.length)];
             setAction(picked);
-            showOnScreen("action", picked.text);
+            showOnScreen("action", picked.text, serverPlayer);
             setSubmitted(false);
             setLoading(false);
           });
@@ -180,9 +180,14 @@ const GamePage = () => {
               <span className="text-2xl w-8 text-center">
                 {index < 3 ? medals[index] : <span className="text-zinc-500 font-mono text-sm">{index + 1}</span>}
               </span>
-              <span className={`flex-1 font-semibold ${player.id === currentPlayer?.id ? "text-white" : "text-zinc-200"}`}>
-                {player.name}
-                {player.id === currentPlayer?.id && <span className="ml-2 text-xs text-zinc-400">(toi)</span>}
+              <span className={`flex-1 min-w-0 font-semibold ${player.id === currentPlayer?.id ? "text-white" : "text-zinc-200"}`}>
+                <span className="block truncate">
+                  {player.characterName || player.name}
+                  {player.id === currentPlayer?.id && <span className="ml-2 text-xs text-zinc-400">(toi)</span>}
+                </span>
+                {player.characterName && (
+                  <span className="block text-xs font-normal text-zinc-400 truncate">{player.name}</span>
+                )}
               </span>
               <span className="font-mono font-bold text-lg">{player.score}<span className="text-xs text-zinc-400 ml-1">pts</span></span>
             </div>
@@ -197,7 +202,12 @@ const GamePage = () => {
 
       {me && (
         <div className="flex items-center justify-between bg-zinc-800 rounded-2xl px-5 py-4">
-          <span className="font-semibold text-lg">{me.name}</span>
+          <div className="min-w-0">
+            <span className="font-semibold text-lg block truncate">{me.characterName || me.name}</span>
+            {me.characterName && (
+              <span className="text-xs text-zinc-400 block truncate">{me.name}</span>
+            )}
+          </div>
           <span className="font-mono text-2xl font-bold">
             {me.score} <span className="text-sm text-zinc-400">pts</span>
           </span>

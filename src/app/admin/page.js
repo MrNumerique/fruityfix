@@ -28,7 +28,7 @@ const ConfirmModal = ({ title, description, confirmLabel, confirmClass, onConfir
 );
 
 const AdminPage = () => {
-  const { players, gameState, pendingValidations, dragonParticipants, setGameState, addPlayer, updatePlayerScore, deletePlayer, setPlayerDifficulty, setPlayerActionCategory, setQuestionToken, setActionToken, validateAction, rejectAction, startDragon, resolveDragon, resetGame } = useGame();
+  const { players, gameState, pendingValidations, dragonParticipants, setGameState, addPlayer, updatePlayerScore, deletePlayer, renamePlayer, setPlayerDifficulty, setPlayerActionCategory, setQuestionToken, setActionToken, validateAction, rejectAction, startDragon, resolveDragon, resetGame } = useGame();
   const [newName, setNewName] = useState("");
   const [showResetModal, setShowResetModal] = useState(false);
   const [showTerminerModal, setShowTerminerModal] = useState(false);
@@ -37,6 +37,23 @@ const AdminPage = () => {
   const [selectedForDragon, setSelectedForDragon] = useState([]);
   const [validationPoints, setValidationPoints] = useState({});
   const [dragonPointsLost, setDragonPointsLost] = useState(10);
+  const [editingId, setEditingId] = useState(null);
+  const [editName, setEditName] = useState("");
+  const [editCharacter, setEditCharacter] = useState("");
+
+  const startEditing = (player) => {
+    setEditingId(player.id);
+    setEditName(player.name);
+    setEditCharacter(player.characterName ?? "");
+  };
+
+  const handleSaveEdit = (e) => {
+    e.preventDefault();
+    const name = editName.trim();
+    if (!name) return;
+    renamePlayer(editingId, name, editCharacter.trim());
+    setEditingId(null);
+  };
 
   const handleConfirmReset = () => {
     resetGame();
@@ -236,7 +253,18 @@ const AdminPage = () => {
                 {/* Ligne haute : nom + score + supprimer */}
                 <div className="flex items-center gap-3 px-4 py-3 border-b border-zinc-700">
                   <div className="flex-1 min-w-0">
-                    <span className="font-semibold truncate block">{player.name}</span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-semibold truncate">{player.name}</span>
+                      <button
+                        onClick={() => startEditing(player)}
+                        className="text-zinc-500 hover:text-white text-sm transition-colors"
+                      >
+                        ✎
+                      </button>
+                    </div>
+                    {player.characterName && (
+                      <span className="text-xs text-amber-400 truncate block">{player.characterName}</span>
+                    )}
                     <span className={`text-xs ${player.sessionToken ? "text-green-500" : "text-zinc-500"}`}>
                       {player.sessionToken ? "Connecté" : "En attente"}
                     </span>
@@ -263,6 +291,47 @@ const AdminPage = () => {
                     ✕
                   </button>
                 </div>
+
+                {editingId === player.id && (
+                  <form onSubmit={handleSaveEdit} className="border-b border-zinc-700 px-4 py-3 flex flex-col gap-2 bg-zinc-900/40">
+                    <label className="flex flex-col gap-1 text-xs text-zinc-400">
+                      Nom
+                      <input
+                        type="text"
+                        value={editName}
+                        onChange={(e) => setEditName(e.target.value)}
+                        autoFocus
+                        className="bg-zinc-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-zinc-500"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-1 text-xs text-zinc-400">
+                      Personnage
+                      <input
+                        type="text"
+                        value={editCharacter}
+                        onChange={(e) => setEditCharacter(e.target.value)}
+                        placeholder="Aucun"
+                        className="bg-zinc-700 rounded-lg px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-zinc-500 placeholder:text-zinc-500"
+                      />
+                    </label>
+                    <div className="flex gap-2 justify-end">
+                      <button
+                        type="button"
+                        onClick={() => setEditingId(null)}
+                        className="px-3 py-1.5 rounded-lg bg-zinc-700 hover:bg-zinc-600 text-xs font-semibold transition-colors text-zinc-400"
+                      >
+                        Annuler
+                      </button>
+                      <button
+                        type="submit"
+                        disabled={!editName.trim()}
+                        className="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 disabled:opacity-30 text-xs font-semibold transition-colors"
+                      >
+                        Enregistrer
+                      </button>
+                    </div>
+                  </form>
+                )}
 
                 {/* Validation en attente */}
                 {pendingValidations.filter((v) => v.playerId === player.id).map((v) => {

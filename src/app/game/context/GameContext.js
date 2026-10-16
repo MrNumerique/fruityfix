@@ -65,6 +65,12 @@ export const GameProvider = ({ children }) => {
     save(next, gameState, pendingValidations, dragonParticipants);
   };
 
+  const renamePlayer = (id, name, characterName) => {
+    const next = players.map((p) => (p.id === id ? { ...p, name, characterName } : p));
+    setPlayers(next);
+    save(next, gameState, pendingValidations, dragonParticipants);
+  };
+
   const setPlayerDifficulty = (id, difficulty) => {
     const next = players.map((p) => (p.id === id ? { ...p, difficulty } : p));
     setPlayers(next);
@@ -160,6 +166,7 @@ export const GameProvider = ({ children }) => {
         addPlayer,
         updatePlayerScore,
         deletePlayer,
+        renamePlayer,
         setPlayerDifficulty,
         setPlayerActionCategory,
         setQuestionToken,

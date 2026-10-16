@@ -92,7 +92,12 @@ const Home = () => {
                       : "bg-zinc-800 hover:bg-zinc-700 active:bg-zinc-600"
                   }`}
                 >
-                  <span className="text-lg font-medium">{player.name}</span>
+                  <span className="flex flex-col items-start min-w-0">
+                    <span className="text-lg font-medium truncate">{player.name}</span>
+                    {player.characterName && (
+                      <span className={`text-xs truncate ${taken ? "text-zinc-600" : "text-amber-400"}`}>{player.characterName}</span>
+                    )}
+                  </span>
                   {taken ? (
                     <span className="text-xs text-zinc-600">Pris</span>
                   ) : isLoading ? (
