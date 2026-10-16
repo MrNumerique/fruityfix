@@ -10,15 +10,18 @@ export const GameProvider = ({ children }) => {
   const [pendingValidations, setPendingValidations] = useState([]);
   const [dragonParticipants, setDragonParticipants] = useState([]);
 
+  const applyServerState = (data) => {
+    setPlayers(data.players ?? []);
+    setGameState(data.gameState ?? "idle");
+    setPendingValidations(data.pendingValidations ?? []);
+    setDragonParticipants(data.dragonParticipants ?? []);
+  };
+
   const syncFromServer = () => {
     fetch("/api/game")
       .then((r) => r.json())
-      .then((data) => {
-        setPlayers(data.players ?? []);
-        setGameState(data.gameState ?? "idle");
-        setPendingValidations(data.pendingValidations ?? []);
-        setDragonParticipants(data.dragonParticipants ?? []);
-      });
+      .then(applyServerState)
+      .catch(() => {});
   };
 
   useEffect(() => {
@@ -27,131 +30,59 @@ export const GameProvider = ({ children }) => {
     return () => clearInterval(interval);
   }, []);
 
-  const save = (nextPlayers, nextGameState, nextValidations, nextDragon) => {
+  const send = (op, params = {}) =>
     fetch("/api/game", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        players: nextPlayers,
-        gameState: nextGameState,
-        pendingValidations: nextValidations,
-        dragonParticipants: nextDragon,
-      }),
-    });
-  };
+      body: JSON.stringify({ op, ...params }),
+    })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.players) applyServerState(data);
+      })
+      .catch(() => {});
 
-  const addPlayer = (name) => {
-    const next = [...players, { id: crypto.randomUUID(), name, score: 0 }];
-    setPlayers(next);
-    save(next, gameState, pendingValidations, dragonParticipants);
-  };
+  const updatePlayer = (id, fields) => send("updatePlayer", { id, fields });
 
-  const updatePlayerScore = (id, score) => {
-    const next = players.map((p) => (p.id === id ? { ...p, score } : p));
-    setPlayers(next);
-    save(next, gameState, pendingValidations, dragonParticipants);
-  };
+  const addPlayer = (name) => send("addPlayer", { name });
 
-  const handleSetGameState = (value) => {
-    setGameState(value);
-    const nextDragon = value === "dragon" ? [] : dragonParticipants;
-    setDragonParticipants(nextDragon);
-    save(players, value, pendingValidations, nextDragon);
-  };
+  const adjustPlayerScore = (id, delta) => send("adjustScore", { id, delta });
 
-  const deletePlayer = (id) => {
-    const next = players.filter((p) => p.id !== id);
-    setPlayers(next);
-    save(next, gameState, pendingValidations, dragonParticipants);
-  };
+  const deletePlayer = (id) => send("deletePlayer", { id });
 
-  const renamePlayer = (id, name, characterName) => {
-    const next = players.map((p) => (p.id === id ? { ...p, name, characterName } : p));
-    setPlayers(next);
-    save(next, gameState, pendingValidations, dragonParticipants);
-  };
+  const renamePlayer = (id, name, characterName) => updatePlayer(id, { name, characterName });
 
-  const setPlayerDifficulty = (id, difficulty) => {
-    const next = players.map((p) => (p.id === id ? { ...p, difficulty } : p));
-    setPlayers(next);
-    save(next, gameState, pendingValidations, dragonParticipants);
-  };
+  const setPlayerDifficulty = (id, difficulty) => updatePlayer(id, { difficulty });
 
   const setPlayerActionCategory = (id, category, checked) => {
-    const next = players.map((p) => {
-      if (p.id !== id) return p;
-      const current = p.actionCategories ?? ["telephone", "ordinateur"];
-      const updated = checked
-        ? [...new Set([...current, category])]
-        : current.filter((c) => c !== category);
-      return { ...p, actionCategories: updated };
-    });
-    setPlayers(next);
-    save(next, gameState, pendingValidations, dragonParticipants);
+    const player = players.find((p) => p.id === id);
+    const current = player?.actionCategories ?? ["telephone", "ordinateur"];
+    const actionCategories = checked
+      ? [...new Set([...current, category])]
+      : current.filter((c) => c !== category);
+    updatePlayer(id, { actionCategories });
   };
 
-  const setQuestionToken = (id, value) => {
-    const next = players.map((p) => (p.id === id ? { ...p, questionToken: value } : p));
-    setPlayers(next);
-    save(next, gameState, pendingValidations, dragonParticipants);
-  };
+  const setQuestionToken = (id, value) => updatePlayer(id, { questionToken: value });
 
-  const setActionToken = (id, value) => {
-    const next = players.map((p) => (p.id === id ? { ...p, actionToken: value } : p));
-    setPlayers(next);
-    save(next, gameState, pendingValidations, dragonParticipants);
-  };
+  const setActionToken = (id, value) => updatePlayer(id, { actionToken: value });
 
-  const validateAction = (validationId, playerId, points) => {
-    const nextValidations = pendingValidations.filter((v) => v.id !== validationId);
-    const nextPlayers = players.map((p) =>
-      p.id === playerId ? { ...p, score: p.score + points } : p
-    );
-    setPendingValidations(nextValidations);
-    setPlayers(nextPlayers);
-    save(nextPlayers, gameState, nextValidations, dragonParticipants);
-  };
+  const handleSetGameState = (value) => send("setGameState", { value });
 
-  const rejectAction = (validationId) => {
-    const nextValidations = pendingValidations.filter((v) => v.id !== validationId);
-    setPendingValidations(nextValidations);
-    save(players, gameState, nextValidations, dragonParticipants);
-  };
+  const validateAction = (validationId, playerId, points) =>
+    send("validateAction", { validationId, playerId, points });
 
-  const startDragon = (participants) => {
-    setDragonParticipants(participants);
-    setGameState("dragon");
-    save(players, "dragon", pendingValidations, participants);
-  };
+  const rejectAction = (validationId) => send("rejectAction", { validationId });
 
-  const joinDragon = (playerId) => {
-    const next = [...new Set([...dragonParticipants, playerId])];
-    setDragonParticipants(next);
-    save(players, gameState, pendingValidations, next);
-  };
+  const startDragon = (participants) => send("startDragon", { participants });
 
-  const resolveDragon = (outcome, pointsLost, overrideParticipants) => {
-    const participants = overrideParticipants ?? dragonParticipants;
-    let nextPlayers = players;
-    if (outcome === "defeat") {
-      nextPlayers = players.map((p) =>
-        participants.includes(p.id)
-          ? { ...p, score: Math.max(0, p.score - pointsLost) }
-          : p
-      );
-      setPlayers(nextPlayers);
-    }
-    setDragonParticipants(participants);
-    setGameState("over");
-    save(nextPlayers, "over", pendingValidations, participants);
-  };
+  const joinDragon = (playerId) => send("joinDragon", { playerId });
+
+  const resolveDragon = (outcome, pointsLost, participants) =>
+    send("resolveDragon", { outcome, pointsLost, participants });
 
   const resetGame = () => {
-    setPlayers([]);
-    setGameState("idle");
-    setPendingValidations([]);
-    setDragonParticipants([]);
-    save([], "idle", [], []);
+    send("reset");
     fetch("/api/screen", { method: "DELETE" });
     fetch("/api/drawn", { method: "DELETE" });
   };
@@ -165,7 +96,7 @@ export const GameProvider = ({ children }) => {
         dragonParticipants,
         setGameState: handleSetGameState,
         addPlayer,
-        updatePlayerScore,
+        adjustPlayerScore,
         deletePlayer,
         renamePlayer,
         setPlayerDifficulty,

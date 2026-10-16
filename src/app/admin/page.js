@@ -28,7 +28,7 @@ const ConfirmModal = ({ title, description, confirmLabel, confirmClass, onConfir
 );
 
 const AdminPage = () => {
-  const { players, gameState, pendingValidations, dragonParticipants, setGameState, addPlayer, updatePlayerScore, deletePlayer, renamePlayer, setPlayerDifficulty, setPlayerActionCategory, setQuestionToken, setActionToken, validateAction, rejectAction, startDragon, resolveDragon, resetGame } = useGame();
+  const { players, gameState, pendingValidations, dragonParticipants, setGameState, addPlayer, adjustPlayerScore, deletePlayer, renamePlayer, setPlayerDifficulty, setPlayerActionCategory, setQuestionToken, setActionToken, validateAction, rejectAction, startDragon, resolveDragon, resetGame } = useGame();
   const [newName, setNewName] = useState("");
   const [showResetModal, setShowResetModal] = useState(false);
   const [showTerminerModal, setShowTerminerModal] = useState(false);
@@ -271,14 +271,14 @@ const AdminPage = () => {
                   </div>
                   <div className="flex items-center gap-1">
                     <button
-                      onClick={() => updatePlayerScore(player.id, player.score - 1)}
+                      onClick={() => adjustPlayerScore(player.id, -1)}
                       className="w-8 h-8 flex items-center justify-center rounded-lg bg-zinc-700 hover:bg-zinc-600 text-lg font-bold transition-colors"
                     >
                       −
                     </button>
                     <span className="w-16 text-center font-mono text-sm">{player.score} pts</span>
                     <button
-                      onClick={() => updatePlayerScore(player.id, player.score + 1)}
+                      onClick={() => adjustPlayerScore(player.id, 1)}
                       className="w-8 h-8 flex items-center justify-center rounded-lg bg-zinc-700 hover:bg-zinc-600 text-lg font-bold transition-colors"
                     >
                       +
