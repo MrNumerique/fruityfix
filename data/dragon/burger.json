@@ -1,0 +1,602 @@
+[
+  {
+    "id": "burger-001",
+    "theme": "numerique",
+    "text": "Sur quel appareil portable passe-t-on des appels et consulte-t-on ses messages au quotidien ?",
+    "answer": "Le smartphone (téléphone portable)"
+  },
+  {
+    "id": "burger-002",
+    "theme": "brise-theme",
+    "text": "Quel animal roux à la queue touffue est souvent associé aux forêts et à la ruse ?",
+    "answer": "Le renard"
+  },
+  {
+    "id": "burger-003",
+    "theme": "numerique",
+    "text": "Sur un ordinateur, quel périphérique déplace le curseur à l'écran quand on le bouge sur la table ?",
+    "answer": "La souris"
+  },
+  {
+    "id": "burger-004",
+    "theme": "numerique",
+    "text": "Quel est le nom du célèbre moteur de recherche internet dont le logo a quatre couleurs principales ?",
+    "answer": "Google"
+  },
+  {
+    "id": "burger-005",
+    "theme": "numerique",
+    "text": "Quelle marque à la pomme croquée fabrique les iPhone et les Mac ?",
+    "answer": "Apple"
+  },
+  {
+    "id": "burger-006",
+    "theme": "brise-theme",
+    "text": "De quelle couleur est le ciel par une belle journée ensoleillée sans nuages ?",
+    "answer": "Bleu"
+  },
+  {
+    "id": "burger-007",
+    "theme": "numerique",
+    "text": "Comment s'appelle la connexion sans fil qui permet de relier son téléphone à Internet à la maison ?",
+    "answer": "Le wifi"
+  },
+  {
+    "id": "burger-008",
+    "theme": "numerique",
+    "text": "Quel réseau social très populaire auprès des jeunes utilise un logo en forme de note de musique ?",
+    "answer": "TikTok"
+  },
+  {
+    "id": "burger-009",
+    "theme": "brise-theme",
+    "text": "Combien de jours y a-t-il dans une semaine classique ?",
+    "answer": "7"
+  },
+  {
+    "id": "burger-010",
+    "theme": "numerique",
+    "text": "Comment s'appelle le courrier électronique que l'on envoie par Internet ?",
+    "answer": "L'e-mail (le courriel)"
+  },
+  {
+    "id": "burger-011",
+    "theme": "numerique",
+    "text": "Quelle plateforme de vidéo en ligne permet de regarder des clips, tutoriels et vlogs gratuitement ?",
+    "answer": "YouTube"
+  },
+  {
+    "id": "burger-012",
+    "theme": "brise-theme",
+    "text": "Quel légume orange adorent manger les lapins ?",
+    "answer": "La carotte"
+  },
+  {
+    "id": "burger-013",
+    "theme": "numerique",
+    "text": "Quel bouton presse-t-on sur une télécommande pour allumer ou éteindre un téléviseur ?",
+    "answer": "Le bouton marche/arrêt (Power)"
+  },
+  {
+    "id": "burger-014",
+    "theme": "numerique",
+    "text": "Comment appelle-t-on l'image fixe ou animée qu'on choisit pour représenter son profil en ligne ?",
+    "answer": "L'avatar (la photo de profil)"
+  },
+  {
+    "id": "burger-015",
+    "theme": "brise-theme",
+    "text": "Quelle est la capitale de la France ?",
+    "answer": "Paris"
+  },
+  {
+    "id": "burger-016",
+    "theme": "numerique",
+    "text": "Quelle application de GPS et de navigation nous aide à trouver notre route en voiture ?",
+    "answer": "Waze ou Google Maps"
+  },
+  {
+    "id": "burger-017",
+    "theme": "numerique",
+    "text": "Combien de clics effectue-t-on rapidement sur une souris pour ouvrir un dossier ?",
+    "answer": "2 (un double-clic)"
+  },
+  {
+    "id": "burger-018",
+    "theme": "brise-theme",
+    "text": "Quel est le résultat de la multiplication simple 2 x 3 ?",
+    "answer": "6"
+  },
+  {
+    "id": "burger-019",
+    "theme": "numerique",
+    "text": "Comment appelle-t-on le mot de passe secrètement tapé pour déverrouiller son smartphone ?",
+    "answer": "Le code (code PIN ou code de déverrouillage)"
+  },
+  {
+    "id": "burger-020",
+    "theme": "numerique",
+    "text": "Quelle application de messagerie au logo vert permet d'envoyer des messages instantanés gratuits ?",
+    "answer": "WhatsApp"
+  },
+  {
+    "id": "burger-021",
+    "theme": "numerique",
+    "text": "Comment s'appelle l'écran tactile d'une tablette ou d'un téléphone qu'on touche avec les doigts ?",
+    "answer": "L'écran tactile"
+  },
+  {
+    "id": "burger-022",
+    "theme": "brise-theme",
+    "text": "Quel fruit produit la boisson rafraîchissante appelée limonade ?",
+    "answer": "Le citron"
+  },
+  {
+    "id": "burger-023",
+    "theme": "numerique",
+    "text": "Quel symbole ressemble à un « a » entouré d'un cercle dans une adresse e-mail ?",
+    "answer": "L'arobase (@)"
+  },
+  {
+    "id": "burger-024",
+    "theme": "numerique",
+    "text": "Quelle plateforme de streaming au N rouge permet de regarder des séries et des films ?",
+    "answer": "Netflix"
+  },
+  {
+    "id": "burger-025",
+    "theme": "numerique",
+    "text": "Quel appareil de bureau permet de reproduire du texte ou des photos sur une feuille de papier ?",
+    "answer": "L'imprimante"
+  },
+  {
+    "id": "burger-026",
+    "theme": "brise-theme",
+    "text": "Quelle saison de l'année vient juste après l'hiver ?",
+    "answer": "Le printemps"
+  },
+  {
+    "id": "burger-027",
+    "theme": "numerique",
+    "text": "Comment appelle-t-on un petit message texte envoyé d'un téléphone à un autre (SMS) ?",
+    "answer": "Un texto"
+  },
+  {
+    "id": "burger-028",
+    "theme": "numerique",
+    "text": "Quel mot anglais désigne une photo de soi-même prise avec son propre smartphone ?",
+    "answer": "Un selfie"
+  },
+  {
+    "id": "burger-029",
+    "theme": "brise-theme",
+    "text": "Quel grand mammifère marin est le plus gros animal vivant sur Terre ?",
+    "answer": "La baleine bleue"
+  },
+  {
+    "id": "burger-030",
+    "theme": "numerique",
+    "text": "Dans quel endroit virtuel met-on les fichiers supprimés avant de les effacer définitivement ?",
+    "answer": "La corbeille"
+  },
+  {
+    "id": "burger-031",
+    "theme": "numerique",
+    "text": "Quelle est la marque de consoles de jeux qui fabrique la PlayStation ?",
+    "answer": "Sony"
+  },
+  {
+    "id": "burger-032",
+    "theme": "brise-theme",
+    "text": "Combien de pattes possède une araignée classique ?",
+    "answer": "8"
+  },
+  {
+    "id": "burger-033",
+    "theme": "numerique",
+    "text": "Quel petit accessoire mémoire rectangulaire ou en bâtonnet branche-t-on sur un port USB ?",
+    "answer": "La clé USB"
+  },
+  {
+    "id": "burger-034",
+    "theme": "numerique",
+    "text": "Sur quel bouton cliquons-nous pour enregistrer un travail sur ordinateur ?",
+    "answer": "« Enregistrer » (l'icône de disquette)"
+  },
+  {
+    "id": "burger-035",
+    "theme": "brise-theme",
+    "text": "Quel objet utilise-t-on pour se protéger de la pluie quand on marche dehors ?",
+    "answer": "Le parapluie"
+  },
+  {
+    "id": "burger-036",
+    "theme": "numerique",
+    "text": "Comment s'appelle le petit bonhomme ou visage exprimant une émotion dans nos messages ?",
+    "answer": "L'émoji (le smiley)"
+  },
+  {
+    "id": "burger-037",
+    "theme": "numerique",
+    "text": "Quel appareil pose-t-on sur ses oreilles pour écouter de la musique sans déranger les autres ?",
+    "answer": "Le casque (ou les écouteurs)"
+  },
+  {
+    "id": "burger-038",
+    "theme": "brise-theme",
+    "text": "Quel astre brille pendant la nuit et tourne autour de la Terre ?",
+    "answer": "La Lune"
+  },
+  {
+    "id": "burger-039",
+    "theme": "numerique",
+    "text": "Quel jeu vidéo de blocs en 3D permet de construire des maisons et d'explorer des mondes ?",
+    "answer": "Minecraft"
+  },
+  {
+    "id": "burger-040",
+    "theme": "numerique",
+    "text": "Quelle technologie sans fil permet d'écouter de la musique dans une enceinte portable ?",
+    "answer": "Le Bluetooth"
+  },
+  {
+    "id": "burger-041",
+    "theme": "brise-theme",
+    "text": "Quel aliment italien circulaire est recouvert de sauce tomate et de fromage fondu ?",
+    "answer": "La pizza"
+  },
+  {
+    "id": "burger-042",
+    "theme": "numerique",
+    "text": "Comment appelle-t-on une page personnelle sur un réseau social comme Facebook ou Instagram ?",
+    "answer": "Le profil"
+  },
+  {
+    "id": "burger-043",
+    "theme": "numerique",
+    "text": "Quel mot désigne un virus ou programme dangereux qui peut abîmer un ordinateur ?",
+    "answer": "Un logiciel malveillant (malware)"
+  },
+  {
+    "id": "burger-044",
+    "theme": "brise-theme",
+    "text": "Quelle boisson chaude est fabriquée à partir d'infusion de feuilles séchées ?",
+    "answer": "Le thé"
+  },
+  {
+    "id": "burger-045",
+    "theme": "numerique",
+    "text": "Comment appelle-t-on le fait de faire glisser son doigt vers le haut sur l'écran d'un téléphone ?",
+    "answer": "Swiper (balayer)"
+  },
+  {
+    "id": "burger-046",
+    "theme": "numerique",
+    "text": "Quel câble branche-t-on sur son téléphone le soir pour remplir sa batterie ?",
+    "answer": "Le chargeur"
+  },
+  {
+    "id": "burger-047",
+    "theme": "brise-theme",
+    "text": "Quel véhicule à deux roues sans moteur avance quand on appuie sur les pédales ?",
+    "answer": "Le vélo"
+  },
+  {
+    "id": "burger-048",
+    "theme": "numerique",
+    "text": "Quel terme désigne l'action de récupérer un fichier depuis Internet vers son ordinateur ?",
+    "answer": "Le téléchargement (download)"
+  },
+  {
+    "id": "burger-049",
+    "theme": "numerique",
+    "text": "Quel est le plombier à la casquette rouge le plus connu de l'histoire du jeu vidéo ?",
+    "answer": "Mario"
+  },
+  {
+    "id": "burger-050",
+    "theme": "brise-theme",
+    "text": "De quelle couleur est une pomme Granny Smith mûre ?",
+    "answer": "Verte"
+  },
+  {
+    "id": "burger-051",
+    "theme": "numerique",
+    "text": "Quel nom porte le réseau mondial qui relie tous les ordinateurs entre eux ?",
+    "answer": "Internet"
+  },
+  {
+    "id": "burger-052",
+    "theme": "numerique",
+    "text": "Comment appelle-t-on la photo d'arrière-plan affichée sur l'écran d'accueil ?",
+    "answer": "Le fond d'écran"
+  },
+  {
+    "id": "burger-053",
+    "theme": "brise-theme",
+    "text": "Combien d'heures compte une journée complète ?",
+    "answer": "24"
+  },
+  {
+    "id": "burger-054",
+    "theme": "numerique",
+    "text": "Quel navigateur internet d'Apple possède un logo représentant une boussole ?",
+    "answer": "Safari"
+  },
+  {
+    "id": "burger-055",
+    "theme": "numerique",
+    "text": "Quel appareil photo miniature est directement intégré dans nos smartphones modernes ?",
+    "answer": "La caméra (l'appareil photo du téléphone)"
+  },
+  {
+    "id": "burger-056",
+    "theme": "brise-theme",
+    "text": "Quel petit insecte produit le miel délicieux qu'on mange au petit-déjeuner ?",
+    "answer": "L'abeille"
+  },
+  {
+    "id": "burger-057",
+    "theme": "numerique",
+    "text": "Quel mot utilise-t-on pour dire qu'un téléphone n'a plus de batterie du tout ?",
+    "answer": "« À plat » (déchargé)"
+  },
+  {
+    "id": "burger-058",
+    "theme": "numerique",
+    "text": "Quel service d'abonnement permet d'écouter de la musique en illimité sur son téléphone ?",
+    "answer": "Spotify ou Deezer"
+  },
+  {
+    "id": "burger-059",
+    "theme": "brise-theme",
+    "text": "Dans quel océan se situe la grande île de Madagascar ?",
+    "answer": "L'océan Indien"
+  },
+  {
+    "id": "burger-060",
+    "theme": "numerique",
+    "text": "Quel symbole s'affiche dans la barre d'adresse d'un site sécurisé ?",
+    "answer": "Le cadenas (HTTPS)"
+  },
+  {
+    "id": "burger-061",
+    "theme": "numerique",
+    "text": "Quelle commande rapide clavier associe-t-on au mot « Copier » (Ctrl + ...) ?",
+    "answer": "Ctrl + C"
+  },
+  {
+    "id": "burger-062",
+    "theme": "brise-theme",
+    "text": "Combien de roues possède une voiture de tourisme standard ?",
+    "answer": "4"
+  },
+  {
+    "id": "burger-063",
+    "theme": "numerique",
+    "text": "Comment appelle-t-on l'ensemble des touches sur lesquelles on tape du texte ?",
+    "answer": "Le clavier"
+  },
+  {
+    "id": "burger-064",
+    "theme": "numerique",
+    "text": "Quel réseau social permet de publier des photos carrées avec des filtres colorés ?",
+    "answer": "Instagram"
+  },
+  {
+    "id": "burger-065",
+    "theme": "brise-theme",
+    "text": "Quel animal domestique miaule et adore attraper les souris ?",
+    "answer": "Le chat"
+  },
+  {
+    "id": "burger-066",
+    "theme": "numerique",
+    "text": "Comment appelle-t-on la tablette tactile fabriquée et vendue par la marque Apple ?",
+    "answer": "L'iPad"
+  },
+  {
+    "id": "burger-067",
+    "theme": "brise-theme",
+    "text": "Quelle est la boisson transparente indispensable pour s'hydrater tous les jours ?",
+    "answer": "L'eau"
+  },
+  {
+    "id": "burger-068",
+    "theme": "numerique",
+    "text": "Quel mot anglais désigne les jeux en ligne jouables à plusieurs personnes en même temps ?",
+    "answer": "Multijoueur (multiplayer)"
+  },
+  {
+    "id": "burger-069",
+    "theme": "numerique",
+    "text": "Comment appelle-t-on le petit dossier jaune où l'on range ses documents sur ordinateur ?",
+    "answer": "Un dossier"
+  },
+  {
+    "id": "burger-070",
+    "theme": "brise-theme",
+    "text": "Dans quel pays se trouve la célèbre Tour Eiffel ?",
+    "answer": "La France"
+  },
+  {
+    "id": "burger-071",
+    "theme": "numerique",
+    "text": "Quelle application de visioconférence utilise un logo bleu avec une petite caméra blanche ?",
+    "answer": "Zoom"
+  },
+  {
+    "id": "burger-072",
+    "theme": "numerique",
+    "text": "Quel type d'ordinateur transportable peut se refermer comme un livre ?",
+    "answer": "L'ordinateur portable"
+  },
+  {
+    "id": "burger-073",
+    "theme": "brise-theme",
+    "text": "Combien de mois y a-t-il dans une année civile complète ?",
+    "answer": "12"
+  },
+  {
+    "id": "burger-074",
+    "theme": "numerique",
+    "text": "Comment s'appelle la boîte noire ou blanche fournie par son opérateur pour avoir Internet à la maison ?",
+    "answer": "La box Internet"
+  },
+  {
+    "id": "burger-075",
+    "theme": "numerique",
+    "text": "Quel bouton en forme de pouce vers le haut clique-t-on pour aimer un contenu en ligne ?",
+    "answer": "« J'aime » (Like)"
+  },
+  {
+    "id": "burger-076",
+    "theme": "brise-theme",
+    "text": "Quel est le nom du gros mammifère marin noir et blanc qui saute dans les spectacles marins ?",
+    "answer": "L'orque"
+  },
+  {
+    "id": "burger-077",
+    "theme": "numerique",
+    "text": "Comment s'appelle l'assistant vocal d'Apple qui répond quand on dit « Dis... » ?",
+    "answer": "Siri"
+  },
+  {
+    "id": "burger-078",
+    "theme": "numerique",
+    "text": "Quel signe met-on à la fin d'une phrase qui pose une question ?",
+    "answer": "Le point d'interrogation (?)"
+  },
+  {
+    "id": "burger-079",
+    "theme": "brise-theme",
+    "text": "Quel est le sport qui se joue avec un ballon rond et 11 joueurs par équipe ?",
+    "answer": "Le football"
+  },
+  {
+    "id": "burger-080",
+    "theme": "numerique",
+    "text": "Comment appelle-t-on le fait de remettre à zéro un téléphone ou un ordinateur bloqué ?",
+    "answer": "Le réinitialiser (ou le redémarrer)"
+  },
+  {
+    "id": "burger-081",
+    "theme": "numerique",
+    "text": "Quel mot désigne les messages envoyés par des escrocs pour voler un compte ?",
+    "answer": "L'hameçonnage (phishing)"
+  },
+  {
+    "id": "burger-082",
+    "theme": "brise-theme",
+    "text": "Quel fruit jaune et allongé adorent manger les singes ?",
+    "answer": "La banane"
+  },
+  {
+    "id": "burger-083",
+    "theme": "numerique",
+    "text": "Comment appelle-t-on le petit carré de code noir et blanc qu'on scanne avec son téléphone ?",
+    "answer": "Le QR code"
+  },
+  {
+    "id": "burger-084",
+    "theme": "numerique",
+    "text": "Quelle application permet d'envoyer des photos qui disparaissent après quelques secondes ?",
+    "answer": "Snapchat"
+  },
+  {
+    "id": "burger-085",
+    "theme": "brise-theme",
+    "text": "Combien d'yeux possède un être humain en bonne santé ?",
+    "answer": "2"
+  },
+  {
+    "id": "burger-086",
+    "theme": "numerique",
+    "text": "Quelle est la touche la plus longue sur un clavier d'ordinateur ?",
+    "answer": "La barre d'espace"
+  },
+  {
+    "id": "burger-087",
+    "theme": "brise-theme",
+    "text": "Quel continent est le plus grand en superficie sur la planète ?",
+    "answer": "L'Asie"
+  },
+  {
+    "id": "burger-088",
+    "theme": "numerique",
+    "text": "Quel petit animal virtuel ou réel utilise-t-on sur un tapis à côté de son clavier ?",
+    "answer": "La souris"
+  },
+  {
+    "id": "burger-089",
+    "theme": "numerique",
+    "text": "Comment s'appelle l'espace de stockage virtuel « dans les nuages » accessible par Internet ?",
+    "answer": "Le cloud"
+  },
+  {
+    "id": "burger-090",
+    "theme": "brise-theme",
+    "text": "Quelle saison se caractérise par la chute des feuilles des arbres ?",
+    "answer": "L'automne"
+  },
+  {
+    "id": "burger-091",
+    "theme": "numerique",
+    "text": "Quel mot utilise-t-on pour désigner le fait de suivre une personne ou une page sur un réseau social ?",
+    "answer": "S'abonner (follow)"
+  },
+  {
+    "id": "burger-092",
+    "theme": "numerique",
+    "text": "Quel est l'outil qui permet de rechercher un mot sur une page web (Ctrl + F) ?",
+    "answer": "La recherche (« Rechercher »)"
+  },
+  {
+    "id": "burger-093",
+    "theme": "brise-theme",
+    "text": "Quel est le métal précieux jaune avec lequel on fabrique de nombreuses alliances de mariage ?",
+    "answer": "L'or"
+  },
+  {
+    "id": "burger-094",
+    "theme": "numerique",
+    "text": "Quel mot désigne une fausse information qui se propage rapidement sur Internet (fake ...) ?",
+    "answer": "Une fake news (infox)"
+  },
+  {
+    "id": "burger-095",
+    "theme": "numerique",
+    "text": "Quel appareil de salon permet de brancher des manettes pour jouer sur sa télévision ?",
+    "answer": "La console de jeux"
+  },
+  {
+    "id": "burger-096",
+    "theme": "brise-theme",
+    "text": "Quel mammifère marin réputé très intelligent adore faire des bonds hors de l'eau ?",
+    "answer": "Le dauphin"
+  },
+  {
+    "id": "burger-097",
+    "theme": "numerique",
+    "text": "Quel type de batterie rechargeable équipe la plupart des téléphones et ordinateurs portables ?",
+    "answer": "La batterie lithium-ion"
+  },
+  {
+    "id": "burger-098",
+    "theme": "numerique",
+    "text": "Comment s'appelle la page principale sur laquelle on arrive quand on ouvre un site web ?",
+    "answer": "La page d'accueil"
+  },
+  {
+    "id": "burger-099",
+    "theme": "brise-theme",
+    "text": "Quel est l'astre très chaud qui éclaire et chauffe la Terre pendant la journée ?",
+    "answer": "Le Soleil"
+  },
+  {
+    "id": "burger-100",
+    "theme": "numerique",
+    "text": "Quel petit mot anglais signifie « branché » ou « connecté à Internet » ?",
+    "answer": "Online"
+  }
+]
