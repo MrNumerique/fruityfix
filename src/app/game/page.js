@@ -205,27 +205,15 @@ const GamePage = () => {
           <div className="text-center">
             <p className="text-6xl mb-3">🐉</p>
             <h2 className="text-xl font-bold text-red-400">Combat final !</h2>
-            <p className="text-zinc-400 text-sm mt-1">Veux-tu attaquer le dragon ?</p>
           </div>
           {dragonParticipants.includes(currentPlayer.id) ? (
-            <div className="text-center">
-              <p className="text-green-400 font-semibold">⚔️ Tu attaques le dragon !</p>
-              <p className="text-zinc-500 text-sm mt-1">En attente du résultat…</p>
+            <div className="text-center flex flex-col gap-2">
+              <p className="text-green-400 font-semibold text-lg">⚔️ Tu participes à l'attaque !</p>
+              <p className="text-zinc-500 text-sm">En attente du résultat…</p>
             </div>
           ) : (
-            <div className="flex flex-col gap-3 w-full">
-              <button
-                onClick={() => joinDragon(currentPlayer.id)}
-                className="w-full py-4 rounded-2xl bg-red-700 hover:bg-red-600 text-base font-semibold transition-colors"
-              >
-                ⚔️ Attaquer le dragon
-              </button>
-              <button
-                onClick={() => { window.location.href = "/"; }}
-                className="w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-sm font-medium transition-colors text-zinc-400"
-              >
-                Passer
-              </button>
+            <div className="text-center">
+              <p className="text-zinc-500 text-sm">Tu n'attaques pas le dragon cette fois.</p>
             </div>
           )}
         </div>
