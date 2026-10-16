@@ -132,10 +132,11 @@ const GamePage = () => {
           setLoading(false);
           return;
         }
+        const difficulty = serverPlayer.difficulty ?? "debutant";
         return Promise.all([fetchJson("/api/vrai-faux"), fetchDrawn()])
           .then(([items, drawn]) => {
-            const remaining = items.filter((item) => !drawn.vraiFaux.includes(item.id));
-            if (remaining.length === 0) { showToast("Tous les vrai ou faux ont été tirés."); setLoading(false); return; }
+            const remaining = items.filter((item) => !drawn.vraiFaux.includes(item.id) && item.difficulty === difficulty);
+            if (remaining.length === 0) { showToast("Tous les vrai ou faux de ce niveau ont été tirés."); setLoading(false); return; }
             const picked = remaining[Math.floor(Math.random() * remaining.length)];
             markDrawn("vraiFaux", picked.id);
             setVraiFaux(picked);
