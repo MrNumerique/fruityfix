@@ -3,7 +3,16 @@ import path from "path";
 
 const filePath = path.join(process.cwd(), "data", "game.json");
 
-const EMPTY_GAME = { players: [], gameState: "idle", pendingValidations: [], dragonParticipants: [] };
+const EMPTY_GAME = {
+  players: [],
+  gameState: "idle",
+  pendingValidations: [],
+  dragonParticipants: [],
+  dragonQuestions: [],
+  dragonCurrent: null,
+  dragonAsked: [],
+  dragonOutcome: null,
+};
 
 export const readGame = () => {
   if (!fs.existsSync(filePath)) return { ...EMPTY_GAME };

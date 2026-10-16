@@ -28,7 +28,7 @@ const ConfirmModal = ({ title, description, confirmLabel, confirmClass, onConfir
 );
 
 const AdminPage = () => {
-  const { players, gameState, pendingValidations, dragonParticipants, setGameState, addPlayer, adjustPlayerScore, deletePlayer, renamePlayer, setPlayerDifficulty, setPlayerActionCategory, setQuestionToken, setActionToken, setVraiFauxToken, validateAction, rejectAction, startDragon, resolveDragon, resetGame } = useGame();
+  const { players, gameState, pendingValidations, dragonParticipants, dragon, setGameState, addPlayer, adjustPlayerScore, deletePlayer, renamePlayer, setPlayerDifficulty, setPlayerActionCategory, setQuestionToken, setActionToken, setVraiFauxToken, validateAction, rejectAction, startDragon, showDragonQuestion, resolveDragon, resetGame } = useGame();
   const [newName, setNewName] = useState("");
   const [showResetModal, setShowResetModal] = useState(false);
   const [showTerminerModal, setShowTerminerModal] = useState(false);
@@ -477,6 +477,49 @@ const AdminPage = () => {
                   : players.filter((p) => dragonParticipants.includes(p.id)).map((p) => p.name).join(", ")}
               </p>
             </div>
+
+            {dragon.questions.length > 0 && (
+              <div className="flex flex-col gap-2">
+                <div className="flex items-baseline justify-between">
+                  <h3 className="text-xs font-bold text-red-300 uppercase tracking-widest">🍔 Burger de la mort</h3>
+                  <span className="text-xs text-zinc-500">{dragon.asked.length} / {dragon.questions.length} posées</span>
+                </div>
+                <ol className="flex flex-col gap-2">
+                  {dragon.questions.map((q, index) => {
+                    const isCurrent = dragon.current === index;
+                    const isAsked = dragon.asked.includes(index);
+                    return (
+                      <li key={q.id}>
+                        <button
+                          onClick={() => showDragonQuestion(index)}
+                          className={`w-full text-left rounded-xl px-4 py-3 flex gap-3 transition-colors border ${
+                            isCurrent
+                              ? "bg-red-900/60 border-red-500"
+                              : isAsked
+                                ? "bg-zinc-900/60 border-zinc-800 opacity-60"
+                                : "bg-zinc-900 border-zinc-800 hover:border-red-800"
+                          }`}
+                        >
+                          <span className="font-mono text-sm text-red-400 w-6 shrink-0">{index + 1}</span>
+                          <span className="flex-1 flex flex-col gap-1 min-w-0">
+                            <span className="text-sm text-zinc-100">
+                              {q.text}
+                              {q.theme === "brise-theme" && (
+                                <span className="ml-2 text-[10px] uppercase tracking-wide text-amber-400">brise-thème</span>
+                              )}
+                            </span>
+                            <span className="text-sm font-semibold text-green-400">→ {q.answer}</span>
+                          </span>
+                          <span className="text-xs text-zinc-500 shrink-0">
+                            {isCurrent ? "À l'écran" : isAsked ? "Posée ✓" : "Afficher"}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            )}
 
             <div className="flex items-center gap-2">
               <span className="text-xs text-zinc-400">Points perdus si défaite :</span>

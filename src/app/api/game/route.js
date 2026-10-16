@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import fs from "fs";
+import path from "path";
 import { readGame, writeGame } from "@/lib/gameFile";
 
 const EDITABLE_FIELDS = ["name", "characterName", "difficulty", "actionCategories", "questionToken", "actionToken", "vraiFauxToken"];
@@ -10,6 +12,31 @@ const updatePlayers = (data, ids, update) => ({
   ...data,
   players: data.players.map((p) => (ids.includes(p.id) ? update(p) : p)),
 });
+
+const BURGER_PATH = path.join(process.cwd(), "data", "dragon", "burger.json");
+const BURGER_SIZE = 20;
+const BURGER_BRISE_THEME = 3;
+
+const shuffle = (list) => {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+};
+
+const drawBurger = () => {
+  const bank = JSON.parse(fs.readFileSync(BURGER_PATH, "utf-8"));
+  const briseTheme = shuffle(bank.filter((q) => q.theme === "brise-theme")).slice(0, BURGER_BRISE_THEME);
+  const numerique = shuffle(bank.filter((q) => q.theme !== "brise-theme")).slice(0, BURGER_SIZE - briseTheme.length);
+  const drawn = shuffle([...numerique, ...briseTheme]);
+  const firstNumerique = drawn.findIndex((q) => q.theme !== "brise-theme");
+  if (firstNumerique > 0) [drawn[0], drawn[firstNumerique]] = [drawn[firstNumerique], drawn[0]];
+  return drawn;
+};
+
+const DRAGON_RESET = { dragonQuestions: [], dragonCurrent: null, dragonAsked: [], dragonOutcome: null };
 
 const OPERATIONS = {
   addPlayer: (data, { name }) => ({
@@ -44,8 +71,16 @@ const OPERATIONS = {
 
   startDragon: (data, { participants }) => ({
     ...data,
+    ...DRAGON_RESET,
     gameState: "dragon",
     dragonParticipants: participants,
+    dragonQuestions: drawBurger(),
+  }),
+
+  showDragonQuestion: (data, { index }) => ({
+    ...data,
+    dragonCurrent: index,
+    dragonAsked: [...new Set([...data.dragonAsked, index])],
   }),
 
   joinDragon: (data, { playerId }) => ({
@@ -58,10 +93,16 @@ const OPERATIONS = {
     const next = outcome === "defeat"
       ? updatePlayers(data, finalParticipants, (p) => ({ ...p, score: Math.max(0, p.score - pointsLost) }))
       : data;
-    return { ...next, gameState: "over", dragonParticipants: finalParticipants };
+    return {
+      ...next,
+      gameState: "over",
+      dragonParticipants: finalParticipants,
+      dragonCurrent: null,
+      dragonOutcome: data.gameState === "dragon" ? outcome : null,
+    };
   },
 
-  reset: () => ({ players: [], gameState: "idle", pendingValidations: [], dragonParticipants: [] }),
+  reset: () => ({ players: [], gameState: "idle", pendingValidations: [], dragonParticipants: [], ...DRAGON_RESET }),
 };
 
 export const GET = () => NextResponse.json(readGame());
