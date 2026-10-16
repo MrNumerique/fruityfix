@@ -2,6 +2,7 @@
   {
     "id": "vf-ori-01",
     "category": "origines-et-pionniers",
+    "difficulty": "intermediaire",
     "text": "En 1947, des ingénieurs ont retrouvé un vrai papillon de nuit coincé dans un ordinateur et l'ont noté comme le « premier vrai cas de bug ».",
     "answer": true,
     "explanation": "L'équipe de Grace Hopper l'a collé dans le cahier de bord du Harvard Mark II. Le mot « bug » existait déjà avant, mais cette anecdote l'a rendu célèbre.",
@@ -10,6 +11,7 @@
   {
     "id": "vf-ori-02",
     "category": "origines-et-pionniers",
+    "difficulty": "debutant",
     "text": "L'ENIAC, l'un des premiers ordinateurs (1946), pesait 3 tonnes et tenait sur un grand bureau.",
     "answer": false,
     "explanation": "Il pesait environ 30 tonnes et occupait une pièce entière.",
@@ -18,6 +20,7 @@
   {
     "id": "vf-ori-03",
     "category": "origines-et-pionniers",
+    "difficulty": "intermediaire",
     "text": "Ada Lovelace a écrit le tout premier algorithme informatique en 1843, bien avant l'existence des ordinateurs.",
     "answer": true,
     "explanation": "Elle l'a écrit pour la « machine analytique » de Charles Babbage, une machine qui n'a jamais été terminée.",
@@ -26,6 +29,7 @@
   {
     "id": "vf-ori-04",
     "category": "origines-et-pionniers",
+    "difficulty": "avance",
     "text": "Le premier microprocesseur commercialisé par Intel en 1971 servait à faire fonctionner une console de jeux vidéo.",
     "answer": false,
     "explanation": "L'Intel 4004 a été conçu pour une calculatrice de la marque japonaise Busicom.",
@@ -34,6 +38,7 @@
   {
     "id": "vf-ori-05",
     "category": "origines-et-pionniers",
+    "difficulty": "intermediaire",
     "text": "La première webcam a été inventée à l'Université de Cambridge pour surveiller le niveau d'une cafetière sans se déplacer.",
     "answer": true,
     "explanation": "En 1991, des chercheurs filmaient la cafetière de leur couloir pour savoir s'il restait du café avant de se lever.",
@@ -42,6 +47,7 @@
   {
     "id": "vf-ori-06",
     "category": "origines-et-pionniers",
+    "difficulty": "intermediaire",
     "text": "Le langage de programmation « Python » ne doit pas son nom au serpent, mais à la troupe d'humoristes britanniques Monty Python.",
     "answer": true,
     "explanation": "Son créateur, Guido van Rossum, était fan de leur série « Monty Python's Flying Circus ».",
@@ -50,6 +56,7 @@
   {
     "id": "vf-ori-07",
     "category": "origines-et-pionniers",
+    "difficulty": "debutant",
     "text": "Le tout premier logo d'Apple, en 1976, était déjà la pomme croquée.",
     "answer": false,
     "explanation": "Le premier logo représentait Isaac Newton assis sous un pommier. La pomme croquée est arrivée dès 1977.",
@@ -58,6 +65,7 @@
   {
     "id": "vf-ori-08",
     "category": "origines-et-pionniers",
+    "difficulty": "debutant",
     "text": "Le mot « pixel » est la contraction de « Picture Element » (élément d'image).",
     "answer": true,
     "explanation": "Un pixel est le plus petit point d'une image numérique.",
@@ -66,6 +74,7 @@
   {
     "id": "vf-ori-09",
     "category": "origines-et-pionniers",
+    "difficulty": "avance",
     "text": "Avant de fonder Microsoft, Bill Gates et Paul Allen avaient créé une entreprise de jeux vidéo.",
     "answer": false,
     "explanation": "Leur première entreprise, Traf-O-Data, analysait le trafic routier à partir de compteurs placés sur les routes.",
@@ -74,6 +83,7 @@
   {
     "id": "vf-ori-10",
     "category": "origines-et-pionniers",
+    "difficulty": "debutant",
     "text": "Le nom « Google » vient d'une faute d'orthographe du mot « googol », qui désigne un 1 suivi de 100 zéros.",
     "answer": true,
     "explanation": "Le nom évoque l'immense quantité d'informations que le moteur de recherche veut organiser.",
@@ -82,9 +92,73 @@
   {
     "id": "vf-ori-11",
     "category": "origines-et-pionniers",
+    "difficulty": "avance",
     "text": "Le Fortran, premier langage de programmation de haut niveau largement utilisé, a été créé en 1997.",
     "answer": false,
     "explanation": "Il a été créé en 1957 chez IBM, et il est encore utilisé aujourd'hui pour des calculs scientifiques.",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-12",
+    "category": "origines-et-pionniers",
+    "difficulty": "debutant",
+    "text": "Le premier iPhone est sorti en 2017.",
+    "answer": false,
+    "explanation": "Il a été présenté par Steve Jobs en 2007. Il a popularisé les smartphones à écran tactile.",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-13",
+    "category": "origines-et-pionniers",
+    "difficulty": "debutant",
+    "text": "Le tout premier SMS, envoyé en 1992, disait « Merry Christmas » (Joyeux Noël).",
+    "answer": true,
+    "explanation": "Il a été envoyé au Royaume-Uni par un ingénieur, depuis un ordinateur vers un téléphone portable.",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-14",
+    "category": "origines-et-pionniers",
+    "difficulty": "intermediaire",
+    "text": "Le World Wide Web a été inventé au CERN, près de Genève, par Tim Berners-Lee.",
+    "answer": true,
+    "explanation": "Il l'a imaginé en 1989 pour que les chercheurs partagent leurs documents, et il a créé le tout premier site web.",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-15",
+    "category": "origines-et-pionniers",
+    "difficulty": "intermediaire",
+    "text": "Le mathématicien Alan Turing a aidé à casser le code de la machine Enigma, utilisée par l'armée allemande pendant la Seconde Guerre mondiale.",
+    "answer": true,
+    "explanation": "Son travail à Bletchley Park, en Angleterre, a permis de lire des messages secrets allemands.",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-16",
+    "category": "origines-et-pionniers",
+    "difficulty": "avance",
+    "text": "Le Macintosh d'Apple, sorti en 1984, a été le premier ordinateur personnel vendu au grand public.",
+    "answer": false,
+    "explanation": "Bien avant lui, l'Altair 8800 (1975) ou l'Apple II (1977) étaient déjà vendus aux particuliers.",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-17",
+    "category": "origines-et-pionniers",
+    "difficulty": "avance",
+    "text": "Le transistor, composant de base de tous les processeurs, a été inventé en 1987.",
+    "answer": false,
+    "explanation": "Il a été inventé en 1947 aux laboratoires Bell, aux États-Unis. Un processeur actuel en contient des milliards.",
+    "points": 5
+  },
+  {
+    "id": "vf-ori-18",
+    "category": "origines-et-pionniers",
+    "difficulty": "avance",
+    "text": "Le système d'exploitation Linux a été créé en 1991 par un étudiant finlandais, Linus Torvalds.",
+    "answer": true,
+    "explanation": "Il est libre et gratuit. On le retrouve dans les serveurs, les box Internet, Android… et le Raspberry Pi de ce jeu.",
     "points": 5
   }
 ]

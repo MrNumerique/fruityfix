@@ -2,6 +2,7 @@
   {
     "id": "vf-ia-01",
     "category": "ia-et-algorithmes",
+    "difficulty": "avance",
     "text": "Le premier programme d'intelligence artificielle capable de jouer seul aux dames date de 2001.",
     "answer": false,
     "explanation": "Il date de 1951 : il a été écrit par Christopher Strachey, au Royaume-Uni.",
@@ -10,6 +11,7 @@
   {
     "id": "vf-ia-02",
     "category": "ia-et-algorithmes",
+    "difficulty": "debutant",
     "text": "Les « captchas » où l'on coche les feux rouges ou les passages piétons servent aussi à entraîner des IA à reconnaître le monde réel.",
     "answer": true,
     "explanation": "En répondant, vous aidez les machines à apprendre à reconnaître les objets sur les images.",
@@ -18,6 +20,7 @@
   {
     "id": "vf-ia-03",
     "category": "ia-et-algorithmes",
+    "difficulty": "intermediaire",
     "text": "En 1997, le superordinateur Deep Blue d'IBM a perdu son match contre le champion du monde d'échecs Garry Kasparov.",
     "answer": false,
     "explanation": "Deep Blue a gagné : c'était la première fois qu'une machine battait un champion du monde en match.",
@@ -26,6 +29,7 @@
   {
     "id": "vf-ia-04",
     "category": "ia-et-algorithmes",
+    "difficulty": "avance",
     "text": "Une IA ne comprend pas le sens des mots : elle transforme le texte en grands tableaux de nombres pour calculer des probabilités.",
     "answer": true,
     "explanation": "Elle prédit le mot le plus probable à partir de tout ce qu'elle a vu pendant son entraînement.",
@@ -34,6 +38,7 @@
   {
     "id": "vf-ia-05",
     "category": "ia-et-algorithmes",
+    "difficulty": "intermediaire",
     "text": "Le « test de Turing » consiste à faire discuter un humain avec une machine pour voir s'il devine qu'il parle à un ordinateur.",
     "answer": true,
     "explanation": "Il a été imaginé en 1950 par le mathématicien britannique Alan Turing.",
@@ -42,6 +47,7 @@
   {
     "id": "vf-ia-06",
     "category": "ia-et-algorithmes",
+    "difficulty": "intermediaire",
     "text": "Les voitures autonomes se repèrent uniquement grâce au GPS.",
     "answer": false,
     "explanation": "Elles combinent caméras, radars et souvent des capteurs laser (LiDAR) qui recréent une carte 3D de leur environnement en temps réel.",
@@ -50,6 +56,7 @@
   {
     "id": "vf-ia-07",
     "category": "ia-et-algorithmes",
+    "difficulty": "intermediaire",
     "text": "Le langage binaire (0 et 1) est le seul langage que le processeur comprend directement.",
     "answer": true,
     "explanation": "Tous les autres langages de programmation sont traduits en binaire avant d'être exécutés.",
@@ -58,6 +65,7 @@
   {
     "id": "vf-ia-08",
     "category": "ia-et-algorithmes",
+    "difficulty": "debutant",
     "text": "Les filtres anti-spam reposent sur des employés qui lisent les e-mails pour trier les publicités.",
     "answer": false,
     "explanation": "Ce sont des algorithmes qui calculent la probabilité qu'un e-mail soit indésirable, à partir des mots et de l'expéditeur.",
@@ -66,9 +74,73 @@
   {
     "id": "vf-ia-09",
     "category": "ia-et-algorithmes",
+    "difficulty": "avance",
     "text": "Un arbre de décision est un algorithme simple qui fonctionne par une suite de choix de type « oui » ou « non ».",
     "answer": true,
     "explanation": "Par exemple : « Le message contient-il un lien ? Oui → l'expéditeur est-il connu ? Non → suspect ».",
+    "points": 5
+  },
+  {
+    "id": "vf-ia-10",
+    "category": "ia-et-algorithmes",
+    "difficulty": "debutant",
+    "text": "Une intelligence artificielle comme ChatGPT ne peut jamais se tromper.",
+    "answer": false,
+    "explanation": "Elle peut inventer des informations fausses tout en ayant l'air sûre d'elle. Il faut toujours vérifier.",
+    "points": 5
+  },
+  {
+    "id": "vf-ia-11",
+    "category": "ia-et-algorithmes",
+    "difficulty": "debutant",
+    "text": "Les vidéos proposées par YouTube ou TikTok sont choisies par un algorithme à partir de ce que vous avez déjà regardé.",
+    "answer": true,
+    "explanation": "L'algorithme cherche à vous garder le plus longtemps possible sur l'application.",
+    "points": 5
+  },
+  {
+    "id": "vf-ia-12",
+    "category": "ia-et-algorithmes",
+    "difficulty": "intermediaire",
+    "text": "Un « deepfake » est une vidéo ou une voix truquée par une IA pour faire dire ou faire à quelqu'un ce qu'il n'a jamais fait.",
+    "answer": true,
+    "explanation": "Ces trucages sont de plus en plus réalistes : vérifiez la source avant de partager une vidéo surprenante.",
+    "points": 5
+  },
+  {
+    "id": "vf-ia-13",
+    "category": "ia-et-algorithmes",
+    "difficulty": "intermediaire",
+    "text": "Une IA qui crée des images copie-colle des morceaux de photos trouvées sur Internet au moment où on lui demande.",
+    "answer": false,
+    "explanation": "Elle ne cherche rien sur Internet : elle fabrique une nouvelle image à partir de ce qu'elle a appris pendant son entraînement.",
+    "points": 5
+  },
+  {
+    "id": "vf-ia-14",
+    "category": "ia-et-algorithmes",
+    "difficulty": "avance",
+    "text": "Les IA comme ChatGPT découpent le texte en petits morceaux appelés « tokens », qui ne sont pas toujours des mots entiers.",
+    "answer": true,
+    "explanation": "Un mot long peut être découpé en plusieurs tokens. C'est sur ces morceaux que l'IA fait ses calculs.",
+    "points": 5
+  },
+  {
+    "id": "vf-ia-15",
+    "category": "ia-et-algorithmes",
+    "difficulty": "avance",
+    "text": "En 2016, le programme AlphaGo a perdu tous ses matchs contre les champions humains du jeu de go.",
+    "answer": false,
+    "explanation": "AlphaGo a battu le champion Lee Sedol 4 parties à 1, un exploit que l'on pensait impossible avant des années.",
+    "points": 5
+  },
+  {
+    "id": "vf-ia-16",
+    "category": "ia-et-algorithmes",
+    "difficulty": "avance",
+    "text": "Le terme « intelligence artificielle » a été inventé dans les années 2010, avec l'arrivée des assistants vocaux.",
+    "answer": false,
+    "explanation": "Il date de 1956, lors d'une conférence de chercheurs à l'université de Dartmouth, aux États-Unis.",
     "points": 5
   }
 ]
