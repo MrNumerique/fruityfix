@@ -153,6 +153,7 @@ export const GameProvider = ({ children }) => {
     setDragonParticipants([]);
     save([], "idle", [], []);
     fetch("/api/screen", { method: "DELETE" });
+    fetch("/api/drawn", { method: "DELETE" });
   };
 
   return (

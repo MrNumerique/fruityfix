@@ -11,7 +11,6 @@ const GamePage = () => {
   const [question, setQuestion] = useState(null);
   const [action, setAction] = useState(null);
   const [selected, setSelected] = useState(null);
-  const [answered, setAnswered] = useState([]);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [toast, setToast] = useState(null);
@@ -51,6 +50,18 @@ const GamePage = () => {
     });
   };
 
+  const fetchJson = (url) => fetch(url).then((r) => r.json());
+
+  const fetchDrawn = () => fetchJson(`/api/drawn?playerId=${currentPlayer.id}`);
+
+  const markDrawn = (type, id) => {
+    fetch("/api/drawn", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ playerId: currentPlayer.id, type, id }),
+    });
+  };
+
   const handleDrawQuestion = () => {
     setLoading(true);
     fetch("/api/game")
@@ -63,12 +74,12 @@ const GamePage = () => {
           return;
         }
         const difficulty = serverPlayer.difficulty ?? "debutant";
-        return fetch("/api/questions")
-          .then((r) => r.json())
-          .then((questions) => {
-            const remaining = questions.filter((q) => !answered.includes(q.id) && q.difficulty === difficulty);
-            if (remaining.length === 0) { setLoading(false); return; }
+        return Promise.all([fetchJson("/api/questions"), fetchDrawn()])
+          .then(([questions, drawn]) => {
+            const remaining = questions.filter((q) => !drawn.questions.includes(q.id) && q.difficulty === difficulty);
+            if (remaining.length === 0) { showToast("Toutes les questions de ce niveau ont été tirées."); setLoading(false); return; }
             const picked = remaining[Math.floor(Math.random() * remaining.length)];
+            markDrawn("questions", picked.id);
             setQuestion(picked);
             showOnScreen("question", picked.text, serverPlayer);
             setSelected(null);
@@ -90,15 +101,16 @@ const GamePage = () => {
         }
         const difficulty = serverPlayer.difficulty ?? "debutant";
         const categories = serverPlayer.actionCategories ?? ["telephone", "ordinateur"];
-        return fetch("/api/actions")
-          .then((r) => r.json())
-          .then((actions) => {
+        return Promise.all([fetchJson("/api/actions"), fetchDrawn()])
+          .then(([actions, drawn]) => {
             const filtered = actions.filter((a) =>
               a.difficulty === difficulty &&
-              (a.category === "commun" || categories.includes(a.category))
+              (a.category === "commun" || categories.includes(a.category)) &&
+              !drawn.actions.includes(a.id)
             );
-            if (filtered.length === 0) { showToast("Aucune action disponible pour ce niveau."); setLoading(false); return; }
+            if (filtered.length === 0) { showToast("Toutes les actions de ce niveau ont été tirées."); setLoading(false); return; }
             const picked = filtered[Math.floor(Math.random() * filtered.length)];
+            markDrawn("actions", picked.id);
             setAction(picked);
             showOnScreen("action", picked.text, serverPlayer);
             setSubmitted(false);
@@ -110,7 +122,6 @@ const GamePage = () => {
   const handleAnswer = (answerId) => {
     if (selected) return;
     setSelected(answerId);
-    setAnswered((prev) => [...prev, question.id]);
 
     if (answerId === question.correctId && currentPlayer) {
       fetch("/api/score", {

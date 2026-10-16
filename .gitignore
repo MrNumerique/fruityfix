@@ -42,3 +42,4 @@ next-env.d.ts
 
 # écran de partie
 /data/screen.json
+/data/drawn.json
