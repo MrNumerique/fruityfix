@@ -10,6 +10,8 @@ const GamePage = () => {
   const [currentPlayer, setCurrentPlayer] = useState(null);
   const [question, setQuestion] = useState(null);
   const [action, setAction] = useState(null);
+  const [vraiFaux, setVraiFaux] = useState(null);
+  const [vraiFauxAnswer, setVraiFauxAnswer] = useState(null);
   const [selected, setSelected] = useState(null);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -117,6 +119,57 @@ const GamePage = () => {
             setLoading(false);
           });
       });
+  };
+
+  const handleDrawVraiFaux = () => {
+    setLoading(true);
+    fetch("/api/game")
+      .then((r) => r.json())
+      .then((data) => {
+        const serverPlayer = data.players.find((p) => p.id === currentPlayer?.id);
+        if (!serverPlayer?.vraiFauxToken) {
+          showToast("Attendez que le MJ vous attribue un vrai ou faux.");
+          setLoading(false);
+          return;
+        }
+        return Promise.all([fetchJson("/api/vrai-faux"), fetchDrawn()])
+          .then(([items, drawn]) => {
+            const remaining = items.filter((item) => !drawn.vraiFaux.includes(item.id));
+            if (remaining.length === 0) { showToast("Tous les vrai ou faux ont été tirés."); setLoading(false); return; }
+            const picked = remaining[Math.floor(Math.random() * remaining.length)];
+            markDrawn("vraiFaux", picked.id);
+            setVraiFaux(picked);
+            showOnScreen("vraiFaux", picked.text, serverPlayer);
+            setVraiFauxAnswer(null);
+            setLoading(false);
+          });
+      });
+  };
+
+  const handleVraiFauxAnswer = (value) => {
+    if (vraiFauxAnswer !== null) return;
+    setVraiFauxAnswer(value);
+
+    if (value === vraiFaux.answer) {
+      fetch("/api/score", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ playerId: currentPlayer.id, points: vraiFaux.points }),
+      });
+    }
+
+    fetch("/api/vrai-faux-token", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ playerId: currentPlayer.id, value: false }),
+    });
+  };
+
+  const getVraiFauxClass = (value) => {
+    if (vraiFauxAnswer === null) return "bg-zinc-800 hover:bg-zinc-700 border border-zinc-700";
+    if (value === vraiFaux.answer) return "bg-green-800 border border-green-600";
+    if (value === vraiFauxAnswer) return "bg-red-900 border border-red-700";
+    return "bg-zinc-800 border border-zinc-700 opacity-40";
   };
 
   const handleAnswer = (answerId) => {
@@ -250,7 +303,7 @@ const GamePage = () => {
         </div>
       )}
 
-      {gameState === "playing" && !question && !action && (
+      {gameState === "playing" && !question && !action && !vraiFaux && (
         <div className="flex flex-col items-center gap-4 py-8">
           <button
             onClick={handleDrawQuestion}
@@ -265,6 +318,13 @@ const GamePage = () => {
             className="w-full px-6 py-4 bg-purple-600 hover:bg-purple-500 disabled:opacity-50 rounded-2xl text-base font-semibold transition-colors"
           >
             {loading ? "Chargement…" : "Réaliser une action"}
+          </button>
+          <button
+            onClick={handleDrawVraiFaux}
+            disabled={loading}
+            className="w-full px-6 py-4 bg-amber-600 hover:bg-amber-500 disabled:opacity-50 rounded-2xl text-base font-semibold transition-colors"
+          >
+            {loading ? "Chargement…" : "Vrai ou faux ?"}
           </button>
         </div>
       )}
@@ -296,6 +356,47 @@ const GamePage = () => {
             >
               Retour à l&apos;accueil →
             </button>
+          )}
+        </>
+      )}
+
+      {gameState === "playing" && vraiFaux && (
+        <>
+          <div className="bg-zinc-800 rounded-2xl px-5 py-6 text-center flex flex-col gap-2">
+            <p className="text-xs text-amber-400 uppercase tracking-widest font-semibold">Vrai ou faux ?</p>
+            <p className="text-base font-medium leading-relaxed">{vraiFaux.text}</p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            {[true, false].map((value) => (
+              <button
+                key={String(value)}
+                onClick={() => handleVraiFauxAnswer(value)}
+                disabled={vraiFauxAnswer !== null}
+                className={`rounded-xl py-6 text-lg font-bold transition-colors ${getVraiFauxClass(value)}`}
+              >
+                {value ? "Vrai" : "Faux"}
+              </button>
+            ))}
+          </div>
+
+          {vraiFauxAnswer !== null && (
+            <>
+              <div className="bg-zinc-800/60 rounded-xl px-4 py-4 flex flex-col gap-1">
+                <p className={`text-sm font-semibold ${vraiFauxAnswer === vraiFaux.answer ? "text-green-400" : "text-red-400"}`}>
+                  {vraiFauxAnswer === vraiFaux.answer ? `Bonne réponse ! +${vraiFaux.points} pts` : `Raté, c'était ${vraiFaux.answer ? "vrai" : "faux"}.`}
+                </p>
+                {vraiFaux.explanation && (
+                  <p className="text-sm text-zinc-300 leading-relaxed">{vraiFaux.explanation}</p>
+                )}
+              </div>
+              <button
+                onClick={() => { window.location.href = "/"; }}
+                className="w-full py-3 rounded-xl bg-zinc-700 hover:bg-zinc-600 text-sm font-medium transition-colors text-center"
+              >
+                Retour à l&apos;accueil →
+              </button>
+            </>
           )}
         </>
       )}

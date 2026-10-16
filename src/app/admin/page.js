@@ -28,7 +28,7 @@ const ConfirmModal = ({ title, description, confirmLabel, confirmClass, onConfir
 );
 
 const AdminPage = () => {
-  const { players, gameState, pendingValidations, dragonParticipants, setGameState, addPlayer, adjustPlayerScore, deletePlayer, renamePlayer, setPlayerDifficulty, setPlayerActionCategory, setQuestionToken, setActionToken, validateAction, rejectAction, startDragon, resolveDragon, resetGame } = useGame();
+  const { players, gameState, pendingValidations, dragonParticipants, setGameState, addPlayer, adjustPlayerScore, deletePlayer, renamePlayer, setPlayerDifficulty, setPlayerActionCategory, setQuestionToken, setActionToken, setVraiFauxToken, validateAction, rejectAction, startDragon, resolveDragon, resetGame } = useGame();
   const [newName, setNewName] = useState("");
   const [showResetModal, setShowResetModal] = useState(false);
   const [showTerminerModal, setShowTerminerModal] = useState(false);
@@ -390,6 +390,17 @@ const AdminPage = () => {
                     }`}
                   >
                     {player.actionToken ? "Action ✓" : "Action"}
+                  </button>
+
+                  <button
+                    onClick={() => setVraiFauxToken(player.id, !player.vraiFauxToken)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                      player.vraiFauxToken
+                        ? "bg-amber-600 hover:bg-amber-500 text-white"
+                        : "bg-zinc-700 hover:bg-zinc-600 text-zinc-400"
+                    }`}
+                  >
+                    {player.vraiFauxToken ? "Vrai/Faux ✓" : "Vrai/Faux"}
                   </button>
 
                   {player.sessionToken && (

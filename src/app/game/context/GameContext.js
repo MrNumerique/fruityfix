@@ -67,6 +67,8 @@ export const GameProvider = ({ children }) => {
 
   const setActionToken = (id, value) => updatePlayer(id, { actionToken: value });
 
+  const setVraiFauxToken = (id, value) => updatePlayer(id, { vraiFauxToken: value });
+
   const handleSetGameState = (value) => send("setGameState", { value });
 
   const validateAction = (validationId, playerId, points) =>
@@ -103,6 +105,7 @@ export const GameProvider = ({ children }) => {
         setPlayerActionCategory,
         setQuestionToken,
         setActionToken,
+        setVraiFauxToken,
         validateAction,
         rejectAction,
         startDragon,

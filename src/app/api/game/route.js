@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { readGame, writeGame } from "@/lib/gameFile";
 
-const EDITABLE_FIELDS = ["name", "characterName", "difficulty", "actionCategories", "questionToken", "actionToken"];
+const EDITABLE_FIELDS = ["name", "characterName", "difficulty", "actionCategories", "questionToken", "actionToken", "vraiFauxToken"];
 
 const pick = (fields) =>
   Object.fromEntries(Object.entries(fields ?? {}).filter(([key]) => EDITABLE_FIELDS.includes(key)));

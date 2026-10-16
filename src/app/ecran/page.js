@@ -6,6 +6,7 @@ import { useGame } from "../game/context/GameContext";
 const TYPE_STYLES = {
   question: { label: "Question", color: "text-blue-400", border: "border-blue-500/40" },
   action:   { label: "Action",   color: "text-purple-400", border: "border-purple-500/40" },
+  vraiFaux: { label: "Vrai ou faux", color: "text-amber-400", border: "border-amber-500/40" },
 };
 
 const EcranPage = () => {

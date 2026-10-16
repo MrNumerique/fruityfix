@@ -10,12 +10,12 @@ const writeData = (data) => fs.writeFileSync(filePath, JSON.stringify(data, null
 export const GET = (req) => {
   const playerId = req.nextUrl.searchParams.get("playerId");
   const entry = readData()[playerId] ?? {};
-  return NextResponse.json({ questions: entry.questions ?? [], actions: entry.actions ?? [] });
+  return NextResponse.json({ questions: entry.questions ?? [], actions: entry.actions ?? [], vraiFaux: entry.vraiFaux ?? [] });
 };
 
 export const POST = async (req) => {
   const { playerId, type, id } = await req.json();
-  if (!playerId || !id || !["questions", "actions"].includes(type)) {
+  if (!playerId || !id || !["questions", "actions", "vraiFaux"].includes(type)) {
     return NextResponse.json({ error: "Paramètres invalides" }, { status: 400 });
   }
   const data = readData();
