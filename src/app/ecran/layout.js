@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "FruityFix — Écran",
+  title: "Antre en ligne — Écran",
 };
 
 const EcranLayout = ({ children }) => {

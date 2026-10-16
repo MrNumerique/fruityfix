@@ -30,7 +30,7 @@ const EcranPage = () => {
   return (
     <main className="flex-1 flex flex-col p-12">
       <header className="flex items-center justify-between">
-        <span className="text-3xl font-bold tracking-tight">FruityFix</span>
+        <span className="text-3xl font-bold tracking-tight">Antre en ligne</span>
         <span className="text-4xl">🐉</span>
       </header>
 

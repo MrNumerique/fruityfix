@@ -58,7 +58,7 @@ const Home = () => {
     <div className="min-h-screen bg-zinc-900 text-white flex flex-col items-center justify-center p-6">
       <div className="w-full max-w-sm flex flex-col items-center gap-8">
         <div className="text-center">
-          <h1 className="text-4xl font-bold tracking-tight">FruityFix</h1>
+          <h1 className="text-4xl font-bold tracking-tight">Antre en ligne</h1>
           <p className="mt-2 text-zinc-400 text-sm">Jeu de culture numérique</p>
         </div>
 

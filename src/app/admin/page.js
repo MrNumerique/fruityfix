@@ -174,7 +174,7 @@ const AdminPage = () => {
       )}
 
       <header className="w-full px-6 py-4 border-b border-zinc-800 flex items-center justify-between">
-        <span className="text-lg font-bold tracking-tight">FruityFix — Admin</span>
+        <span className="text-lg font-bold tracking-tight">Antre en ligne — Admin</span>
         <span className={`text-xs font-medium px-3 py-1 rounded-full ${state.color}`}>
           {state.label}
         </span>
