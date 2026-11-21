@@ -1,0 +1,28 @@
+# Projet repris de l'ancien stack /data/docker/stacks/antreenligne (image ghcr) : même nom de
+# projet et même nom de service, pour réutiliser le conteneur et le volume existants
+# (antreenligne_fruityfix_data). Image construite sur le host à partir de ce dossier.
+name: antreenligne
+
+services:
+  fruityfix:
+    build: .
+    image: fruityfix:local
+    container_name: antreenligne
+    restart: unless-stopped
+    volumes:
+      - fruityfix_data:/app/data
+    networks:
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=proxy
+      - traefik.http.routers.fruityfix.rule=Host(`antreenligne.nelsonlab.fr`)
+      - traefik.http.routers.fruityfix.entrypoints=web
+      - traefik.http.services.fruityfix.loadbalancer.server.port=3000
+
+networks:
+  proxy:
+    external: true
+
+volumes:
+  fruityfix_data:

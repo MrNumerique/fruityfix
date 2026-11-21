@@ -44,3 +44,6 @@ next-env.d.ts
 /data/screen.json
 /data/drawn.json
 /data/game.json.tmp
+
+# homelab
+/Makefile
