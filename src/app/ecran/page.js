@@ -14,12 +14,6 @@ const MEDALS = ["🥇", "🥈", "🥉"];
 
 const DIFFICULTY_LABELS = { debutant: "Débutant", intermediaire: "Intermédiaire", avance: "Avancé" };
 
-const TOKENS = [
-  { field: "questionToken", label: "Question", className: "bg-blue-500/20 text-blue-300 border-blue-500/40" },
-  { field: "actionToken", label: "Action", className: "bg-purple-500/20 text-purple-300 border-purple-500/40" },
-  { field: "vraiFauxToken", label: "Vrai/Faux", className: "bg-amber-500/20 text-amber-300 border-amber-500/40" },
-];
-
 const displayName = (player) => player.characterName || player.name;
 
 const DragonHealth = ({ total, hits }) => {
@@ -285,19 +279,11 @@ const Scoreboard = ({ players, activeId, waiting }) => {
                 )}
               </p>
             </div>
-            <div className="flex flex-wrap gap-2 min-h-9">
-              {waiting ? (
-                <span className={`text-lg ${player.sessionToken ? "text-green-400" : "text-zinc-500"}`}>
-                  {player.sessionToken ? "● Connecté" : "○ Pas encore connecté"}
-                </span>
-              ) : (
-                TOKENS.filter((t) => player[t.field]).map((t) => (
-                  <span key={t.field} className={`text-lg font-semibold rounded-full border px-4 py-1 ${t.className}`}>
-                    {t.label}
-                  </span>
-                ))
-              )}
-            </div>
+            {waiting && (
+              <span className={`text-lg ${player.sessionToken ? "text-green-400" : "text-zinc-500"}`}>
+                {player.sessionToken ? "● Connecté" : "○ Pas encore connecté"}
+              </span>
+            )}
           </div>
         );
       })}
