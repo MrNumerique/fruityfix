@@ -5,21 +5,26 @@ import { useGame } from "../game/context/GameContext";
 import { STATE_LABELS } from "@/lib/constants";
 import { Avatar, PLAYER_COLORS } from "@/components/Pixel";
 
+const BUTTON = "px-bouton transition-colors disabled:opacity-30 disabled:cursor-not-allowed";
+const NEUTRAL = "bg-px-bord text-px-texte hover:bg-px-violet";
+const FILLED = "text-px-fond hover:brightness-110";
+const MODAL = "bg-px-panneau border-4 border-px-texte shadow-[8px_8px_0_#000] p-6 w-80 flex flex-col gap-4";
+
 const ConfirmModal = ({ title, description, confirmLabel, confirmClass, onConfirm, onCancel }) => (
   <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
-    <div className="bg-px-panneau border border-px-bord p-6 w-80 flex flex-col gap-4">
+    <div className={MODAL}>
       <h2 className="font-pixel text-base text-px-jaune">{title}</h2>
       <p className="text-2xl text-px-doux">{description}</p>
       <div className="flex gap-3 justify-end">
         <button
           onClick={onCancel}
-          className="px-bouton px-4 py-2 bg-px-bord hover:bg-px-violet text-2xl transition-colors"
+          className={`${BUTTON} ${NEUTRAL} px-4 py-2 text-2xl`}
         >
           Annuler
         </button>
         <button
           onClick={onConfirm}
-          className={`px-bouton px-4 py-2 text-2xl transition-colors ${confirmClass}`}
+          className={`${BUTTON} ${FILLED} px-4 py-2 text-2xl ${confirmClass}`}
         >
           {confirmLabel}
         </button>
@@ -106,26 +111,26 @@ const AdminPage = () => {
           title="Réinitialiser la partie ?"
           description="Tous les joueurs et scores seront supprimés. Cette action est irréversible."
           confirmLabel="Confirmer"
-          confirmClass="bg-px-rouge text-px-fond hover:brightness-110"
+          confirmClass="bg-px-rouge"
           onConfirm={handleConfirmReset}
           onCancel={() => setShowResetModal(false)}
         />
       )}
       {showDragonModal && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
-          <div className="bg-px-panneau border border-px-bord p-6 w-80 flex flex-col gap-4">
+          <div className={MODAL}>
             <h2 className="font-pixel text-base text-px-rouge">COMBAT DRAGON</h2>
             <p className="text-2xl text-px-doux">Sélectionne les joueurs qui participent à l&apos;attaque.</p>
             <div className="flex flex-col gap-2">
               {players.map((p) => (
-                <label key={p.id} className="flex items-center gap-3 bg-px-case px-4 py-3 cursor-pointer">
+                <label key={p.id} className="flex items-center gap-3 bg-px-case border-2 border-px-bord px-4 py-3 text-2xl cursor-pointer">
                   <input
                     type="checkbox"
                     checked={selectedForDragon.includes(p.id)}
                     onChange={(e) => setSelectedForDragon((prev) =>
                       e.target.checked ? [...prev, p.id] : prev.filter((id) => id !== p.id)
                     )}
-                    className="accent-[#ffcf3f] w-4 h-4"
+                    className="accent-[#ffcf3f] size-5"
                   />
                   <span className="flex-1">{p.name}</span>
                   <span className="text-2xl text-px-doux">{p.score} pts</span>
@@ -135,14 +140,14 @@ const AdminPage = () => {
             <div className="flex gap-3 justify-end">
               <button
                 onClick={() => setShowDragonModal(false)}
-                className="px-bouton px-4 py-2 bg-px-bord hover:bg-px-violet text-2xl transition-colors"
+                className={`${BUTTON} ${NEUTRAL} px-4 py-2 text-2xl`}
               >
                 Annuler
               </button>
               <button
                 onClick={handleConfirmDragon}
                 disabled={selectedForDragon.length === 0}
-                className="px-bouton px-4 py-2 bg-px-rouge text-px-fond hover:bg-px-rouge text-px-fond disabled:opacity-30 disabled:cursor-not-allowed text-2xl transition-colors"
+                className={`${BUTTON} ${FILLED} bg-px-rouge px-4 py-2 text-2xl`}
               >
                 Lancer l&apos;attaque
               </button>
@@ -153,19 +158,19 @@ const AdminPage = () => {
 
       {showTerminerModal && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
-          <div className="bg-px-panneau border border-px-bord p-6 w-80 flex flex-col gap-4">
+          <div className={MODAL}>
             <h2 className="font-pixel text-base text-px-jaune">TERMINER</h2>
             <p className="text-2xl text-px-doux">Sélectionne les joueurs qui apparaîtront dans le classement final.</p>
             <div className="flex flex-col gap-2">
               {players.map((p) => (
-                <label key={p.id} className="flex items-center gap-3 bg-px-case px-4 py-3 cursor-pointer">
+                <label key={p.id} className="flex items-center gap-3 bg-px-case border-2 border-px-bord px-4 py-3 text-2xl cursor-pointer">
                   <input
                     type="checkbox"
                     checked={selectedForRanking.includes(p.id)}
                     onChange={(e) => setSelectedForRanking((prev) =>
                       e.target.checked ? [...prev, p.id] : prev.filter((id) => id !== p.id)
                     )}
-                    className="accent-[#ffcf3f] w-4 h-4"
+                    className="accent-[#ffcf3f] size-5"
                   />
                   <span className="flex-1">{p.name}</span>
                   <span className="text-2xl text-px-doux">{p.score} pts</span>
@@ -175,14 +180,14 @@ const AdminPage = () => {
             <div className="flex gap-3 justify-end">
               <button
                 onClick={() => setShowTerminerModal(false)}
-                className="px-bouton px-4 py-2 bg-px-bord hover:bg-px-violet text-2xl transition-colors"
+                className={`${BUTTON} ${NEUTRAL} px-4 py-2 text-2xl`}
               >
                 Annuler
               </button>
               <button
                 onClick={handleConfirmTerminer}
                 disabled={selectedForRanking.length === 0}
-                className="px-bouton px-4 py-2 bg-px-bleu text-px-fond hover:brightness-110 disabled:opacity-30 disabled:cursor-not-allowed text-2xl transition-colors"
+                className={`${BUTTON} ${FILLED} bg-px-bleu px-4 py-2 text-2xl`}
               >
                 Terminer
               </button>
@@ -191,9 +196,9 @@ const AdminPage = () => {
         </div>
       )}
 
-      <header className="w-full px-6 py-4 border-b border-px-bord flex items-center justify-between">
-        <span className="font-pixel text-base text-px-jaune [text-shadow:3px_3px_0_#8b5cff]">ANTRE EN LIGNE <span className="text-px-doux">· ADMIN</span></span>
-        <span className={`font-pixel text-xs px-3 py-2 shadow-[3px_3px_0_#000] ${state.color}`}>
+      <header className="w-full px-5 py-4 border-b-4 border-px-bord bg-px-panneau flex items-center justify-between gap-4">
+        <span className="font-pixel text-sm leading-relaxed text-px-jaune [text-shadow:2px_2px_0_#8b5cff]">ANTRE EN LIGNE<span className="block text-xs text-px-doux [text-shadow:none]">ADMIN</span></span>
+        <span className={`font-pixel text-xs whitespace-nowrap px-3 py-2 shadow-[3px_3px_0_#000] ${state.color}`}>
           {state.label}
         </span>
       </header>
@@ -206,34 +211,34 @@ const AdminPage = () => {
             <button
               onClick={() => setGameState("playing")}
               disabled={gameState === "playing"}
-              className="px-bouton px-4 py-2 bg-px-vert text-px-fond hover:bg-px-vert text-px-fond disabled:opacity-30 disabled:cursor-not-allowed text-2xl transition-colors"
+              className={`${BUTTON} ${FILLED} bg-px-vert px-4 py-2 text-2xl`}
             >
               Démarrer
             </button>
             <button
               onClick={() => setGameState("paused")}
               disabled={gameState !== "playing"}
-              className="px-bouton px-4 py-2 bg-px-orange text-px-fond hover:brightness-110 disabled:opacity-30 disabled:cursor-not-allowed text-2xl transition-colors"
+              className={`${BUTTON} ${FILLED} bg-px-orange px-4 py-2 text-2xl`}
             >
               Pause
             </button>
             <button
               onClick={handleOpenDragon}
               disabled={gameState !== "playing"}
-              className="px-bouton px-4 py-2 bg-px-rouge text-px-fond hover:bg-px-rouge text-px-fond disabled:opacity-30 disabled:cursor-not-allowed text-2xl transition-colors"
+              className={`${BUTTON} ${FILLED} bg-px-rouge px-4 py-2 text-2xl`}
             >
-              🐉 Combat Dragon
+              Combat Dragon
             </button>
             <button
               onClick={handleOpenTerminer}
               disabled={gameState === "idle" || gameState === "over" || gameState === "dragon"}
-              className="px-bouton px-4 py-2 bg-px-bord hover:bg-px-violet disabled:opacity-30 disabled:cursor-not-allowed text-2xl transition-colors"
+              className={`${BUTTON} ${NEUTRAL} px-4 py-2 text-2xl`}
             >
               Terminer
             </button>
             <button
               onClick={() => setShowResetModal(true)}
-              className="px-bouton px-4 py-2 bg-px-rouge text-px-fond hover:bg-px-rouge text-px-fond text-2xl transition-colors"
+              className={`${BUTTON} bg-px-panneau text-px-rouge border-2 border-px-rouge hover:bg-px-rouge hover:text-px-fond px-4 py-2 text-2xl`}
             >
               Reset
             </button>
@@ -255,14 +260,14 @@ const AdminPage = () => {
                 style={{ borderColor: PLAYER_COLORS[index % PLAYER_COLORS.length] }}
               >
 
-                {/* Ligne haute : nom + score + supprimer */}
-                <div className="flex items-center gap-3 px-4 py-3 border-b border-px-bord">
+                <div className="flex flex-wrap items-center gap-3 px-4 py-3 border-b-2 border-px-bord">
                   <Avatar player={player} index={index} color={PLAYER_COLORS[index % PLAYER_COLORS.length]} className="size-12 shrink-0" />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="text-3xl truncate">{player.name}</span>
                       <button
                         onClick={() => startEditing(player)}
+                        aria-label="Renommer"
                         className="text-px-doux hover:text-px-jaune text-2xl transition-colors"
                       >
                         ✎
@@ -271,35 +276,38 @@ const AdminPage = () => {
                     {player.characterName && (
                       <span className="text-xl text-px-jaune truncate block">{player.characterName}</span>
                     )}
-                    <span className={`text-xl ${player.sessionToken ? "text-px-vert" : "text-px-doux"}`}>
-                      {player.sessionToken ? "Connecté" : "En attente"}
+                    <span className={`block text-xl whitespace-nowrap ${player.sessionToken ? "text-px-vert" : "text-px-doux"}`}>
+                      {player.sessionToken ? "● Connecté" : "○ Pas connecté"}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1">
+                  <div className="order-last w-full flex items-center justify-center gap-3">
                     <button
                       onClick={() => adjustPlayerScore(player.id, -1)}
-                      className="px-bouton w-8 h-8 flex items-center justify-center bg-px-bord hover:bg-px-violet text-3xl font-bold transition-colors"
+                      aria-label="Retirer un point"
+                      className={`${BUTTON} ${NEUTRAL} size-11 grid place-items-center font-pixel text-base`}
                     >
                       −
                     </button>
-                    <span className="w-16 text-center text-2xl">{player.score} pts</span>
+                    <span className="w-24 text-center font-pixel text-lg">{player.score}<span className="font-retro text-xl text-px-doux ml-1">pts</span></span>
                     <button
                       onClick={() => adjustPlayerScore(player.id, 1)}
-                      className="px-bouton w-8 h-8 flex items-center justify-center bg-px-bord hover:bg-px-violet text-3xl font-bold transition-colors"
+                      aria-label="Ajouter un point"
+                      className={`${BUTTON} ${NEUTRAL} size-11 grid place-items-center font-pixel text-base`}
                     >
                       +
                     </button>
                   </div>
                   <button
                     onClick={() => deletePlayer(player.id)}
-                    className="px-bouton w-8 h-8 flex items-center justify-center bg-px-rouge/20 hover:bg-px-rouge text-px-fond text-px-rouge transition-colors text-2xl"
+                    aria-label="Supprimer le joueur"
+                    className={`${BUTTON} size-11 grid place-items-center bg-px-panneau text-px-rouge border-2 border-px-rouge hover:bg-px-rouge hover:text-px-fond font-pixel text-sm`}
                   >
                     ✕
                   </button>
                 </div>
 
                 {editingId === player.id && (
-                  <form onSubmit={handleSaveEdit} className="border-b border-px-bord px-4 py-3 flex flex-col gap-2 bg-px-fond/60">
+                  <form onSubmit={handleSaveEdit} className="border-b-2 border-px-bord px-4 py-3 flex flex-col gap-2 bg-px-fond/60">
                     <label className="flex flex-col gap-1 text-xl text-px-doux">
                       Nom
                       <input
@@ -307,7 +315,7 @@ const AdminPage = () => {
                         value={editName}
                         onChange={(e) => setEditName(e.target.value)}
                         autoFocus
-                        className="bg-px-bord px-3 py-2 text-2xl text-px-texte"
+                        className="px-3 py-2 text-2xl"
                       />
                     </label>
                     <label className="flex flex-col gap-1 text-xl text-px-doux">
@@ -317,21 +325,21 @@ const AdminPage = () => {
                         value={editCharacter}
                         onChange={(e) => setEditCharacter(e.target.value)}
                         placeholder="Aucun"
-                        className="bg-px-bord px-3 py-2 text-2xl text-px-texte placeholder:text-px-doux"
+                        className="px-3 py-2 text-2xl placeholder:text-px-doux/60"
                       />
                     </label>
                     <div className="flex gap-2 justify-end">
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className="px-bouton px-3 py-1.5 bg-px-bord hover:bg-px-violet text-xl transition-colors text-px-doux"
+                        className={`${BUTTON} ${NEUTRAL} px-3 py-1.5 text-xl`}
                       >
                         Annuler
                       </button>
                       <button
                         type="submit"
                         disabled={!editName.trim()}
-                        className="px-bouton px-3 py-1.5 bg-px-bleu text-px-fond hover:bg-px-bleu text-px-fond disabled:opacity-30 text-xl transition-colors"
+                        className={`${BUTTON} ${FILLED} bg-px-bleu px-3 py-1.5 text-xl`}
                       >
                         Enregistrer
                       </button>
@@ -339,12 +347,11 @@ const AdminPage = () => {
                   </form>
                 )}
 
-                {/* Validation en attente */}
                 {pendingValidations.filter((v) => v.playerId === player.id).map((v) => {
                   const pts = validationPoints[v.id] ?? v.points ?? 20;
                   return (
-                    <div key={v.id} className="border-b border-px-bord px-4 py-3 flex flex-col gap-2 bg-px-mauve/15">
-                      <p className="text-xl text-px-mauve uppercase tracking-wide">Action à valider</p>
+                    <div key={v.id} className="border-b-2 border-px-bord px-4 py-3 flex flex-col gap-2 bg-px-mauve/15">
+                      <p className="font-pixel text-xs text-px-mauve">ACTION À VALIDER</p>
                       <p className="text-2xl text-px-texte">{v.actionText}</p>
                       <div className="flex items-center gap-2">
                         <input
@@ -352,19 +359,19 @@ const AdminPage = () => {
                           min={0}
                           value={pts}
                           onChange={(e) => setValidationPoints((prev) => ({ ...prev, [v.id]: Number(e.target.value) }))}
-                          className="w-20 bg-px-bord px-3 py-1 text-2xl text-center"
+                          className="w-20 px-3 py-1 text-2xl text-center"
                         />
                         <span className="text-xl text-px-doux">pts</span>
                         <div className="flex gap-2 ml-auto">
                           <button
                             onClick={() => rejectAction(v.id)}
-                            className="px-bouton px-3 py-1.5 bg-px-bord hover:bg-px-violet text-xl transition-colors text-px-doux"
+                            className={`${BUTTON} ${NEUTRAL} px-3 py-1.5 text-xl`}
                           >
                             Rejeter
                           </button>
                           <button
                             onClick={() => validateAction(v.id, v.playerId, pts)}
-                            className="px-bouton px-3 py-1.5 bg-px-mauve text-px-fond hover:brightness-110 text-xl transition-colors"
+                            className={`${BUTTON} ${FILLED} bg-px-mauve px-3 py-1.5 text-xl`}
                           >
                             Valider
                           </button>
@@ -374,25 +381,24 @@ const AdminPage = () => {
                   );
                 })}
 
-                {/* Ligne basse : tokens + config */}
                 <div className="flex flex-wrap items-center gap-2 px-4 py-3">
                   <button
                     onClick={() => setQuestionToken(player.id, !player.questionToken)}
-                    className={`px-bouton px-3 py-1.5 text-xl transition-colors ${ player.questionToken ? "bg-px-bleu text-px-fond hover:brightness-110 text-px-texte" : "bg-px-bord hover:bg-px-violet text-px-doux" }`}
+                    className={`${BUTTON} px-3 py-1.5 text-xl ${player.questionToken ? `${FILLED} bg-px-bleu` : NEUTRAL}`}
                   >
                     {player.questionToken ? "Question ✓" : "Question"}
                   </button>
 
                   <button
                     onClick={() => setActionToken(player.id, !player.actionToken)}
-                    className={`px-bouton px-3 py-1.5 text-xl transition-colors ${ player.actionToken ? "bg-px-mauve text-px-fond hover:brightness-110 text-px-texte" : "bg-px-bord hover:bg-px-violet text-px-doux" }`}
+                    className={`${BUTTON} px-3 py-1.5 text-xl ${player.actionToken ? `${FILLED} bg-px-mauve` : NEUTRAL}`}
                   >
                     {player.actionToken ? "Action ✓" : "Action"}
                   </button>
 
                   <button
                     onClick={() => setVraiFauxToken(player.id, !player.vraiFauxToken)}
-                    className={`px-bouton px-3 py-1.5 text-xl transition-colors ${ player.vraiFauxToken ? "bg-px-jaune text-px-fond hover:brightness-110 text-px-texte" : "bg-px-bord hover:bg-px-violet text-px-doux" }`}
+                    className={`${BUTTON} px-3 py-1.5 text-xl ${player.vraiFauxToken ? `${FILLED} bg-px-jaune` : NEUTRAL}`}
                   >
                     {player.vraiFauxToken ? "Vrai/Faux ✓" : "Vrai/Faux"}
                   </button>
@@ -400,7 +406,7 @@ const AdminPage = () => {
                   {player.sessionToken && (
                     <button
                       onClick={() => releasePlayer(player.id)}
-                      className="px-bouton px-3 py-1.5 bg-px-orange text-px-fond hover:bg-px-orange text-px-fond text-xl transition-colors"
+                      className={`${BUTTON} ${FILLED} bg-px-orange px-3 py-1.5 text-xl`}
                     >
                       Libérer session
                     </button>
@@ -410,7 +416,7 @@ const AdminPage = () => {
                     <select
                       value={player.difficulty ?? "debutant"}
                       onChange={(e) => setPlayerDifficulty(player.id, e.target.value)}
-                      className="bg-px-bord text-xl px-2 py-1 text-px-texte"
+                      className="text-xl px-2 py-1"
                     >
                       <option value="debutant">Débutant</option>
                       <option value="intermediaire">Intermédiaire</option>
@@ -449,11 +455,11 @@ const AdminPage = () => {
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 placeholder="Nom du joueur"
-                className="flex-1 bg-px-case px-4 py-2 text-2xl placeholder:text-px-doux/60"
+                className="flex-1 px-4 py-2 text-2xl placeholder:text-px-doux/60"
               />
               <button
                 type="submit"
-                className="px-bouton px-4 py-2 bg-px-bleu text-px-fond hover:bg-px-bleu text-px-fond text-2xl transition-colors"
+                className={`${BUTTON} ${FILLED} bg-px-bleu px-4 py-2 text-2xl`}
               >
                 Ajouter
               </button>
@@ -462,7 +468,7 @@ const AdminPage = () => {
         </section>
 
         {gameState === "dragon" && (
-          <section className="bg-[#3a0f22] border border-px-rouge p-5 flex flex-col gap-4">
+          <section className="bg-[#3a0f22] border-4 border-px-rouge shadow-[6px_6px_0_#000] p-5 flex flex-col gap-4">
             <div>
               <h2 className="font-pixel text-sm text-px-rouge mb-2">COMBAT DRAGON</h2>
               <p className="text-xl text-px-doux">
@@ -474,7 +480,7 @@ const AdminPage = () => {
 
             {dragon.questions.length > 0 && (
               <div className="flex flex-col gap-2">
-                <div className="flex items-baseline justify-between">
+                <div className="flex flex-col gap-1">
                   <h3 className="font-pixel text-xs text-px-rouge">BURGER DE LA MORT</h3>
                   <span className="text-xl text-px-doux">
                     {dragon.asked.length} / {dragon.questions.length} posées · {dragon.hits.length} touché{dragon.hits.length > 1 ? "s" : ""} · PV du dragon : {dragon.questions.length - dragon.hits.length}
@@ -489,29 +495,29 @@ const AdminPage = () => {
                       <li key={q.id} className="flex gap-2">
                         <button
                           onClick={() => showDragonQuestion(index)}
-                          className={`px-bouton flex-1 min-w-0 text-left px-4 py-3 flex gap-3 transition-colors border ${ isCurrent ? "bg-px-rouge/30 border-px-rouge" : isAsked ? "bg-px-fond/60 border-px-bord opacity-60" : "bg-px-panneau border-px-bord hover:border-px-rouge" }`}
+                          className={`${BUTTON} flex-1 min-w-0 text-left px-3 py-3 flex gap-2 border-2 ${isCurrent ? "bg-px-rouge/30 border-px-rouge" : isAsked ? "bg-px-fond/60 border-px-bord opacity-60" : "bg-px-panneau border-px-bord hover:border-px-rouge"}`}
                         >
-                          <span className="text-2xl text-px-rouge w-6 shrink-0">{index + 1}</span>
+                          <span className="text-2xl text-px-rouge w-7 shrink-0">{index + 1}</span>
                           <span className="flex-1 flex flex-col gap-1 min-w-0">
                             <span className="text-2xl text-px-texte">
                               {q.text}
                               {q.theme === "brise-theme" && (
-                                <span className="ml-2 text-2xl uppercase tracking-wide text-px-jaune">brise-thème</span>
+                                <span className="ml-2 text-xl uppercase text-px-jaune">brise-thème</span>
                               )}
                             </span>
                             <span className="text-2xl text-px-vert">→ {q.answer}</span>
-                          </span>
-                          <span className="text-xl text-px-doux shrink-0">
-                            {isCurrent ? "À l'écran" : isAsked ? "Posée ✓" : "Afficher"}
+                            <span className={`text-xl ${isCurrent ? "text-px-jaune" : "text-px-doux"}`}>
+                              {isCurrent ? "▶ À l'écran" : isAsked ? "Posée ✓" : "Afficher à l'écran"}
+                            </span>
                           </span>
                         </button>
                         <button
                           onClick={() => setDragonHit(index, !isHit)}
                           disabled={!isAsked}
                           title="Bonne réponse : le dragon perd 1 PV"
-                          className={`px-bouton w-20 shrink-0 border text-xl transition-colors disabled:opacity-20 disabled:cursor-not-allowed ${ isHit ? "bg-px-vert text-px-fond border-px-vert text-px-texte" : "bg-px-panneau border-px-bord text-px-doux hover:border-px-vert" }`}
+                          className={`${BUTTON} w-20 shrink-0 border-2 text-xl ${isHit ? "bg-px-vert text-px-fond border-px-vert" : "bg-px-panneau border-px-bord text-px-doux hover:border-px-vert hover:text-px-vert"}`}
                         >
-                          {isHit ? "Touché ⚔️" : "Touché ?"}
+                          {isHit ? "Touché !" : "Touché ?"}
                         </button>
                       </li>
                     );
@@ -527,7 +533,7 @@ const AdminPage = () => {
                 min={0}
                 value={dragonPointsLost}
                 onChange={(e) => setDragonPointsLost(Number(e.target.value))}
-                className="w-20 bg-px-case px-3 py-1 text-2xl text-center"
+                className="w-20 px-3 py-1 text-2xl text-center"
               />
             </div>
 
@@ -535,16 +541,16 @@ const AdminPage = () => {
               <button
                 onClick={() => resolveDragon("victory")}
                 disabled={dragonParticipants.length === 0}
-                className="px-bouton flex-1 py-3 bg-px-vert text-px-fond hover:bg-px-vert text-px-fond disabled:opacity-30 disabled:cursor-not-allowed text-2xl transition-colors"
+                className={`${BUTTON} ${FILLED} bg-px-vert flex-1 py-3 text-2xl`}
               >
-                Dragon vaincu ⚔️
+                Dragon vaincu !
               </button>
               <button
                 onClick={() => resolveDragon("defeat", dragonPointsLost)}
                 disabled={dragonParticipants.length === 0}
-                className="px-bouton flex-1 py-3 bg-px-rouge text-px-fond hover:bg-px-rouge text-px-fond disabled:opacity-30 disabled:cursor-not-allowed text-2xl transition-colors"
+                className={`${BUTTON} ${FILLED} bg-px-rouge flex-1 py-3 text-2xl`}
               >
-                Dragon résiste 🐉
+                Dragon résiste…
               </button>
             </div>
           </section>
