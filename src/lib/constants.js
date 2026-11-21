@@ -1,7 +1,7 @@
 export const STATE_LABELS = {
-  idle:    { label: "En attente",  color: "text-zinc-400 bg-zinc-800" },
-  playing: { label: "En cours",    color: "text-green-400 bg-green-900/40" },
-  paused:  { label: "En pause",    color: "text-yellow-400 bg-yellow-900/40" },
-  dragon:  { label: "Combat Dragon", color: "text-red-400 bg-red-900/40" },
-  over:    { label: "Terminée",    color: "text-zinc-400 bg-zinc-800" },
+  idle:    { label: "En attente",  color: "text-px-doux bg-px-case" },
+  playing: { label: "En cours",    color: "text-px-fond bg-px-vert" },
+  paused:  { label: "En pause",    color: "text-px-fond bg-px-orange" },
+  dragon:  { label: "Combat Dragon", color: "text-px-fond bg-px-rouge" },
+  over:    { label: "Terminée",    color: "text-px-doux bg-px-case" },
 };

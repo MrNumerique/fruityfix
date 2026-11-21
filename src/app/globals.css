@@ -1,15 +1,5 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-}
-
 @theme inline {
   --font-pixel: var(--font-pixel-title), monospace;
   --font-retro: var(--font-pixel-text), monospace;
@@ -63,10 +53,43 @@
   }
 }
 
+html {
+  background-color: #14102a;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+.px-bouton {
+  box-shadow: 4px 4px 0 #000;
+  transition: transform 0.05s, box-shadow 0.05s, background-color 0.15s;
+}
+
+.px-bouton:not(:disabled):active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+input,
+select {
+  border: 3px solid #4a4090;
+  background-color: #2a2357;
+  color: #f4efff;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #ffcf3f;
+}
+
+input[type="checkbox"] {
+  border: none;
 }
 
 .ecran-fond {

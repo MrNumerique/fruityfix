@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useGame } from "./context/GameContext";
 import { useRouter } from "next/navigation";
+import { Avatar, PLAYER_COLORS } from "@/components/Pixel";
 
 const GamePage = () => {
   const { players, gameState, dragonParticipants, joinDragon } = useGame();
@@ -190,10 +191,10 @@ const GamePage = () => {
   };
 
   const getVraiFauxClass = (value) => {
-    if (vraiFauxAnswer === null) return "bg-zinc-800 hover:bg-zinc-700 border border-zinc-700";
-    if (value === vraiFaux.answer) return "bg-green-800 border border-green-600";
-    if (value === vraiFauxAnswer) return "bg-red-900 border border-red-700";
-    return "bg-zinc-800 border border-zinc-700 opacity-40";
+    if (vraiFauxAnswer === null) return "bg-px-case hover:bg-px-bord border border-px-bord";
+    if (value === vraiFaux.answer) return "bg-px-vert text-px-fond border border-px-vert";
+    if (value === vraiFauxAnswer) return "bg-[#5a1424] border border-px-rouge";
+    return "bg-px-case border border-px-bord opacity-40";
   };
 
   const handleAnswer = (answerId) => {
@@ -239,13 +240,14 @@ const GamePage = () => {
   };
 
   const getAnswerClass = (answerId) => {
-    if (!selected) return "bg-zinc-800 hover:bg-zinc-700 border border-zinc-700";
-    if (answerId === question.correctId) return "bg-green-800 border border-green-600";
-    if (answerId === selected) return "bg-red-900 border border-red-700";
-    return "bg-zinc-800 border border-zinc-700 opacity-40";
+    if (!selected) return "bg-px-case hover:bg-px-bord border border-px-bord";
+    if (answerId === question.correctId) return "bg-px-vert text-px-fond border border-px-vert";
+    if (answerId === selected) return "bg-[#5a1424] border border-px-rouge";
+    return "bg-px-case border border-px-bord opacity-40";
   };
 
   const me = players.find((p) => p.id === currentPlayer?.id);
+  const myIndex = Math.max(0, players.findIndex((p) => p.id === currentPlayer?.id));
   const ranked = dragonParticipants.length > 0
     ? players.filter((p) => dragonParticipants.includes(p.id))
     : players;
@@ -254,7 +256,7 @@ const GamePage = () => {
   const medals = ["🥇", "🥈", "🥉"];
   const podiumColors = [
     "bg-yellow-500/10 border-yellow-500/40",
-    "bg-zinc-400/10 border-zinc-400/40",
+    "bg-px-texte/10 border-px-texte/60",
     "bg-orange-700/10 border-orange-700/40",
   ];
 
@@ -263,31 +265,29 @@ const GamePage = () => {
       <div className="w-full max-w-sm flex flex-col gap-6 animate-fade-in">
         <div className="text-center">
           <p className="text-3xl mb-1">🏆</p>
-          <h1 className="text-2xl font-bold">Fin de partie !</h1>
-          <p className="text-zinc-500 text-sm mt-1">Voici le classement final</p>
+          <h1 className="font-pixel text-xl text-px-jaune [text-shadow:3px_3px_0_#8b5cff]">FIN DE PARTIE !</h1>
+          <p className="text-px-doux text-2xl mt-1">Voici le classement final</p>
         </div>
 
         <div className="flex flex-col gap-3">
           {sorted.map((player, index) => (
             <div
               key={player.id}
-              className={`flex items-center gap-4 rounded-2xl px-5 py-4 border ${
-                index < 3 ? podiumColors[index] : "bg-zinc-800/50 border-zinc-700"
-              } ${player.id === currentPlayer?.id ? "ring-2 ring-white/20" : ""}`}
+              className={`flex items-center gap-4 px-5 py-4 border ${ index < 3 ? podiumColors[index] : "bg-px-panneau border-px-bord" } ${player.id === currentPlayer?.id ? "ring-2 ring-px-jaune" : ""}`}
             >
               <span className="text-2xl w-8 text-center">
-                {index < 3 ? medals[index] : <span className="text-zinc-500 font-mono text-sm">{index + 1}</span>}
+                {index < 3 ? medals[index] : <span className="text-px-doux text-2xl">{index + 1}</span>}
               </span>
-              <span className={`flex-1 min-w-0 font-semibold ${player.id === currentPlayer?.id ? "text-white" : "text-zinc-200"}`}>
+              <span className={`flex-1 min-w-0 ${player.id === currentPlayer?.id ? "text-px-texte" : "text-px-texte"}`}>
                 <span className="block truncate">
                   {player.characterName || player.name}
-                  {player.id === currentPlayer?.id && <span className="ml-2 text-xs text-zinc-400">(toi)</span>}
+                  {player.id === currentPlayer?.id && <span className="ml-2 text-xl text-px-doux">(toi)</span>}
                 </span>
                 {player.characterName && (
-                  <span className="block text-xs font-normal text-zinc-400 truncate">{player.name}</span>
+                  <span className="block text-xl font-normal text-px-doux truncate">{player.name}</span>
                 )}
               </span>
-              <span className="font-mono font-bold text-lg">{player.score}<span className="text-xs text-zinc-400 ml-1">pts</span></span>
+              <span className="font-pixel text-lg">{player.score}<span className="font-retro text-xl text-px-doux ml-1">pts</span></span>
             </div>
           ))}
         </div>
@@ -299,21 +299,27 @@ const GamePage = () => {
     <div className="w-full max-w-sm flex flex-col gap-6">
 
       {me && (
-        <div className="flex items-center justify-between bg-zinc-800 rounded-2xl px-5 py-4">
-          <div className="min-w-0">
-            <span className="font-semibold text-lg block truncate">{me.characterName || me.name}</span>
+        <div
+          className="flex items-center gap-4 bg-px-panneau border-4 px-4 py-3 shadow-[5px_5px_0_#000]"
+          style={{ borderColor: PLAYER_COLORS[myIndex % PLAYER_COLORS.length] }}
+        >
+          <Avatar player={me} index={myIndex} color={PLAYER_COLORS[myIndex % PLAYER_COLORS.length]} className="size-14 shrink-0" />
+          <div className="min-w-0 flex-1">
+            <span className="font-pixel text-sm block truncate" style={{ color: PLAYER_COLORS[myIndex % PLAYER_COLORS.length] }}>
+              {(me.characterName || me.name).toUpperCase()}
+            </span>
             {me.characterName && (
-              <span className="text-xs text-zinc-400 block truncate">{me.name}</span>
+              <span className="text-xl text-px-doux block truncate">{me.name}</span>
             )}
           </div>
-          <span className="font-mono text-2xl font-bold">
-            {me.score} <span className="text-sm text-zinc-400">pts</span>
+          <span className="font-pixel text-xl">
+            {me.score}<span className="font-retro text-2xl text-px-doux ml-1">pts</span>
           </span>
         </div>
       )}
 
       {gameState === "idle" || gameState === "paused" ? (
-        <div className="text-center text-zinc-500 text-sm py-8">
+        <div className="text-center text-px-doux text-2xl py-8">
           En attente du démarrage de la partie…
         </div>
       ) : null}
@@ -322,16 +328,16 @@ const GamePage = () => {
         <div className="flex flex-col items-center gap-6 py-4">
           <div className="text-center">
             <p className="text-6xl mb-3">🐉</p>
-            <h2 className="text-xl font-bold text-red-400">Combat final !</h2>
+            <h2 className="font-pixel text-lg text-px-rouge [text-shadow:3px_3px_0_#000]">COMBAT FINAL !</h2>
           </div>
           {dragonParticipants.includes(currentPlayer.id) ? (
             <div className="text-center flex flex-col gap-2">
-              <p className="text-green-400 font-semibold text-lg">⚔️ Tu participes à l'attaque !</p>
-              <p className="text-zinc-500 text-sm">En attente du résultat…</p>
+              <p className="text-px-vert text-3xl">⚔️ Tu participes à l'attaque !</p>
+              <p className="text-px-doux text-2xl">En attente du résultat…</p>
             </div>
           ) : (
             <div className="text-center">
-              <p className="text-zinc-500 text-sm">Tu n'attaques pas le dragon cette fois.</p>
+              <p className="text-px-doux text-2xl">Tu n'attaques pas le dragon cette fois.</p>
             </div>
           )}
         </div>
@@ -342,21 +348,21 @@ const GamePage = () => {
           <button
             onClick={handleDrawQuestion}
             disabled={loading}
-            className="w-full px-6 py-4 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 rounded-2xl text-base font-semibold transition-colors"
+            className="px-bouton w-full px-6 py-4 bg-px-bleu text-px-fond hover:brightness-110 disabled:opacity-50 text-2xl transition-colors"
           >
             {loading ? "Chargement…" : "Répondre à une question"}
           </button>
           <button
             onClick={handleDrawAction}
             disabled={loading}
-            className="w-full px-6 py-4 bg-purple-600 hover:bg-purple-500 disabled:opacity-50 rounded-2xl text-base font-semibold transition-colors"
+            className="px-bouton w-full px-6 py-4 bg-px-mauve text-px-fond hover:brightness-110 disabled:opacity-50 text-2xl transition-colors"
           >
             {loading ? "Chargement…" : "Réaliser une action"}
           </button>
           <button
             onClick={handleDrawVraiFaux}
             disabled={loading}
-            className="w-full px-6 py-4 bg-amber-600 hover:bg-amber-500 disabled:opacity-50 rounded-2xl text-base font-semibold transition-colors"
+            className="px-bouton w-full px-6 py-4 bg-px-jaune text-px-fond hover:brightness-110 disabled:opacity-50 text-2xl transition-colors"
           >
             {loading ? "Chargement…" : "Vrai ou faux ?"}
           </button>
@@ -365,8 +371,8 @@ const GamePage = () => {
 
       {gameState === "playing" && question && (
         <>
-          <div className="bg-zinc-800 rounded-2xl px-5 py-6 text-center">
-            <p className="text-base font-medium leading-relaxed">{question.text}</p>
+          <div className="bg-px-case px-5 py-6 text-center">
+            <p className="text-3xl leading-tight">{question.text}</p>
           </div>
 
           <div className="flex flex-col gap-3">
@@ -375,9 +381,9 @@ const GamePage = () => {
                 key={answer.id}
                 onClick={() => handleAnswer(answer.id)}
                 disabled={!!selected}
-                className={`w-full rounded-xl px-4 py-4 text-left text-sm font-medium transition-colors flex items-center gap-3 ${getAnswerClass(answer.id)}`}
+                className={`px-bouton w-full px-4 py-4 text-left text-2xl transition-colors flex items-center gap-3 ${getAnswerClass(answer.id)}`}
               >
-                <span className="uppercase text-zinc-400 font-mono w-4">{answer.id}</span>
+                <span className="uppercase text-px-doux w-4">{answer.id}</span>
                 <span>{answer.label}</span>
               </button>
             ))}
@@ -386,7 +392,7 @@ const GamePage = () => {
           {selected && (
             <button
               onClick={() => { window.location.href = "/"; }}
-              className="w-full py-3 rounded-xl bg-zinc-700 hover:bg-zinc-600 text-sm font-medium transition-colors text-center"
+              className="px-bouton w-full py-3 bg-px-bord hover:bg-px-violet text-2xl transition-colors text-center"
             >
               Retour à l&apos;accueil →
             </button>
@@ -396,9 +402,9 @@ const GamePage = () => {
 
       {gameState === "playing" && vraiFaux && (
         <>
-          <div className="bg-zinc-800 rounded-2xl px-5 py-6 text-center flex flex-col gap-2">
-            <p className="text-xs text-amber-400 uppercase tracking-widest font-semibold">Vrai ou faux ?</p>
-            <p className="text-base font-medium leading-relaxed">{vraiFaux.text}</p>
+          <div className="bg-px-case px-5 py-6 text-center flex flex-col gap-2">
+            <p className="text-xl text-px-jaune uppercase tracking-widest">Vrai ou faux ?</p>
+            <p className="text-3xl leading-tight">{vraiFaux.text}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -407,7 +413,7 @@ const GamePage = () => {
                 key={String(value)}
                 onClick={() => handleVraiFauxAnswer(value)}
                 disabled={vraiFauxAnswer !== null}
-                className={`rounded-xl py-6 text-lg font-bold transition-colors ${getVraiFauxClass(value)}`}
+                className={`px-bouton py-6 font-pixel text-xl transition-colors ${getVraiFauxClass(value)}`}
               >
                 {value ? "Vrai" : "Faux"}
               </button>
@@ -416,17 +422,17 @@ const GamePage = () => {
 
           {vraiFauxAnswer !== null && (
             <>
-              <div className="bg-zinc-800/60 rounded-xl px-4 py-4 flex flex-col gap-1">
-                <p className={`text-sm font-semibold ${vraiFauxAnswer === vraiFaux.answer ? "text-green-400" : "text-red-400"}`}>
+              <div className="bg-px-case px-4 py-4 flex flex-col gap-1">
+                <p className={`text-2xl ${vraiFauxAnswer === vraiFaux.answer ? "text-px-vert" : "text-px-rouge"}`}>
                   {vraiFauxAnswer === vraiFaux.answer ? `Bonne réponse ! +${vraiFaux.points} pts` : `Raté, c'était ${vraiFaux.answer ? "vrai" : "faux"}.`}
                 </p>
                 {vraiFaux.explanation && (
-                  <p className="text-sm text-zinc-300 leading-relaxed">{vraiFaux.explanation}</p>
+                  <p className="text-2xl text-px-texte leading-snug">{vraiFaux.explanation}</p>
                 )}
               </div>
               <button
                 onClick={() => { window.location.href = "/"; }}
-                className="w-full py-3 rounded-xl bg-zinc-700 hover:bg-zinc-600 text-sm font-medium transition-colors text-center"
+                className="px-bouton w-full py-3 bg-px-bord hover:bg-px-violet text-2xl transition-colors text-center"
               >
                 Retour à l&apos;accueil →
               </button>
@@ -437,24 +443,24 @@ const GamePage = () => {
 
       {gameState === "playing" && action && (
         <>
-          <div className="bg-zinc-800 rounded-2xl px-5 py-6 text-center flex flex-col gap-2">
-            <p className="text-xs text-purple-400 uppercase tracking-widest font-semibold">Action à réaliser</p>
-            <p className="text-base font-medium leading-relaxed">{action.text}</p>
+          <div className="bg-px-case px-5 py-6 text-center flex flex-col gap-2">
+            <p className="text-xl text-px-mauve uppercase tracking-widest">Action à réaliser</p>
+            <p className="text-3xl leading-tight">{action.text}</p>
           </div>
 
           {!submitted ? (
             <button
               onClick={handleSubmitAction}
-              className="w-full py-4 rounded-2xl bg-purple-600 hover:bg-purple-500 text-base font-semibold transition-colors"
+              className="px-bouton w-full py-4 bg-px-mauve text-px-fond hover:brightness-110 text-2xl transition-colors"
             >
               Action réalisée ✓
             </button>
           ) : (
             <div className="flex flex-col items-center gap-3">
-              <p className="text-zinc-400 text-sm text-center">En attente de validation par l&apos;admin…</p>
+              <p className="text-px-doux text-2xl text-center">En attente de validation par l&apos;admin…</p>
               <button
                 onClick={() => { window.location.href = "/"; }}
-                className="w-full py-3 rounded-xl bg-zinc-700 hover:bg-zinc-600 text-sm font-medium transition-colors text-center"
+                className="px-bouton w-full py-3 bg-px-bord hover:bg-px-violet text-2xl transition-colors text-center"
               >
                 Retour à l&apos;accueil →
               </button>
@@ -464,7 +470,7 @@ const GamePage = () => {
       )}
 
       {toast && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-zinc-700 text-white text-sm font-medium px-5 py-3 rounded-2xl shadow-lg text-center max-w-xs">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-px-bord text-px-texte text-2xl px-5 py-3 shadow-lg text-center max-w-xs">
           {toast}
         </div>
       )}

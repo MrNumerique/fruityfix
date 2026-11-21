@@ -4,11 +4,11 @@ export const metadata = {
 
 const GameLayout = ({ children }) => {
   return (
-    <div className="min-h-screen bg-zinc-900 text-white flex flex-col">
-      <header className="w-full px-6 py-4 border-b border-zinc-700 flex items-center justify-between">
-        <span className="text-lg font-bold tracking-tight">Antre en ligne</span>
+    <div className="min-h-screen flex flex-col">
+      <header className="w-full px-5 py-4 border-b-4 border-px-bord bg-px-panneau flex items-center justify-between">
+        <span className="font-pixel text-sm text-px-jaune [text-shadow:2px_2px_0_#8b5cff]">ANTRE EN LIGNE</span>
       </header>
-      <main className="flex-1 flex flex-col items-center justify-center p-6">
+      <main className="flex-1 flex flex-col items-center justify-center p-5">
         {children}
       </main>
     </div>
