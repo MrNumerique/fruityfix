@@ -9,7 +9,7 @@ export const GameProvider = ({ children }) => {
   const [gameState, setGameState] = useState("idle");
   const [pendingValidations, setPendingValidations] = useState([]);
   const [dragonParticipants, setDragonParticipants] = useState([]);
-  const [dragon, setDragon] = useState({ questions: [], current: null, asked: [], outcome: null });
+  const [dragon, setDragon] = useState({ questions: [], current: null, asked: [], hits: [], outcome: null });
 
   const applyServerState = (data) => {
     setPlayers(data.players ?? []);
@@ -20,6 +20,7 @@ export const GameProvider = ({ children }) => {
       questions: data.dragonQuestions ?? [],
       current: data.dragonCurrent ?? null,
       asked: data.dragonAsked ?? [],
+      hits: data.dragonHits ?? [],
       outcome: data.dragonOutcome ?? null,
     });
   };
@@ -89,6 +90,8 @@ export const GameProvider = ({ children }) => {
 
   const showDragonQuestion = (index) => send("showDragonQuestion", { index });
 
+  const setDragonHit = (index, hit) => send("setDragonHit", { index, hit });
+
   const resolveDragon = (outcome, pointsLost, participants) =>
     send("resolveDragon", { outcome, pointsLost, participants });
 
@@ -121,6 +124,7 @@ export const GameProvider = ({ children }) => {
         startDragon,
         joinDragon,
         showDragonQuestion,
+        setDragonHit,
         resolveDragon,
         resetGame,
       }}

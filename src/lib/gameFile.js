@@ -11,6 +11,7 @@ const EMPTY_GAME = {
   dragonQuestions: [],
   dragonCurrent: null,
   dragonAsked: [],
+  dragonHits: [],
   dragonOutcome: null,
 };
 

@@ -28,7 +28,7 @@ const ConfirmModal = ({ title, description, confirmLabel, confirmClass, onConfir
 );
 
 const AdminPage = () => {
-  const { players, gameState, pendingValidations, dragonParticipants, dragon, setGameState, addPlayer, adjustPlayerScore, deletePlayer, renamePlayer, setPlayerDifficulty, setPlayerActionCategory, setQuestionToken, setActionToken, setVraiFauxToken, validateAction, rejectAction, startDragon, showDragonQuestion, resolveDragon, resetGame } = useGame();
+  const { players, gameState, pendingValidations, dragonParticipants, dragon, setGameState, addPlayer, adjustPlayerScore, deletePlayer, renamePlayer, setPlayerDifficulty, setPlayerActionCategory, setQuestionToken, setActionToken, setVraiFauxToken, validateAction, rejectAction, startDragon, showDragonQuestion, setDragonHit, resolveDragon, resetGame } = useGame();
   const [newName, setNewName] = useState("");
   const [showResetModal, setShowResetModal] = useState(false);
   const [showTerminerModal, setShowTerminerModal] = useState(false);
@@ -482,17 +482,20 @@ const AdminPage = () => {
               <div className="flex flex-col gap-2">
                 <div className="flex items-baseline justify-between">
                   <h3 className="text-xs font-bold text-red-300 uppercase tracking-widest">🍔 Burger de la mort</h3>
-                  <span className="text-xs text-zinc-500">{dragon.asked.length} / {dragon.questions.length} posées</span>
+                  <span className="text-xs text-zinc-500">
+                    {dragon.asked.length} / {dragon.questions.length} posées · {dragon.hits.length} touché{dragon.hits.length > 1 ? "s" : ""} · PV du dragon : {dragon.questions.length - dragon.hits.length}
+                  </span>
                 </div>
                 <ol className="flex flex-col gap-2">
                   {dragon.questions.map((q, index) => {
                     const isCurrent = dragon.current === index;
                     const isAsked = dragon.asked.includes(index);
+                    const isHit = dragon.hits.includes(index);
                     return (
-                      <li key={q.id}>
+                      <li key={q.id} className="flex gap-2">
                         <button
                           onClick={() => showDragonQuestion(index)}
-                          className={`w-full text-left rounded-xl px-4 py-3 flex gap-3 transition-colors border ${
+                          className={`flex-1 min-w-0 text-left rounded-xl px-4 py-3 flex gap-3 transition-colors border ${
                             isCurrent
                               ? "bg-red-900/60 border-red-500"
                               : isAsked
@@ -513,6 +516,18 @@ const AdminPage = () => {
                           <span className="text-xs text-zinc-500 shrink-0">
                             {isCurrent ? "À l'écran" : isAsked ? "Posée ✓" : "Afficher"}
                           </span>
+                        </button>
+                        <button
+                          onClick={() => setDragonHit(index, !isHit)}
+                          disabled={!isAsked}
+                          title="Bonne réponse : le dragon perd 1 PV"
+                          className={`w-20 shrink-0 rounded-xl border text-xs font-semibold transition-colors disabled:opacity-20 disabled:cursor-not-allowed ${
+                            isHit
+                              ? "bg-green-700 border-green-500 text-white"
+                              : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-green-700"
+                          }`}
+                        >
+                          {isHit ? "Touché ⚔️" : "Touché ?"}
                         </button>
                       </li>
                     );

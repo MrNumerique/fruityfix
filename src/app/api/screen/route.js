@@ -1,23 +1,23 @@
 import { NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
+import { readScreen, writeScreen, setScreenResult } from "@/lib/screenFile";
 
-const filePath = path.join(process.cwd(), "data", "screen.json");
-
-export const GET = () => {
-  if (!fs.existsSync(filePath)) return NextResponse.json({ current: null });
-  const data = JSON.parse(fs.readFileSync(filePath, "utf-8"));
-  return NextResponse.json(data);
-};
+export const GET = () => NextResponse.json(readScreen());
 
 export const POST = async (req) => {
-  const { playerName, type, text } = await req.json();
-  const data = { current: { playerName, type, text, shownAt: new Date().toISOString() } };
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+  const { playerId, playerName, type, text, answers, actionId } = await req.json();
+  writeScreen({
+    current: { playerId, playerName, type, text, answers, actionId, result: null, shownAt: new Date().toISOString() },
+  });
   return NextResponse.json({ ok: true });
 };
 
+export const PATCH = async (req) => {
+  const { playerId, result } = await req.json();
+  const updated = setScreenResult(playerId, result);
+  return NextResponse.json({ ok: updated });
+};
+
 export const DELETE = () => {
-  fs.writeFileSync(filePath, JSON.stringify({ current: null }, null, 2));
+  writeScreen({ current: null });
   return NextResponse.json({ ok: true });
 };

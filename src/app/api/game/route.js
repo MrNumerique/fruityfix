@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 import { readGame, writeGame } from "@/lib/gameFile";
+import { setScreenResult } from "@/lib/screenFile";
 
 const EDITABLE_FIELDS = ["name", "characterName", "difficulty", "actionCategories", "questionToken", "actionToken", "vraiFauxToken"];
 
@@ -36,7 +37,7 @@ const drawBurger = () => {
   return drawn;
 };
 
-const DRAGON_RESET = { dragonQuestions: [], dragonCurrent: null, dragonAsked: [], dragonOutcome: null };
+const DRAGON_RESET = { dragonQuestions: [], dragonCurrent: null, dragonAsked: [], dragonHits: [], dragonOutcome: null };
 
 const OPERATIONS = {
   addPlayer: (data, { name }) => ({
@@ -83,6 +84,11 @@ const OPERATIONS = {
     dragonAsked: [...new Set([...data.dragonAsked, index])],
   }),
 
+  setDragonHit: (data, { index, hit }) => {
+    const others = (data.dragonHits ?? []).filter((i) => i !== index);
+    return { ...data, dragonHits: hit ? [...others, index] : others };
+  },
+
   joinDragon: (data, { playerId }) => ({
     ...data,
     dragonParticipants: [...new Set([...data.dragonParticipants, playerId])],
@@ -105,6 +111,14 @@ const OPERATIONS = {
   reset: () => ({ players: [], gameState: "idle", pendingValidations: [], dragonParticipants: [], ...DRAGON_RESET }),
 };
 
+const showValidationOnScreen = (op, { validationId, points }, previous) => {
+  if (op !== "validateAction" && op !== "rejectAction") return;
+  const validation = previous.pendingValidations.find((v) => v.id === validationId);
+  if (!validation) return;
+  const result = op === "validateAction" ? { status: "validated", points } : { status: "rejected" };
+  setScreenResult(validation.playerId, result, (current) => current.type === "action" && current.actionId === validation.actionId);
+};
+
 export const GET = () => NextResponse.json(readGame());
 
 export const POST = async (req) => {
@@ -112,7 +126,9 @@ export const POST = async (req) => {
   const operation = OPERATIONS[op];
   if (!operation) return NextResponse.json({ error: "Opération inconnue" }, { status: 400 });
 
-  const next = operation(readGame(), params);
+  const previous = readGame();
+  const next = operation(previous, params);
   writeGame(next);
+  showValidationOnScreen(op, params, previous);
   return NextResponse.json(next);
 };

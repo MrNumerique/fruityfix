@@ -44,11 +44,26 @@ const GamePage = () => {
       });
   }, [router]);
 
-  const showOnScreen = (type, text, player) => {
+  const showOnScreen = (type, item, player) => {
     fetch("/api/screen", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ playerName: player.characterName || player.name, type, text }),
+      body: JSON.stringify({
+        playerId: player.id,
+        playerName: player.characterName || player.name,
+        type,
+        text: item.text,
+        answers: type === "question" ? item.answers : undefined,
+        actionId: type === "action" ? item.id : undefined,
+      }),
+    });
+  };
+
+  const showResultOnScreen = (result) => {
+    fetch("/api/screen", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ playerId: currentPlayer.id, result }),
     });
   };
 
@@ -83,7 +98,7 @@ const GamePage = () => {
             const picked = remaining[Math.floor(Math.random() * remaining.length)];
             markDrawn("questions", picked.id);
             setQuestion(picked);
-            showOnScreen("question", picked.text, serverPlayer);
+            showOnScreen("question", picked, serverPlayer);
             setSelected(null);
             setLoading(false);
           });
@@ -114,7 +129,7 @@ const GamePage = () => {
             const picked = filtered[Math.floor(Math.random() * filtered.length)];
             markDrawn("actions", picked.id);
             setAction(picked);
-            showOnScreen("action", picked.text, serverPlayer);
+            showOnScreen("action", picked, serverPlayer);
             setSubmitted(false);
             setLoading(false);
           });
@@ -140,7 +155,7 @@ const GamePage = () => {
             const picked = remaining[Math.floor(Math.random() * remaining.length)];
             markDrawn("vraiFaux", picked.id);
             setVraiFaux(picked);
-            showOnScreen("vraiFaux", picked.text, serverPlayer);
+            showOnScreen("vraiFaux", picked, serverPlayer);
             setVraiFauxAnswer(null);
             setLoading(false);
           });
@@ -150,8 +165,16 @@ const GamePage = () => {
   const handleVraiFauxAnswer = (value) => {
     if (vraiFauxAnswer !== null) return;
     setVraiFauxAnswer(value);
+    const correct = value === vraiFaux.answer;
+    showResultOnScreen({
+      selected: value,
+      answer: vraiFaux.answer,
+      correct,
+      points: correct ? vraiFaux.points : 0,
+      explanation: vraiFaux.explanation,
+    });
 
-    if (value === vraiFaux.answer) {
+    if (correct) {
       fetch("/api/score", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -176,8 +199,15 @@ const GamePage = () => {
   const handleAnswer = (answerId) => {
     if (selected) return;
     setSelected(answerId);
+    const correct = answerId === question.correctId;
+    showResultOnScreen({
+      selectedId: answerId,
+      correctId: question.correctId,
+      correct,
+      points: correct ? question.points : 0,
+    });
 
-    if (answerId === question.correctId && currentPlayer) {
+    if (correct && currentPlayer) {
       fetch("/api/score", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -202,7 +232,10 @@ const GamePage = () => {
         actionId: action.id,
         actionText: action.text,
       }),
-    }).then(() => setSubmitted(true));
+    }).then(() => {
+      setSubmitted(true);
+      showResultOnScreen({ status: "pending" });
+    });
   };
 
   const getAnswerClass = (answerId) => {
