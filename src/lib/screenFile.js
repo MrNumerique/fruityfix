@@ -1,7 +1,8 @@
 import fs from "fs";
 import path from "path";
+import { statePath } from "@/lib/statePaths";
 
-const filePath = path.join(process.cwd(), "data", "screen.json");
+const filePath = statePath("screen.json");
 
 export const readScreen = () => {
   if (!fs.existsSync(filePath)) return { current: null };

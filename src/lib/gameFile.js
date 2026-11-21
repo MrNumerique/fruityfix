@@ -1,7 +1,8 @@
 import fs from "fs";
 import path from "path";
+import { statePath } from "@/lib/statePaths";
 
-const filePath = path.join(process.cwd(), "data", "game.json");
+const filePath = statePath("game.json");
 
 const EMPTY_GAME = {
   players: [],

@@ -9,8 +9,10 @@ services:
     image: fruityfix:local
     container_name: antreenligne
     restart: unless-stopped
+    environment:
+      STATE_DIR: /app/etat # état de la partie (game.json, drawn.json, screen.json) ; le contenu reste dans l'image (/app/data)
     volumes:
-      - fruityfix_data:/app/data
+      - fruityfix_data:/app/etat # même volume qu'avant, monté ailleurs : la partie en cours est reprise
     networks:
       - proxy
     labels:
