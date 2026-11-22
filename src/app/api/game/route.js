@@ -48,6 +48,8 @@ const OPERATIONS = {
   deletePlayer: (data, { id }) => ({
     ...data,
     players: data.players.filter((p) => p.id !== id),
+    pendingValidations: data.pendingValidations.filter((v) => v.playerId !== id),
+    dragonParticipants: data.dragonParticipants.filter((playerId) => playerId !== id),
   }),
 
   updatePlayer: (data, { id, fields }) => updatePlayers(data, [id], (p) => ({ ...p, ...pick(fields) })),

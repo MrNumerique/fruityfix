@@ -37,6 +37,7 @@ const AdminPage = () => {
   const { players, gameState, pendingValidations, dragonParticipants, dragon, setGameState, addPlayer, adjustPlayerScore, deletePlayer, renamePlayer, setPlayerDifficulty, setPlayerActionCategory, setQuestionToken, setActionToken, setVraiFauxToken, validateAction, rejectAction, startDragon, showDragonQuestion, setDragonHit, resolveDragon, resetGame } = useGame();
   const [newName, setNewName] = useState("");
   const [showResetModal, setShowResetModal] = useState(false);
+  const [playerToDelete, setPlayerToDelete] = useState(null);
   const [showTerminerModal, setShowTerminerModal] = useState(false);
   const [showDragonModal, setShowDragonModal] = useState(false);
   const [selectedForRanking, setSelectedForRanking] = useState([]);
@@ -64,6 +65,11 @@ const AdminPage = () => {
   const handleConfirmReset = () => {
     resetGame();
     setShowResetModal(false);
+  };
+
+  const handleConfirmDelete = () => {
+    deletePlayer(playerToDelete.id);
+    setPlayerToDelete(null);
   };
 
   const handleOpenDragon = () => {
@@ -114,6 +120,16 @@ const AdminPage = () => {
           confirmClass="bg-px-rouge"
           onConfirm={handleConfirmReset}
           onCancel={() => setShowResetModal(false)}
+        />
+      )}
+      {playerToDelete && (
+        <ConfirmModal
+          title={`Supprimer ${playerToDelete.name} ?`}
+          description={`${playerToDelete.name} et ses ${playerToDelete.score} points seront retirés de la partie. Cette action est irréversible.`}
+          confirmLabel="Supprimer"
+          confirmClass="bg-px-rouge"
+          onConfirm={handleConfirmDelete}
+          onCancel={() => setPlayerToDelete(null)}
         />
       )}
       {showDragonModal && (
@@ -298,7 +314,7 @@ const AdminPage = () => {
                     </button>
                   </div>
                   <button
-                    onClick={() => deletePlayer(player.id)}
+                    onClick={() => setPlayerToDelete(player)}
                     aria-label="Supprimer le joueur"
                     className={`${BUTTON} size-11 grid place-items-center bg-px-panneau text-px-rouge border-2 border-px-rouge hover:bg-px-rouge hover:text-px-fond font-pixel text-sm`}
                   >
