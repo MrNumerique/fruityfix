@@ -2,6 +2,7 @@
 
 import { useGame } from "./game/context/GameContext";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Avatar, Dragon, Panel, PLAYER_COLORS } from "@/components/Pixel";
 
@@ -124,6 +125,9 @@ const Home = () => {
           </div>
         )}
 
+        <Link href="/projet" className="text-2xl text-px-doux underline underline-offset-4 hover:text-px-texte">
+          Découvrir le projet →
+        </Link>
       </div>
     </div>
   );

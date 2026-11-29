@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { useGame } from "../game/context/GameContext";
 import PixelArt from "@/components/PixelArt";
+import { Illustration, Pastille } from "@/components/ProjetFiches";
+import { FICHES } from "@/lib/projet";
 import { PLAYER_COLORS, CASE, TYPE_STYLES, displayName, nbsp, playerColor, Dragon, Avatar, Panel, Medal } from "@/components/Pixel";
 
 const BEVEL = "border-[3px] border-[#07040c] shadow-[inset_3px_3px_0_rgb(255_255_255/0.3),inset_-3px_-3px_0_rgb(0_0_0/0.3),4px_4px_0_#000]";
@@ -265,6 +267,68 @@ const DragonScene = ({ state = "repos", className, braise = false }) => (
   </div>
 );
 
+const FICHE_DUREE = 12000;
+
+const TEXTE_MAX = 2.25;
+const TEXTE_MIN = 1.5;
+
+const useTexteAjuste = (cle) => {
+  const zone = useRef(null);
+  const [taille, setTaille] = useState(TEXTE_MAX);
+
+  useLayoutEffect(() => {
+    setTaille(TEXTE_MAX);
+  }, [cle]);
+
+  useLayoutEffect(() => {
+    const el = zone.current;
+    if (el && el.scrollHeight > el.clientHeight && taille > TEXTE_MIN) {
+      setTaille((t) => Math.max(TEXTE_MIN, +(t - 0.125).toFixed(3)));
+    }
+  }, [cle, taille]);
+
+  return [zone, taille];
+};
+
+const FicheDefilante = () => {
+  const [index, setIndex] = useState(0);
+  const fiche = FICHES[index];
+  const [zone, taille] = useTexteAjuste(fiche.n);
+
+  useEffect(() => {
+    const interval = setInterval(() => setIndex((i) => (i + 1) % FICHES.length), FICHE_DUREE);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <Panel className="flex-1 min-w-0 self-stretch flex flex-col gap-5 p-8">
+      <p className="font-pixel text-xl text-px-doux">LE PROJET · La Numériteam · La Co&apos;Cotte</p>
+      <div key={fiche.n} className="flex-1 min-h-0 flex gap-8 animate-pop">
+        <div className="w-[18rem] shrink-0 flex flex-col gap-5">
+          <Illustration fiche={fiche} className="w-full" />
+          <div className="flex items-start gap-4">
+            <Pastille n={fiche.n} className="size-12 text-lg" />
+            <div className="min-w-0">
+              <h2 className={`font-pixel text-2xl leading-relaxed text-px-jaune ${TITLE_SHADOW}`}>{fiche.titre}</h2>
+              <p className="text-3xl leading-tight text-px-doux">{fiche.sousTitre}</p>
+            </div>
+          </div>
+        </div>
+        <div ref={zone} className="flex-1 min-w-0 overflow-hidden flex flex-col gap-[0.6em] leading-tight" style={{ fontSize: `${taille}rem` }}>
+          {fiche.texte.map((paragraphe) => (
+            <p key={paragraphe}>{nbsp(paragraphe)}</p>
+          ))}
+        </div>
+      </div>
+      <div className="flex justify-center gap-3">
+        {FICHES.map((f, i) => (
+          <span key={f.n} className={`size-4 border-2 border-[#07040c] ${i === index ? "bg-px-jaune" : "bg-px-case"}`} />
+        ))}
+      </div>
+    </Panel>
+  );
+};
+
 const JoinPanel = () => {
   const [url, setUrl] = useState(null);
 
@@ -275,26 +339,22 @@ const JoinPanel = () => {
   if (!url) return null;
 
   return (
-    <div className="flex items-center gap-14">
-      <Panel className="p-5">
-        <div className="bg-white p-4">
-          <QRCodeSVG value={url} size={320} className="block size-[19rem]" />
-        </div>
-      </Panel>
-      <div className="flex flex-col gap-7">
-        <p className={`font-pixel text-5xl leading-snug text-px-jaune ${TITLE_SHADOW}`}>
-          REJOINS
-          <br />
-          LA PARTIE !
-        </p>
-        <p className="text-5xl leading-tight">
-          Scanne le QR code avec ton téléphone,
+    <div className="w-full h-full flex items-center gap-12">
+      <div className="shrink-0 flex flex-col items-center gap-6 text-center">
+        <p className={`font-pixel text-4xl leading-snug text-px-jaune ${TITLE_SHADOW}`}>REJOINS LA PARTIE !</p>
+        <Panel className="p-4">
+          <div className="bg-white p-3">
+            <QRCodeSVG value={url} size={320} className="block size-[17rem]" />
+          </div>
+        </Panel>
+        <p className="text-4xl leading-tight">
+          Scanne le QR code,
           <br />
           puis choisis ton joueur.
         </p>
-        <p className="font-pixel text-xl text-px-doux">{url.replace(/^https?:\/\//, "")}</p>
+        <p className="font-pixel text-lg text-px-doux">{url.replace(/^https?:\/\//, "")}</p>
       </div>
-      <DragonScene state="repos" className="h-[20rem] w-auto" />
+      <FicheDefilante />
     </div>
   );
 };
