@@ -34,7 +34,7 @@ const ConfirmModal = ({ title, description, confirmLabel, confirmClass, onConfir
 );
 
 const AdminPage = () => {
-  const { players, gameState, pendingValidations, dragonParticipants, dragon, setGameState, addPlayer, adjustPlayerScore, deletePlayer, renamePlayer, setPlayerDifficulty, setPlayerActionCategory, setQuestionToken, setActionToken, setVraiFauxToken, validateAction, rejectAction, startDragon, showDragonQuestion, setDragonHit, resolveDragon, resetGame } = useGame();
+  const { players, gameState, pendingValidations, dragonParticipants, dragon, setGameState, addPlayer, adjustPlayerScore, deletePlayer, releasePlayer, renamePlayer, setPlayerDifficulty, setPlayerActionCategory, setQuestionToken, setActionToken, setVraiFauxToken, validateAction, rejectAction, startDragon, showDragonQuestion, setDragonHit, resolveDragon, resetGame } = useGame();
   const [newName, setNewName] = useState("");
   const [showResetModal, setShowResetModal] = useState(false);
   const [playerToDelete, setPlayerToDelete] = useState(null);
@@ -90,14 +90,6 @@ const AdminPage = () => {
   const handleConfirmTerminer = () => {
     resolveDragon("victory", 0, selectedForRanking);
     setShowTerminerModal(false);
-  };
-
-  const releasePlayer = async (playerId) => {
-    await fetch("/api/session", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "release", playerId }),
-    });
   };
 
   const handleAddPlayer = (e) => {

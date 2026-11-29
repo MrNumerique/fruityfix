@@ -95,6 +95,15 @@ export const GameProvider = ({ children }) => {
   const resolveDragon = (outcome, pointsLost, participants) =>
     send("resolveDragon", { outcome, pointsLost, participants });
 
+  const releasePlayer = (playerId) =>
+    fetch("/api/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "release", playerId }),
+    })
+      .then(syncFromServer)
+      .catch(() => {});
+
   const resetGame = () => {
     send("reset");
     fetch("/api/screen", { method: "DELETE" });
@@ -113,6 +122,7 @@ export const GameProvider = ({ children }) => {
         addPlayer,
         adjustPlayerScore,
         deletePlayer,
+        releasePlayer,
         renamePlayer,
         setPlayerDifficulty,
         setPlayerActionCategory,

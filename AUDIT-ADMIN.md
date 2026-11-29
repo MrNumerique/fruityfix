@@ -1,6 +1,6 @@
 # Audit de la page admin — points à traiter
 
-Audit de `src/app/admin/page.js` du 21/11/2026. Mis à jour le 22/11/2026.
+Audit de `src/app/admin/page.js` du 21/11/2026. Mis à jour le 29/11/2026.
 
 ## À traiter
 
@@ -9,9 +9,6 @@ Audit de `src/app/admin/page.js` du 21/11/2026. Mis à jour le 22/11/2026.
 
 - [ ] **4. Limite de 4 joueurs vérifiée seulement dans la page.** Le serveur (`addPlayer` dans `src/app/api/game/route.js`) accepte un 5e joueur, par exemple si l'admin est ouvert dans deux onglets. Les couleurs des joueurs recommencent alors au bleu.
   *Piste :* refuser l'ajout côté serveur au-delà de 4 joueurs.
-
-- [ ] **6. « Libérer session » ne met pas la page à jour tout de suite.** Le bouton appelle `/api/session` directement, sans passer par `GameContext`. Le statut « Connecté » reste affiché jusqu'au rafraîchissement suivant, soit 3 secondes au plus.
-  *Piste :* passer par `GameContext`, ou relire l'état juste après l'appel.
 
 - [ ] **12. Un seul composant de plus de 570 lignes.** Les fenêtres « Combat Dragon » et « Terminer » sont presque identiques.
   *Piste :* créer un composant « choisir des joueurs » commun aux deux fenêtres, et séparer la carte joueur et le panneau du dragon dans leurs propres composants.
@@ -24,6 +21,7 @@ Audit de `src/app/admin/page.js` du 21/11/2026. Mis à jour le 22/11/2026.
 
 - [x] **1. Suppression d'un joueur sans confirmation.** Une fenêtre de confirmation s'affiche maintenant avant la suppression.
 - [x] **5. Restes d'un joueur supprimé.** Ses actions en attente et sa participation au dragon sont retirées avec lui.
+- [x] **6. « Libérer session » ne mettait pas la page à jour tout de suite.** Le bouton passe maintenant par `GameContext`, qui relit l'état juste après l'appel.
 - [x] **7. Classes CSS contradictoires** laissées par la conversion au style pixel.
 - [x] **8. Fenêtres de confirmation** sans cadre pixel.
 - [x] **9. Boutons −, + et ✕ trop petits** pour le doigt : ils font maintenant 44 px.
