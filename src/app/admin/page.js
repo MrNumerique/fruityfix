@@ -8,7 +8,7 @@ import { Avatar, PLAYER_COLORS } from "@/components/Pixel";
 const BUTTON = "px-bouton transition-colors disabled:opacity-30 disabled:cursor-not-allowed";
 const NEUTRAL = "bg-px-bord text-px-texte hover:bg-px-violet";
 const FILLED = "text-px-fond hover:brightness-110";
-const MODAL = "bg-px-panneau border-4 border-px-texte shadow-[8px_8px_0_#000] p-6 w-80 flex flex-col gap-4";
+const MODAL = "fenetre p-6 w-80 flex flex-col gap-4";
 
 const ConfirmModal = ({ title, description, confirmLabel, confirmClass, onConfirm, onCancel }) => (
   <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
@@ -135,7 +135,7 @@ const AdminPage = () => {
       {showDragonModal && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
           <div className={MODAL}>
-            <h2 className="font-pixel text-base text-px-rouge">COMBAT DRAGON</h2>
+            <h2 className="font-pixel text-base text-px-orange">COMBAT DRAGON</h2>
             <p className="text-2xl text-px-doux">Sélectionne les joueurs qui participent à l&apos;attaque.</p>
             <div className="flex flex-col gap-2">
               {players.map((p) => (
@@ -146,7 +146,7 @@ const AdminPage = () => {
                     onChange={(e) => setSelectedForDragon((prev) =>
                       e.target.checked ? [...prev, p.id] : prev.filter((id) => id !== p.id)
                     )}
-                    className="accent-[#ffcf3f] size-5"
+                    className="accent-[#f4c542] size-5"
                   />
                   <span className="flex-1">{p.name}</span>
                   <span className="text-2xl text-px-doux">{p.score} pts</span>
@@ -186,7 +186,7 @@ const AdminPage = () => {
                     onChange={(e) => setSelectedForRanking((prev) =>
                       e.target.checked ? [...prev, p.id] : prev.filter((id) => id !== p.id)
                     )}
-                    className="accent-[#ffcf3f] size-5"
+                    className="accent-[#f4c542] size-5"
                   />
                   <span className="flex-1">{p.name}</span>
                   <span className="text-2xl text-px-doux">{p.score} pts</span>
@@ -212,17 +212,17 @@ const AdminPage = () => {
         </div>
       )}
 
-      <header className="w-full px-5 py-4 border-b-4 border-px-bord bg-px-panneau flex items-center justify-between gap-4">
-        <span className="font-pixel text-sm leading-relaxed text-px-jaune [text-shadow:2px_2px_0_#8b5cff]">ANTRE EN LIGNE<span className="block text-xs text-px-doux [text-shadow:none]">ADMIN</span></span>
-        <span className={`font-pixel text-xs whitespace-nowrap px-3 py-2 shadow-[3px_3px_0_#000] ${state.color}`}>
+      <header className="w-full px-5 py-4 bg-[linear-gradient(#251845,#150d29)] border-b-4 border-px-jaune shadow-[0_3px_0_#0d0915,0_6px_0_#9a6a1c,0_9px_0_#07040c] flex items-center justify-between gap-4">
+        <span className="font-pixel text-sm leading-relaxed text-px-jaune [text-shadow:2px_2px_0_#2a0f4a]">ANTRE EN LIGNE<span className="block text-xs text-px-doux [text-shadow:none]">ADMIN</span></span>
+        <span className={`font-pixel text-xs whitespace-nowrap px-3 py-2 border-[3px] border-[#07040c] shadow-[inset_2px_2px_0_rgb(255_255_255/0.25),3px_3px_0_#000] ${state.color}`}>
           {state.label}
         </span>
       </header>
 
-      <main className="flex-1 flex flex-col gap-8 p-6 max-w-lg mx-auto w-full">
+      <main className="flex-1 flex flex-col gap-8 px-6 pt-9 pb-6 max-w-lg mx-auto w-full">
 
         <section>
-          <h2 className="font-pixel text-sm text-px-doux mb-4">PARTIE</h2>
+          <h2 className="font-pixel text-sm text-px-jaune [text-shadow:2px_2px_0_#000] mb-4">PARTIE</h2>
           <div className="flex gap-2 flex-wrap">
             <button
               onClick={() => setGameState("playing")}
@@ -262,7 +262,7 @@ const AdminPage = () => {
         </section>
 
         <section>
-          <h2 className="font-pixel text-sm text-px-doux mb-4">JOUEURS</h2>
+          <h2 className="font-pixel text-sm text-px-jaune [text-shadow:2px_2px_0_#000] mb-4">JOUEURS</h2>
 
           {players.length === 0 && (
             <p className="text-px-doux/60 text-2xl mb-4">Aucun joueur pour l&apos;instant.</p>
@@ -272,8 +272,8 @@ const AdminPage = () => {
             {players.map((player, index) => (
               <div
                 key={player.id}
-                className="bg-px-case overflow-hidden border-4 shadow-[5px_5px_0_#000]"
-                style={{ borderColor: PLAYER_COLORS[index % PLAYER_COLORS.length] }}
+                className="fenetre overflow-hidden p-1.5"
+                style={{ "--fenetre-filet": PLAYER_COLORS[index % PLAYER_COLORS.length] }}
               >
 
                 <div className="flex flex-wrap items-center gap-3 px-4 py-3 border-b-2 border-px-bord">
@@ -449,7 +449,7 @@ const AdminPage = () => {
                             type="checkbox"
                             checked={categories.includes(cat)}
                             onChange={(e) => setPlayerActionCategory(player.id, cat, e.target.checked)}
-                            className="accent-[#ffcf3f]"
+                            className="accent-[#f4c542]"
                           />
                           {cat === "telephone" ? "Téléphone" : "Ordinateur"}
                         </label>
@@ -484,9 +484,9 @@ const AdminPage = () => {
         </section>
 
         {gameState === "dragon" && (
-          <section className="bg-[#3a0f22] border-4 border-px-rouge shadow-[6px_6px_0_#000] p-5 flex flex-col gap-4">
+          <section className="fenetre fenetre-braise p-5 flex flex-col gap-4">
             <div>
-              <h2 className="font-pixel text-sm text-px-rouge mb-2">COMBAT DRAGON</h2>
+              <h2 className="font-pixel text-sm text-px-orange mb-2">COMBAT DRAGON</h2>
               <p className="text-xl text-px-doux">
                 Participants : {dragonParticipants.length === 0
                   ? "aucun pour l'instant…"
@@ -497,7 +497,7 @@ const AdminPage = () => {
             {dragon.questions.length > 0 && (
               <div className="flex flex-col gap-2">
                 <div className="flex flex-col gap-1">
-                  <h3 className="font-pixel text-xs text-px-rouge">BURGER DE LA MORT</h3>
+                  <h3 className="font-pixel text-xs text-px-orange">BURGER DE LA MORT</h3>
                   <span className="text-xl text-px-doux">
                     {dragon.asked.length} / {dragon.questions.length} posées · {dragon.hits.length} touché{dragon.hits.length > 1 ? "s" : ""} · PV du dragon : {dragon.questions.length - dragon.hits.length}
                   </span>

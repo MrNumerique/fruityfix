@@ -6,23 +6,26 @@
 }
 
 @theme {
-  --color-px-fond: #14102a;
-  --color-px-panneau: #1d1740;
-  --color-px-case: #2a2357;
-  --color-px-bord: #4a4090;
-  --color-px-texte: #f4efff;
-  --color-px-doux: #a99fe0;
-  --color-px-violet: #8b5cff;
-  --color-px-jaune: #ffcf3f;
-  --color-px-bleu: #3d8bff;
-  --color-px-mauve: #b05cff;
-  --color-px-orange: #ff9f1c;
-  --color-px-vert: #2fcf6b;
-  --color-px-rouge: #ff4d6d;
+  --color-px-fond: #0d0915;
+  --color-px-panneau: #1b1230;
+  --color-px-case: #2a1d45;
+  --color-px-bord: #4e3a78;
+  --color-px-texte: #f7efdc;
+  --color-px-doux: #b9a8d8;
+  --color-px-violet: #7d4fc9;
+  --color-px-jaune: #f4c542;
+  --color-px-or-sombre: #9a6a1c;
+  --color-px-bleu: #5b8cff;
+  --color-px-mauve: #d46bff;
+  --color-px-orange: #ff7b1c;
+  --color-px-vert: #45d46a;
+  --color-px-rouge: #ff4757;
 
   --animate-pop: pop 0.5s ease-out both;
   --animate-float-up: float-up 3s ease-out forwards;
   --animate-shake: shake 0.6s ease-in-out;
+  --animate-torche: torche 2.4s steps(6) infinite;
+  --animate-flotte: flotte 3.2s steps(4) infinite;
 
   @keyframes shake {
     0%, 100% { transform: translateX(0) rotate(0); }
@@ -44,17 +47,31 @@
     75% { opacity: 1; transform: translateY(-12px); }
     100% { opacity: 0; transform: translateY(-24px); }
   }
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes torche {
+    0%, 100% { opacity: 0.85; transform: scale(1); }
+    30% { opacity: 1; transform: scale(1.05); }
+    55% { opacity: 0.75; transform: scale(0.97); }
+    80% { opacity: 0.95; transform: scale(1.02); }
+  }
+
+  @keyframes flotte {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
   }
 }
 
+:root {
+  --pierre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Crect width='32' height='32' fill='%2308050d'/%3E%3Crect x='0' y='0' width='13' height='10' fill='%231a1424'/%3E%3Crect x='0' y='0' width='13' height='1' fill='%232a2138'/%3E%3Crect x='0' y='9' width='13' height='1' fill='%23110c18'/%3E%3Crect x='14' y='0' width='17' height='10' fill='%231e1729'/%3E%3Crect x='14' y='0' width='17' height='1' fill='%232a2138'/%3E%3Crect x='14' y='9' width='17' height='1' fill='%23110c18'/%3E%3Crect x='0' y='11' width='6' height='10' fill='%23171120'/%3E%3Crect x='0' y='11' width='6' height='1' fill='%232a2138'/%3E%3Crect x='0' y='20' width='6' height='1' fill='%23110c18'/%3E%3Crect x='7' y='11' width='15' height='10' fill='%231c1527'/%3E%3Crect x='7' y='11' width='15' height='1' fill='%232a2138'/%3E%3Crect x='7' y='20' width='15' height='1' fill='%23110c18'/%3E%3Crect x='23' y='11' width='9' height='10' fill='%231a1424'/%3E%3Crect x='23' y='11' width='9' height='1' fill='%232a2138'/%3E%3Crect x='23' y='20' width='9' height='1' fill='%23110c18'/%3E%3Crect x='0' y='22' width='17' height='9' fill='%231e1729'/%3E%3Crect x='0' y='22' width='17' height='1' fill='%232a2138'/%3E%3Crect x='0' y='30' width='17' height='1' fill='%23110c18'/%3E%3Crect x='18' y='22' width='13' height='9' fill='%23171120'/%3E%3Crect x='18' y='22' width='13' height='1' fill='%232a2138'/%3E%3Crect x='18' y='30' width='13' height='1' fill='%23110c18'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%232f2540'/%3E%3Crect x='20' y='6' width='1' height='1' fill='%232f2540'/%3E%3Crect x='10' y='15' width='1' height='1' fill='%232f2540'/%3E%3Crect x='26' y='16' width='1' height='1' fill='%232f2540'/%3E%3Crect x='5' y='26' width='1' height='1' fill='%232f2540'/%3E%3Crect x='23' y='27' width='1' height='1' fill='%232f2540'/%3E%3Crect x='16' y='3' width='1' height='1' fill='%232f2540'/%3E%3Crect x='13' y='18' width='1' height='1' fill='%232f2540'/%3E%3C/svg%3E");
+  --pierre-braise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Crect width='32' height='32' fill='%230d0505'/%3E%3Crect x='0' y='0' width='13' height='10' fill='%232a1218'/%3E%3Crect x='0' y='0' width='13' height='1' fill='%2343202a'/%3E%3Crect x='0' y='9' width='13' height='1' fill='%23170809'/%3E%3Crect x='14' y='0' width='17' height='10' fill='%232f141b'/%3E%3Crect x='14' y='0' width='17' height='1' fill='%2343202a'/%3E%3Crect x='14' y='9' width='17' height='1' fill='%23170809'/%3E%3Crect x='0' y='11' width='6' height='10' fill='%23251015'/%3E%3Crect x='0' y='11' width='6' height='1' fill='%2343202a'/%3E%3Crect x='0' y='20' width='6' height='1' fill='%23170809'/%3E%3Crect x='7' y='11' width='15' height='10' fill='%232c1319'/%3E%3Crect x='7' y='11' width='15' height='1' fill='%2343202a'/%3E%3Crect x='7' y='20' width='15' height='1' fill='%23170809'/%3E%3Crect x='23' y='11' width='9' height='10' fill='%232a1218'/%3E%3Crect x='23' y='11' width='9' height='1' fill='%2343202a'/%3E%3Crect x='23' y='20' width='9' height='1' fill='%23170809'/%3E%3Crect x='0' y='22' width='17' height='9' fill='%232f141b'/%3E%3Crect x='0' y='22' width='17' height='1' fill='%2343202a'/%3E%3Crect x='0' y='30' width='17' height='1' fill='%23170809'/%3E%3Crect x='18' y='22' width='13' height='9' fill='%23251015'/%3E%3Crect x='18' y='22' width='13' height='1' fill='%2343202a'/%3E%3Crect x='18' y='30' width='13' height='1' fill='%23170809'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%234a2028'/%3E%3Crect x='20' y='6' width='1' height='1' fill='%234a2028'/%3E%3Crect x='10' y='15' width='1' height='1' fill='%234a2028'/%3E%3Crect x='26' y='16' width='1' height='1' fill='%234a2028'/%3E%3Crect x='5' y='26' width='1' height='1' fill='%234a2028'/%3E%3Crect x='23' y='27' width='1' height='1' fill='%234a2028'/%3E%3Crect x='16' y='3' width='1' height='1' fill='%234a2028'/%3E%3Crect x='13' y='18' width='1' height='1' fill='%234a2028'/%3E%3C/svg%3E");
+}
+
 html {
-  background-color: #14102a;
+  background-color: #0d0915;
+}
+
+html:has(.ecran-echelle) {
+  font-size: min(1.4815vh, 0.8333vw);
 }
 
 body {
@@ -65,44 +82,87 @@ button:not(:disabled) {
   cursor: pointer;
 }
 
-.px-bouton {
-  box-shadow: 4px 4px 0 #000;
-  transition: transform 0.05s, box-shadow 0.05s, background-color 0.15s;
+.fond-grotte {
+  background-color: #0d0915;
+  background-image:
+    radial-gradient(circle at 6% 8%, rgb(255 150 60 / 0.2), transparent 30%),
+    radial-gradient(circle at 94% 8%, rgb(255 150 60 / 0.16), transparent 30%),
+    radial-gradient(ellipse 110% 90% at 50% 45%, transparent 45%, rgb(4 2 8 / 0.8) 100%),
+    linear-gradient(rgb(13 9 21 / 0.35), rgb(13 9 21 / 0.35)),
+    var(--pierre);
+  background-size: auto, auto, auto, auto, 128px 128px;
 }
 
-.px-bouton:not(:disabled):active {
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 #000;
+.fond-braise {
+  background-color: #140606;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% 105%, rgb(255 110 30 / 0.4), transparent 70%),
+    radial-gradient(circle at 6% 8%, rgb(255 120 40 / 0.22), transparent 30%),
+    radial-gradient(circle at 94% 8%, rgb(255 120 40 / 0.22), transparent 30%),
+    radial-gradient(ellipse 110% 90% at 50% 40%, transparent 45%, rgb(8 0 0 / 0.8) 100%),
+    linear-gradient(rgb(20 4 6 / 0.35), rgb(20 4 6 / 0.35)),
+    var(--pierre-braise);
+  background-size: auto, auto, auto, auto, auto, 128px 128px;
+}
+
+.lueur-torche {
+  background: radial-gradient(circle, rgb(255 170 70 / 0.35), rgb(255 110 30 / 0.12) 40%, transparent 70%);
+}
+
+@utility fenetre {
+  background: linear-gradient(180deg, #251845 0%, #150d29 100%);
+  border: 4px solid;
+  border-color: var(--fenetre-clair, #ffe08a) var(--fenetre-sombre, #c28f2c) var(--fenetre-sombre, #c28f2c) var(--fenetre-clair, #ffe08a);
+  box-shadow:
+    inset 0 0 0 3px #0d0915,
+    inset 0 0 0 6px var(--fenetre-filet, #9a6a1c),
+    0 0 0 3px #07040c,
+    8px 8px 0 3px rgb(0 0 0 / 0.55);
+}
+
+@utility fenetre-braise {
+  --fenetre-clair: #ffb15c;
+  --fenetre-sombre: #d4541c;
+  --fenetre-filet: #8a2a12;
+  background: linear-gradient(180deg, #2c1222 0%, #170812 100%);
+}
+
+@layer components {
+  .px-bouton {
+    min-height: 44px;
+    border: 3px solid #07040c;
+    box-shadow:
+      inset 3px 3px 0 rgb(255 255 255 / 0.22),
+      inset -3px -3px 0 rgb(0 0 0 / 0.3),
+      3px 3px 0 #000;
+    transition: transform 0.05s, box-shadow 0.05s, background-color 0.15s, filter 0.15s;
+  }
+
+  .px-bouton:not(:disabled):active {
+    transform: translate(2px, 2px);
+    box-shadow:
+      inset 3px 3px 0 rgb(0 0 0 / 0.3),
+      1px 1px 0 #000;
+  }
 }
 
 input,
 select {
-  border: 3px solid #4a4090;
-  background-color: #2a2357;
-  color: #f4efff;
+  border: 3px solid #4e3a78;
+  background-color: #1f1535;
+  color: #f7efdc;
   outline: none;
+  box-shadow: inset 3px 3px 0 rgb(0 0 0 / 0.35);
 }
 
 input:focus,
 select:focus {
-  border-color: #ffcf3f;
+  border-color: #f4c542;
 }
 
 input[type="checkbox"] {
   border: none;
-}
-
-.ecran-fond {
-  background:
-    linear-gradient(rgba(0, 0, 0, 0.18) 50%, transparent 50%) 0 0 / 100% 4px,
-    radial-gradient(ellipse 1200px 700px at 50% -10%, #2c1f66, #14102a 70%);
-  background-color: #14102a;
-}
-
-.ecran-fond-dragon {
-  background:
-    linear-gradient(rgba(0, 0, 0, 0.2) 50%, transparent 50%) 0 0 / 100% 4px,
-    radial-gradient(ellipse 1200px 800px at 50% 30%, #4a1030, #14102a 75%);
+  box-shadow: none;
 }
 
 .pixelise {

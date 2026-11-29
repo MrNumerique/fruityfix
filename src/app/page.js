@@ -3,7 +3,7 @@
 import { useGame } from "./game/context/GameContext";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Avatar, PLAYER_COLORS } from "@/components/Pixel";
+import { Avatar, Dragon, Panel, PLAYER_COLORS } from "@/components/Pixel";
 
 const Home = () => {
   const { players, gameState } = useGame();
@@ -57,52 +57,57 @@ const Home = () => {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-6">
-      <div className="w-full max-w-sm flex flex-col items-center gap-8">
-        <div className="text-center">
-          <h1 className="font-pixel text-2xl leading-relaxed text-px-jaune [text-shadow:3px_3px_0_#8b5cff]">ANTRE<br />EN LIGNE</h1>
-          <p className="mt-2 text-px-doux text-2xl">Jeu de culture numérique</p>
+      <div className="w-full max-w-sm flex flex-col items-center gap-7">
+        <div className="flex flex-col items-center text-center">
+          <div className="relative grid place-items-center">
+            <span className="absolute inset-[-10%] bg-[radial-gradient(closest-side,rgb(125_79_201/0.45),transparent)]" />
+            <Dragon className="relative h-36 w-auto" />
+          </div>
+          <h1 className="font-pixel text-2xl leading-relaxed text-px-jaune [text-shadow:3px_3px_0_#2a0f4a]">ANTRE<br />EN LIGNE</h1>
+          <p className="mt-1 text-px-doux text-2xl">Jeu de culture numérique</p>
         </div>
 
         {gameState === "idle" && (
-          <div className="w-full bg-px-case p-4 text-center text-px-doux text-2xl">
+          <Panel className="w-full px-5 py-4 text-center text-px-doux text-2xl leading-tight">
             La partie n&apos;a pas encore démarré.<br />
             Attends que l&apos;animateur lance le jeu.
-          </div>
+          </Panel>
         )}
 
         {players.length === 0 ? (
-          <div className="w-full bg-px-case p-6 text-center text-px-doux text-2xl">
+          <Panel className="w-full px-5 py-6 text-center text-px-doux text-2xl leading-tight">
             Aucun joueur enregistré.<br />
             L&apos;animateur doit d&apos;abord créer les joueurs.
-          </div>
+          </Panel>
         ) : (
-          <div className="w-full flex flex-col gap-3">
-            <p className="text-center text-px-doux text-2xl">Qui es-tu ?</p>
+          <div className="w-full flex flex-col gap-4">
+            <p className="text-center font-pixel text-sm text-px-jaune [text-shadow:2px_2px_0_#000]">QUI ES-TU ?</p>
             {players.map((player, index) => {
               const taken = !!player.sessionToken;
               const isLoading = loading === player.id;
+              const color = PLAYER_COLORS[index % PLAYER_COLORS.length];
 
               return (
                 <button
                   key={player.id}
                   onClick={() => selectPlayer(player)}
                   disabled={taken || isLoading}
-                  className={`px-bouton w-full flex items-center gap-4 border-4 px-4 py-3 text-left transition-colors ${ taken ? "bg-px-panneau text-px-doux/60 cursor-not-allowed opacity-50" : "bg-px-case hover:bg-px-bord" }`}
-                  style={{ borderColor: PLAYER_COLORS[index % PLAYER_COLORS.length] }}
+                  className={`fenetre w-full min-h-16 flex items-center gap-4 px-4 py-3 text-left transition-[filter,transform] active:translate-x-0.5 active:translate-y-0.5 ${taken ? "cursor-not-allowed opacity-45 grayscale" : "hover:brightness-125"}`}
+                  style={{ "--fenetre-filet": color }}
                 >
-                  <Avatar player={player} index={index} color={PLAYER_COLORS[index % PLAYER_COLORS.length]} className="size-12 shrink-0" />
+                  <Avatar player={player} index={index} color={color} className="size-12 shrink-0" />
                   <span className="flex-1 flex flex-col items-start min-w-0">
-                    <span className="text-3xl truncate">{player.name}</span>
+                    <span className="text-3xl leading-none truncate max-w-full">{player.name}</span>
                     {player.characterName && (
-                      <span className={`text-xl truncate ${taken ? "text-px-doux/60" : "text-px-jaune"}`}>{player.characterName}</span>
+                      <span className="text-xl truncate max-w-full" style={{ color: taken ? undefined : color }}>{player.characterName}</span>
                     )}
                   </span>
                   {taken ? (
-                    <span className="text-xl text-px-doux/60">Pris</span>
+                    <span className="font-pixel text-[10px] text-px-doux">PRIS</span>
                   ) : isLoading ? (
                     <span className="text-xl text-px-doux">…</span>
                   ) : (
-                    <span className="text-px-doux text-2xl">{player.score} pts</span>
+                    <span className="text-px-jaune text-2xl whitespace-nowrap">{player.score} pts</span>
                   )}
                 </button>
               );

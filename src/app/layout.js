@@ -14,7 +14,7 @@ export const metadata = {
 const RootLayout = ({ children }) => {
   return (
     <html lang="fr" className={`${pixelTitle.variable} ${pixelText.variable}`}>
-      <body className="antialiased ecran-fond text-px-texte font-retro">
+      <body className="antialiased fond-grotte text-px-texte font-retro">
         <GameProvider>{children}</GameProvider>
       </body>
     </html>
