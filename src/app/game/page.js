@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useGame } from "./context/GameContext";
 import { useRouter } from "next/navigation";
-import { Avatar, CASE, Dragon, Medal, Panel, PLAYER_COLORS } from "@/components/Pixel";
+import { Avatar, CASE, Dragon, Medal, Panel, PLAYER_COLORS, TYPE_STYLES, nbsp } from "@/components/Pixel";
 
 const DRAW_BUTTON = "px-bouton w-full flex items-center gap-4 px-4 py-3 bg-[#1f1535] hover:bg-px-case disabled:opacity-50 text-2xl text-left";
 
@@ -261,9 +261,27 @@ const GamePage = () => {
   const sorted = [...ranked].sort((a, b) => b.score - a.score);
   const outcomeDragon = { victory: "vaincu", defeat: "victorieux" }[dragon.outcome];
 
+  const playerCard = me && (
+    <Panel color={myColor} className="flex items-center gap-4 px-4 py-3">
+      <Avatar player={me} index={myIndex} color={myColor} className="size-14 shrink-0" />
+      <div className="min-w-0 flex-1">
+        <span className="block text-3xl leading-[0.95] line-clamp-2 break-words" style={{ color: myColor }}>
+          {me.characterName || me.name}
+        </span>
+        {me.characterName && (
+          <span className="text-xl leading-tight text-px-doux block truncate">{me.name}</span>
+        )}
+      </div>
+      <span className="shrink-0 font-pixel text-xl text-px-jaune">
+        {me.score}<span className="font-retro text-2xl text-px-doux ml-1">pts</span>
+      </span>
+    </Panel>
+  );
+
   if (gameState === "over") {
     return (
       <div className="w-full max-w-sm flex flex-col gap-6">
+        {playerCard}
         <div className="flex flex-col items-center text-center gap-2">
           {outcomeDragon && <Dragon state={outcomeDragon} className="h-32 w-auto" />}
           <h1 className="font-pixel text-xl text-px-jaune [text-shadow:3px_3px_0_#2a0f4a]">FIN DE PARTIE !</h1>
@@ -281,7 +299,7 @@ const GamePage = () => {
               >
                 <Medal rank={index + 1} className="size-11 shrink-0 text-sm" />
                 <span className="flex-1 min-w-0">
-                  <span className="block truncate text-3xl leading-none">
+                  <span className="block text-3xl leading-[0.95] line-clamp-2 break-words">
                     {player.characterName || player.name}
                     {isMe && <span className="ml-2 text-xl text-px-jaune">(toi)</span>}
                   </span>
@@ -300,23 +318,7 @@ const GamePage = () => {
 
   return (
     <div className="w-full max-w-sm flex flex-col gap-6">
-
-      {me && (
-        <Panel color={myColor} className="flex items-center gap-4 px-4 py-3">
-          <Avatar player={me} index={myIndex} color={myColor} className="size-14 shrink-0" />
-          <div className="min-w-0 flex-1">
-            <span className="font-pixel text-xs leading-relaxed block truncate" style={{ color: myColor }}>
-              {(me.characterName || me.name).toUpperCase()}
-            </span>
-            {me.characterName && (
-              <span className="text-xl text-px-doux block truncate">{me.name}</span>
-            )}
-          </div>
-          <span className="font-pixel text-xl text-px-jaune">
-            {me.score}<span className="font-retro text-2xl text-px-doux ml-1">pts</span>
-          </span>
-        </Panel>
-      )}
+      {playerCard}
 
       {gameState === "idle" || gameState === "paused" ? (
         <div className="flex flex-col items-center gap-4 py-4">
@@ -349,15 +351,15 @@ const GamePage = () => {
         <div className="flex flex-col gap-4 py-4">
           <p className="text-center font-pixel text-xs text-px-jaune [text-shadow:2px_2px_0_#000]">QUE VEUX-TU FAIRE ?</p>
           <button onClick={handleDrawQuestion} disabled={loading} className={DRAW_BUTTON}>
-            <span className={`${TILE} bg-px-bleu`}>?</span>
+            <span className={TILE} style={{ backgroundColor: TYPE_STYLES.question.color }}>{TYPE_STYLES.question.symbol}</span>
             {loading ? "Chargement…" : "Répondre à une question"}
           </button>
           <button onClick={handleDrawAction} disabled={loading} className={DRAW_BUTTON}>
-            <span className={`${TILE} bg-px-mauve`}>!</span>
+            <span className={TILE} style={{ backgroundColor: TYPE_STYLES.action.color }}>{TYPE_STYLES.action.symbol}</span>
             {loading ? "Chargement…" : "Réaliser une action"}
           </button>
           <button onClick={handleDrawVraiFaux} disabled={loading} className={DRAW_BUTTON}>
-            <span className={`${TILE} bg-px-jaune text-[10px]`}>V/F</span>
+            <span className={`${TILE} text-[10px]`} style={{ backgroundColor: TYPE_STYLES.vraiFaux.color }}>{TYPE_STYLES.vraiFaux.symbol}</span>
             {loading ? "Chargement…" : "Vrai ou faux ?"}
           </button>
         </div>
@@ -366,8 +368,8 @@ const GamePage = () => {
       {gameState === "playing" && question && (
         <>
           <Panel className="px-5 py-5 flex flex-col gap-2">
-            <p className="font-pixel text-xs text-px-bleu">QUESTION</p>
-            <p className="text-3xl leading-tight">{question.text}</p>
+            <p className="font-pixel text-xs" style={{ color: TYPE_STYLES.question.color }}>QUESTION</p>
+            <p className="text-3xl leading-tight">{nbsp(question.text)}</p>
           </Panel>
 
           <div className="flex flex-col gap-3">
@@ -379,7 +381,7 @@ const GamePage = () => {
                 className={`px-bouton w-full px-4 py-3 text-left text-2xl leading-tight transition-colors flex items-center gap-3 ${getAnswerClass(answer.id)}`}
               >
                 <span className={`${TILE} size-9 uppercase ${selected && answer.id === question.correctId ? "bg-px-vert" : "bg-px-violet text-px-texte"}`}>{answer.id}</span>
-                <span>{answer.label}</span>
+                <span>{nbsp(answer.label)}</span>
               </button>
             ))}
           </div>
@@ -395,8 +397,8 @@ const GamePage = () => {
       {gameState === "playing" && vraiFaux && (
         <>
           <Panel className="px-5 py-5 flex flex-col gap-2">
-            <p className="font-pixel text-xs text-px-jaune">VRAI OU FAUX ?</p>
-            <p className="text-3xl leading-tight">{vraiFaux.text}</p>
+            <p className="font-pixel text-xs" style={{ color: TYPE_STYLES.vraiFaux.color }}>VRAI OU FAUX ?</p>
+            <p className="text-3xl leading-tight">{nbsp(vraiFaux.text)}</p>
           </Panel>
 
           <div className="grid grid-cols-2 gap-4">
@@ -416,10 +418,10 @@ const GamePage = () => {
             <>
               <Panel className="px-5 py-4 flex flex-col gap-1">
                 <p className={`text-2xl ${vraiFauxAnswer === vraiFaux.answer ? "text-px-vert" : "text-px-rouge"}`}>
-                  {vraiFauxAnswer === vraiFaux.answer ? `Bonne réponse ! +${vraiFaux.points} pts` : `Raté, c'était ${vraiFaux.answer ? "vrai" : "faux"}.`}
+                  {nbsp(vraiFauxAnswer === vraiFaux.answer ? `Bonne réponse ! +${vraiFaux.points} pts` : `Raté, c'était ${vraiFaux.answer ? "vrai" : "faux"}.`)}
                 </p>
                 {vraiFaux.explanation && (
-                  <p className="text-2xl text-px-texte leading-snug">{vraiFaux.explanation}</p>
+                  <p className="text-2xl text-px-texte leading-snug">{nbsp(vraiFaux.explanation)}</p>
                 )}
               </Panel>
               <button onClick={() => { window.location.href = "/"; }} className={BACK_BUTTON}>
@@ -433,14 +435,15 @@ const GamePage = () => {
       {gameState === "playing" && action && (
         <>
           <Panel className="px-5 py-5 flex flex-col gap-2">
-            <p className="text-xl uppercase tracking-widest text-px-mauve">Action à réaliser</p>
-            <p className="text-3xl leading-tight">{action.text}</p>
+            <p className="text-xl uppercase tracking-widest" style={{ color: TYPE_STYLES.action.color }}>Action à réaliser</p>
+            <p className="text-3xl leading-tight">{nbsp(action.text)}</p>
           </Panel>
 
           {!submitted ? (
             <button
               onClick={handleSubmitAction}
-              className="px-bouton w-full py-4 bg-px-mauve text-px-fond hover:brightness-110 text-2xl transition-colors"
+              className="px-bouton w-full py-4 text-px-fond hover:brightness-110 text-2xl transition-colors"
+              style={{ backgroundColor: TYPE_STYLES.action.color }}
             >
               Action réalisée ✓
             </button>

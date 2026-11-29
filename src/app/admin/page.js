@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { useGame } from "../game/context/GameContext";
 import { STATE_LABELS } from "@/lib/constants";
-import { Avatar, PLAYER_COLORS } from "@/components/Pixel";
+import { Avatar, PLAYER_COLORS, TYPE_STYLES } from "@/components/Pixel";
 
-const BUTTON = "px-bouton transition-colors disabled:opacity-30 disabled:cursor-not-allowed";
+const BUTTON = "px-bouton transition-colors disabled:cursor-not-allowed disabled:text-[#8d86a3] disabled:border-[#3a3449] disabled:shadow-none disabled:brightness-100 disabled:bg-[repeating-linear-gradient(-45deg,#2e293b_0_6px,#221e2c_6px_12px)]";
 const NEUTRAL = "bg-px-bord text-px-texte hover:bg-px-violet";
 const FILLED = "text-px-fond hover:brightness-110";
 const MODAL = "fenetre p-6 w-80 flex flex-col gap-4";
@@ -214,7 +214,7 @@ const AdminPage = () => {
 
       <header className="w-full px-5 py-4 bg-[linear-gradient(#251845,#150d29)] border-b-4 border-px-jaune shadow-[0_3px_0_#0d0915,0_6px_0_#9a6a1c,0_9px_0_#07040c] flex items-center justify-between gap-4">
         <span className="font-pixel text-sm leading-relaxed text-px-jaune [text-shadow:2px_2px_0_#2a0f4a]">ANTRE EN LIGNE<span className="block text-xs text-px-doux [text-shadow:none]">ADMIN</span></span>
-        <span className={`font-pixel text-xs whitespace-nowrap px-3 py-2 border-[3px] border-[#07040c] shadow-[inset_2px_2px_0_rgb(255_255_255/0.25),3px_3px_0_#000] ${state.color}`}>
+        <span className={`text-2xl leading-none whitespace-nowrap px-3 py-1.5 border-[3px] border-[#07040c] shadow-[inset_2px_2px_0_rgb(255_255_255/0.25),3px_3px_0_#000] ${state.color}`}>
           {state.label}
         </span>
       </header>
@@ -280,7 +280,7 @@ const AdminPage = () => {
                   <Avatar player={player} index={index} color={PLAYER_COLORS[index % PLAYER_COLORS.length]} className="size-12 shrink-0" />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-3xl truncate">{player.name}</span>
+                      <span className="text-3xl leading-[0.95] line-clamp-2 break-words">{player.name}</span>
                       <button
                         onClick={() => startEditing(player)}
                         aria-label="Renommer"
@@ -367,7 +367,7 @@ const AdminPage = () => {
                   const pts = validationPoints[v.id] ?? v.points ?? 20;
                   return (
                     <div key={v.id} className="border-b-2 border-px-bord px-4 py-3 flex flex-col gap-2 bg-px-mauve/15">
-                      <p className="font-pixel text-xs text-px-mauve">ACTION À VALIDER</p>
+                      <p className="text-2xl uppercase tracking-widest" style={{ color: TYPE_STYLES.action.color }}>Action à valider</p>
                       <p className="text-2xl text-px-texte">{v.actionText}</p>
                       <div className="flex items-center gap-2">
                         <input
@@ -387,7 +387,8 @@ const AdminPage = () => {
                           </button>
                           <button
                             onClick={() => validateAction(v.id, v.playerId, pts)}
-                            className={`${BUTTON} ${FILLED} bg-px-mauve px-3 py-1.5 text-xl`}
+                            className={`${BUTTON} ${FILLED} px-3 py-1.5 text-xl`}
+                            style={{ backgroundColor: TYPE_STYLES.action.color }}
                           >
                             Valider
                           </button>
@@ -400,21 +401,24 @@ const AdminPage = () => {
                 <div className="flex flex-wrap items-center gap-2 px-4 py-3">
                   <button
                     onClick={() => setQuestionToken(player.id, !player.questionToken)}
-                    className={`${BUTTON} px-3 py-1.5 text-xl ${player.questionToken ? `${FILLED} bg-px-bleu` : NEUTRAL}`}
+                    className={`${BUTTON} px-3 py-1.5 text-xl ${player.questionToken ? FILLED : NEUTRAL}`}
+                    style={player.questionToken ? { backgroundColor: TYPE_STYLES.question.color } : undefined}
                   >
                     {player.questionToken ? "Question ✓" : "Question"}
                   </button>
 
                   <button
                     onClick={() => setActionToken(player.id, !player.actionToken)}
-                    className={`${BUTTON} px-3 py-1.5 text-xl ${player.actionToken ? `${FILLED} bg-px-mauve` : NEUTRAL}`}
+                    className={`${BUTTON} px-3 py-1.5 text-xl ${player.actionToken ? FILLED : NEUTRAL}`}
+                    style={player.actionToken ? { backgroundColor: TYPE_STYLES.action.color } : undefined}
                   >
                     {player.actionToken ? "Action ✓" : "Action"}
                   </button>
 
                   <button
                     onClick={() => setVraiFauxToken(player.id, !player.vraiFauxToken)}
-                    className={`${BUTTON} px-3 py-1.5 text-xl ${player.vraiFauxToken ? `${FILLED} bg-px-jaune` : NEUTRAL}`}
+                    className={`${BUTTON} px-3 py-1.5 text-xl ${player.vraiFauxToken ? FILLED : NEUTRAL}`}
+                    style={player.vraiFauxToken ? { backgroundColor: TYPE_STYLES.vraiFaux.color } : undefined}
                   >
                     {player.vraiFauxToken ? "Vrai/Faux ✓" : "Vrai/Faux"}
                   </button>

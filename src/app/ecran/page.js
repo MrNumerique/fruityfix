@@ -4,15 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { useGame } from "../game/context/GameContext";
 import PixelArt from "@/components/PixelArt";
-import { PLAYER_COLORS, CASE, displayName, playerColor, Dragon, Avatar, Panel, Medal } from "@/components/Pixel";
-
-const TYPE_STYLES = {
-  question: { label: "Question", color: "#5b8cff", icon: "icone-question", symbol: "?" },
-  action: { label: "Action", color: "#e46bff", icon: "icone-action", symbol: "!" },
-  vraiFaux: { label: "Vrai ou faux", color: "#f4c542", icon: "icone-vrai-faux", symbol: "V/F" },
-};
-
-const DIFFICULTY_LABELS = { debutant: "Débutant", intermediaire: "Interm.", avance: "Avancé" };
+import { PLAYER_COLORS, CASE, TYPE_STYLES, displayName, nbsp, playerColor, Dragon, Avatar, Panel, Medal } from "@/components/Pixel";
 
 const BEVEL = "border-[3px] border-[#07040c] shadow-[inset_3px_3px_0_rgb(255_255_255/0.3),inset_-3px_-3px_0_rgb(0_0_0/0.3),4px_4px_0_#000]";
 
@@ -36,11 +28,11 @@ const TypeIcon = ({ style, className }) => (
 
 const ResultBanner = ({ correct, points, wrongText }) => (
   <p
-    className={`font-pixel text-3xl leading-relaxed animate-pop [text-shadow:0.25rem_0.25rem_0_#000] ${
+    className={`ml-auto text-6xl leading-none whitespace-nowrap animate-pop [text-shadow:0.25rem_0.25rem_0_#000] ${
       correct ? "text-px-vert" : "text-px-rouge"
     }`}
   >
-    {correct ? `Bonne réponse ! +${points}` : wrongText}
+    {nbsp(correct ? `Bonne réponse ! +${points}` : wrongText)}
   </p>
 );
 
@@ -51,44 +43,46 @@ const answerClass = (answerId, result) => {
   return `${CASE.neutre} opacity-35`;
 };
 
+const contentLength = (current) =>
+  current.text.length +
+  (current.answers ?? []).reduce((total, answer) => total + answer.label.length, 0) +
+  (current.result?.explanation?.length ?? 0);
+
 const textSizes = (current) => {
-  const length = current.text.length + (current.answers ?? []).reduce((total, answer) => total + answer.label.length, 0);
-  if (length < 200) return { question: "text-7xl", answer: "text-6xl" };
-  if (length < 420) return { question: "text-6xl", answer: "text-5xl" };
-  return { question: "text-5xl", answer: "text-4xl" };
+  const length = contentLength(current);
+  if (length < 200) return { question: "text-7xl", answer: "text-6xl", wide: false };
+  if (length < 280) return { question: "text-6xl", answer: "text-5xl", wide: false };
+  return { question: "text-6xl", answer: "text-5xl", wide: true };
 };
 
 const QuestionBody = ({ answers, result, size }) => (
-  <>
-    <div className="flex flex-col gap-3">
-      {(answers ?? []).map((answer) => (
-        <div
-          key={answer.id}
-          className={`flex items-center gap-5 px-5 py-2 transition-all duration-500 ${answerClass(answer.id, result)}`}
+  <div className="flex flex-col gap-3">
+    {(answers ?? []).map((answer) => (
+      <div
+        key={answer.id}
+        className={`flex items-center gap-5 px-5 py-2 transition-all duration-500 ${answerClass(answer.id, result)}`}
+      >
+        <span
+          className={`grid place-items-center size-14 shrink-0 font-pixel text-2xl uppercase ${BEVEL} ${
+            result && answer.id === result.correctId ? "bg-px-vert text-px-fond" : "bg-px-violet text-px-texte"
+          }`}
         >
-          <span
-            className={`grid place-items-center size-11 shrink-0 font-pixel text-xl uppercase ${BEVEL} ${
-              result && answer.id === result.correctId ? "bg-px-vert text-px-fond" : "bg-px-violet text-px-texte"
-            }`}
-          >
-            {answer.id}
-          </span>
-          <span className={`flex-1 ${size} leading-[1.05]`}>{answer.label}</span>
-          {result && answer.id === result.correctId && <span className="font-pixel text-2xl text-px-vert">OK!</span>}
-          {result && answer.id === result.selectedId && !result.correct && (
-            <span className="font-pixel text-2xl text-px-rouge">X</span>
-          )}
-        </div>
-      ))}
-    </div>
-    {result && <ResultBanner correct={result.correct} points={result.points} wrongText="Raté !" />}
-  </>
+          {answer.id}
+        </span>
+        <span className={`flex-1 ${size} leading-[1.05]`}>{nbsp(answer.label)}</span>
+        {result && answer.id === result.correctId && <span className="font-pixel text-3xl text-px-vert">OK!</span>}
+        {result && answer.id === result.selectedId && !result.correct && (
+          <span className="font-pixel text-3xl text-px-rouge">X</span>
+        )}
+      </div>
+    ))}
+  </div>
 );
 
 const VraiFauxBody = ({ result }) => {
   const boxClass = (value) => {
     if (!result) return CASE.neutre;
-    if (value === result.answer) return `${CASE.juste} scale-105`;
+    if (value === result.answer) return CASE.juste;
     if (value === result.selected) return CASE.faux;
     return `${CASE.neutre} opacity-35`;
   };
@@ -105,59 +99,67 @@ const VraiFauxBody = ({ result }) => {
           </div>
         ))}
       </div>
-      {result && (
-        <div className="flex flex-col gap-4">
-          <ResultBanner
-            correct={result.correct}
-            points={result.points}
-            wrongText={`Raté, c'était ${result.answer ? "vrai" : "faux"} !`}
-          />
-          {result.explanation && (
-            <p className={`text-4xl leading-[1.1] px-6 py-3 animate-pop ${CASE.neutre}`}>
-              {result.explanation}
-            </p>
-          )}
-        </div>
+      {result?.explanation && (
+        <p className={`text-5xl leading-[1.1] px-6 py-3 animate-pop ${CASE.neutre}`}>{nbsp(result.explanation)}</p>
       )}
     </>
   );
 };
 
 const ACTION_STATUS = {
-  pending: { text: "En attente de validation…", className: "text-px-mauve animate-pulse" },
+  pending: { text: "En attente de validation…", className: "text-px-doux animate-pulse" },
   validated: { text: "Action validée !", className: "text-px-vert" },
   rejected: { text: "Action non validée", className: "text-px-rouge" },
 };
 
 const ActionBody = ({ result }) => {
   const status = ACTION_STATUS[result?.status];
-  if (!status) return <p className="font-pixel text-2xl text-px-doux animate-pulse">Action en cours…</p>;
+  if (!status) return <p className="text-6xl text-px-doux animate-pulse">Action en cours…</p>;
   return (
-    <p key={result.status} className={`font-pixel text-3xl leading-relaxed animate-pop [text-shadow:0.25rem_0.25rem_0_#000] ${status.className}`}>
-      {status.text}
+    <p key={result.status} className={`text-6xl leading-none animate-pop [text-shadow:0.25rem_0.25rem_0_#000] ${status.className}`}>
+      {nbsp(status.text)}
       {result.status === "validated" && ` +${result.points}`}
     </p>
   );
 };
 
-const ChallengeView = ({ current, color }) => {
+const ChallengeHeader = ({ current, color }) => {
   const style = TYPE_STYLES[current.type];
+  const result = current.result;
+  return (
+    <div className="flex items-center gap-4">
+      <TypeIcon style={style} className="size-14 shrink-0" />
+      <span className={`shrink-0 px-4 py-2.5 font-pixel text-xl text-px-fond ${BEVEL}`} style={{ backgroundColor: style.color }}>
+        {style.label.toUpperCase()}
+      </span>
+      <span className="shrink-0 font-pixel text-xl text-px-doux">POUR</span>
+      <span className="min-w-0 text-5xl leading-none line-clamp-2 break-words" style={{ color }}>
+        {current.playerName}
+      </span>
+      {result && current.type !== "action" && (
+        <ResultBanner
+          correct={result.correct}
+          points={result.points}
+          wrongText={current.type === "vraiFaux" ? `Raté, c'était ${result.answer ? "vrai" : "faux"} !` : "Raté !"}
+        />
+      )}
+    </div>
+  );
+};
+
+const ChallengeView = ({ current, color }) => {
   const sizes = textSizes(current);
   return (
-    <Panel className="flex-1 min-w-0 max-h-full flex flex-col gap-5 px-10 py-7">
-      <div className="flex items-center gap-4 font-pixel text-xl">
-        <TypeIcon style={style} className="size-14 shrink-0" />
-        <span className={`px-4 py-2.5 text-px-fond ${BEVEL}`} style={{ backgroundColor: style.color }}>
-          {style.label.toUpperCase()}
-        </span>
-        <span className="text-px-doux">POUR</span>
-        <span className="truncate" style={{ color }}>{current.playerName.toUpperCase()}</span>
-      </div>
-      <p className={`${sizes.question} leading-[1.05] text-balance`}>{current.text}</p>
-      {current.type === "question" && <QuestionBody answers={current.answers} result={current.result} size={sizes.answer} />}
-      {current.type === "vraiFaux" && <VraiFauxBody result={current.result} />}
-      {current.type === "action" && <ActionBody result={current.result} />}
-    </Panel>
+    <>
+      <Panel className={`flex-1 min-w-0 max-h-full flex flex-col gap-4 px-10 py-6 ${sizes.wide ? "" : "max-w-[86rem]"}`}>
+        <ChallengeHeader current={current} color={color} />
+        <p className={`${sizes.question} leading-[1.05] text-balance`}>{nbsp(current.text)}</p>
+        {current.type === "question" && <QuestionBody answers={current.answers} result={current.result} size={sizes.answer} />}
+        {current.type === "vraiFaux" && <VraiFauxBody result={current.result} />}
+        {current.type === "action" && <ActionBody result={current.result} />}
+      </Panel>
+      {!sizes.wide && <DragonScene className="w-[20rem] h-auto" />}
+    </>
   );
 };
 
@@ -187,12 +189,12 @@ const useScoreDeltas = (players) => {
   return deltas;
 };
 
-const Scoreboard = ({ players, activeId, waiting }) => {
+const Scoreboard = ({ players, activeId, waiting, className = "" }) => {
   const deltas = useScoreDeltas(players);
   if (players.length === 0) return null;
 
   return (
-    <div className="grid gap-7" style={{ gridTemplateColumns: `repeat(${players.length}, minmax(0, 1fr))` }}>
+    <div className={`grid gap-5 ${className}`} style={{ gridTemplateColumns: `repeat(${players.length}, minmax(0, 1fr))` }}>
       {players.map((player, index) => {
         const color = PLAYER_COLORS[index % PLAYER_COLORS.length];
         const active = player.id === activeId;
@@ -200,34 +202,36 @@ const Scoreboard = ({ players, activeId, waiting }) => {
         return (
           <Panel
             key={player.id}
-            color={color}
-            className={`relative flex items-center gap-4 px-5 py-4 transition-transform duration-500 ${active ? "-translate-y-2" : ""}`}
+            color={active ? "#f4c542" : color}
+            className={`relative flex items-center gap-3 px-4 py-4 ${
+              active ? "outline-[0.4rem] outline-offset-[0.35rem] outline-px-jaune" : ""
+            }`}
           >
             {active && (
+              <span className="absolute -inset-8 -z-10 animate-torche bg-[radial-gradient(closest-side,rgb(244_197_66/0.6),transparent)]" />
+            )}
+            {active && (
               <span
-                className="absolute -inset-4 -z-10 animate-torche"
-                style={{ background: `radial-gradient(closest-side, color-mix(in srgb, ${color} 55%, transparent), transparent)` }}
-              />
+                className={`absolute -top-[2.6rem] left-1/2 -translate-x-1/2 z-10 px-4 text-4xl leading-tight whitespace-nowrap bg-px-jaune text-px-fond animate-pop after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-x-[0.7rem] after:border-t-[0.7rem] after:border-x-transparent after:border-t-px-jaune ${BEVEL}`}
+              >
+                À TOI !
+              </span>
             )}
             <Avatar player={player} index={index} color={color} className="size-[4.5rem] shrink-0" />
             <div className="min-w-0 flex-1">
-              <p className="font-pixel text-lg truncate" style={{ color }}>
-                {displayName(player).toUpperCase()}
+              <p className="text-[2.6rem] leading-[0.9] line-clamp-2 break-words" style={{ color }}>
+                {displayName(player)}
               </p>
-              <p className="text-3xl text-px-doux truncate">
-                {waiting ? (
-                  <span className={player.sessionToken ? "text-px-vert" : ""}>
-                    {player.sessionToken ? "● Connecté" : "○ Pas connecté"}
-                  </span>
-                ) : (
-                  <>
-                    {player.characterName ? `${player.name} · ` : ""}
-                    {DIFFICULTY_LABELS[player.difficulty ?? "debutant"]}
-                  </>
-                )}
-              </p>
+              {waiting ? (
+                <p className={`flex items-center gap-2 text-4xl leading-none ${player.sessionToken ? "text-px-vert" : "text-px-doux"}`}>
+                  <span className={`size-3.5 shrink-0 border-2 border-current ${player.sessionToken ? "bg-current" : ""}`} />
+                  {player.sessionToken ? "Connecté" : "Pas connecté"}
+                </p>
+              ) : (
+                player.characterName && <p className="text-3xl leading-none text-px-doux truncate">{player.name}</p>
+              )}
             </div>
-            <p className="font-pixel text-3xl shrink-0 text-px-jaune [text-shadow:0.2rem_0.2rem_0_#000]">{player.score}</p>
+            <p className="font-pixel text-4xl shrink-0 text-px-jaune [text-shadow:0.2rem_0.2rem_0_#000]">{player.score}</p>
             {delta && (
               <span
                 key={delta.key}
@@ -295,6 +299,22 @@ const JoinPanel = () => {
   );
 };
 
+const JoinHint = () => {
+  const [host, setHost] = useState(null);
+
+  useEffect(() => {
+    setHost(window.location.host);
+  }, []);
+
+  if (!host) return null;
+
+  return (
+    <span className="text-4xl text-px-doux">
+      Rejoindre&nbsp;: <span className="text-px-texte">{host}</span>
+    </span>
+  );
+};
+
 const useHitFlash = (hits) => {
   const previous = useRef(hits);
   const [flash, setFlash] = useState(false);
@@ -321,7 +341,7 @@ const DragonHealth = ({ total, hits }) => {
           {hp} / {total}
         </span>
       </div>
-      <div className="fenetre fenetre-braise flex gap-1 h-14 p-2.5">
+      <div className="fenetre fenetre-braise flex gap-1 h-16 p-2.5">
         {Array.from({ length: total }, (_, i) => (
           <span
             key={i}
@@ -340,37 +360,35 @@ const DragonScreen = ({ dragon }) => {
   const flash = useHitFlash(dragon.hits.length);
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col justify-center gap-8">
-      <div className="min-h-0 flex items-center gap-12">
-        <div className="w-[36rem] shrink-0 flex flex-col items-center gap-4">
-          <h1 className="font-pixel text-4xl whitespace-nowrap text-px-orange [text-shadow:0.3rem_0.3rem_0_#3a0608]">COMBAT FINAL !</h1>
-          <span key={dragon.hits.length} className={`inline-block ${flash ? "animate-shake" : ""}`}>
-            <DragonScene state={flash ? "touche" : "repos"} braise className="h-[28rem] w-auto" />
-          </span>
-        </div>
+    <div className="flex-1 min-h-0 flex items-center gap-10">
+      <div className="w-[34rem] shrink-0 flex flex-col items-center gap-4">
+        <h1 className="font-pixel text-3xl whitespace-nowrap text-px-orange [text-shadow:0.3rem_0.3rem_0_#3a0608]">COMBAT FINAL !</h1>
+        <span key={dragon.hits.length} className={`inline-block ${flash ? "animate-shake" : ""}`}>
+          <DragonScene state={flash ? "touche" : "repos"} braise className="h-[40rem] w-auto" />
+        </span>
+      </div>
+      <div className="flex-1 min-w-0 max-h-full flex flex-col gap-10">
         {question ? (
-          <Panel key={dragon.current} tone="braise" className="flex-1 min-w-0 flex flex-col gap-5 px-10 py-8 animate-pop">
-            <p className="font-pixel text-xl text-px-orange">
+          <Panel key={dragon.current} tone="braise" className="flex flex-col gap-6 px-12 py-10 animate-pop">
+            <p className="font-pixel text-2xl text-px-orange">
               QUESTION {dragon.current + 1} / {dragon.questions.length}
             </p>
-            <p className="text-7xl leading-[1.05] text-balance">{question.text}</p>
+            <p className="text-8xl leading-[1.05] text-balance">{nbsp(question.text)}</p>
           </Panel>
         ) : (
-          <div className="flex-1 flex justify-center">
-            <Panel tone="braise" className="px-10 py-6">
-              <p className="font-pixel text-2xl leading-relaxed text-px-doux animate-pulse">Le dragon attend ses adversaires…</p>
-            </Panel>
-          </div>
+          <Panel tone="braise" className="self-center px-10 py-6">
+            <p className="font-pixel text-2xl leading-relaxed text-px-doux animate-pulse">Le dragon attend ses adversaires…</p>
+          </Panel>
         )}
+        {dragon.questions.length > 0 && <DragonHealth total={dragon.questions.length} hits={dragon.hits.length} />}
       </div>
-      {dragon.questions.length > 0 && <DragonHealth total={dragon.questions.length} hits={dragon.hits.length} />}
     </div>
   );
 };
 
 const OUTCOME = {
   victory: { title: "LE DRAGON EST VAINCU !", color: "text-px-vert", dragon: "vaincu" },
-  defeat: { title: "LE DRAGON RESISTE…", color: "text-px-orange", dragon: "victorieux" },
+  defeat: { title: "LE DRAGON RÉSISTE…", color: "text-px-orange", dragon: "victorieux" },
 };
 
 const OverScreen = ({ ranked, players, outcome }) => {
@@ -379,8 +397,8 @@ const OverScreen = ({ ranked, players, outcome }) => {
     <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-8">
       <div className="flex items-center gap-10">
         {result && <DragonScene state={result.dragon} braise={outcome === "defeat"} className="h-[20rem] w-auto" />}
-        <h1 className={`font-pixel text-5xl leading-snug text-balance [text-shadow:0.3rem_0.3rem_0_#000] ${result?.color ?? "text-px-jaune"}`}>
-          {result?.title ?? "FIN DE PARTIE !"}
+        <h1 className={`text-9xl leading-[0.9] text-balance [text-shadow:0.4rem_0.4rem_0_#000] ${result?.color ?? "text-px-jaune"}`}>
+          {nbsp(result?.title ?? "FIN DE PARTIE !")}
         </h1>
       </div>
 
@@ -400,8 +418,8 @@ const OverScreen = ({ ranked, players, outcome }) => {
                 color={color}
                 className="size-16 shrink-0"
               />
-              <span className="flex-1 font-pixel text-3xl truncate" style={{ color }}>
-                {displayName(player).toUpperCase()}
+              <span className="flex-1 min-w-0 text-6xl leading-[0.9] line-clamp-2 break-words" style={{ color }}>
+                {displayName(player)}
               </span>
               <span className="font-pixel text-4xl text-px-jaune [text-shadow:0.2rem_0.2rem_0_#000]">{player.score}</span>
             </Panel>
@@ -443,17 +461,15 @@ const EcranPage = () => {
 
   return (
     <main
-      className={`ecran-echelle relative isolate h-screen flex flex-col gap-6 px-12 py-8 overflow-hidden ${isDragon ? "fond-braise" : ""}`}
+      className={`ecran-echelle relative isolate h-screen flex flex-col gap-6 px-12 py-6 overflow-hidden ${isDragon ? "fond-braise" : ""}`}
     >
       <Torches />
-      <header className="flex items-center justify-between gap-8 min-h-20">
-        <span className={`font-pixel text-3xl text-px-jaune ${TITLE_SHADOW}`}>ANTRE EN LIGNE</span>
+      <header className="flex items-center justify-between gap-8 h-16 shrink-0">
+        <span className={`shrink-0 font-pixel text-3xl text-px-jaune ${TITLE_SHADOW}`}>ANTRE EN LIGNE</span>
         {isDragon ? (
-          <span className="font-pixel text-xl text-px-doux truncate">
-            {participants.map((p) => displayName(p).toUpperCase()).join(" · ")}
-          </span>
+          <span className="min-w-0 text-4xl text-px-doux truncate">{participants.map(displayName).join(" · ")}</span>
         ) : (
-          <PixelArt names={["logo"]} alt="" className="h-20 w-auto" />
+          <PixelArt names={["logo"]} alt="" className="h-16 w-auto" fallback={gameState !== "idle" && <JoinHint />} />
         )}
       </header>
 
@@ -462,16 +478,9 @@ const EcranPage = () => {
       {gameState === "over" && <OverScreen ranked={ranked} players={players} outcome={dragon.outcome} />}
 
       {showScoreboard && (
-        <div className="flex-1 min-h-0 flex items-center justify-center gap-10">
+        <div className="flex-1 min-h-0 flex items-center justify-center gap-12">
           {showCurrent ? (
-            <>
-              <ChallengeView
-                key={current.shownAt}
-                current={current}
-                color={playerColor(players, current.playerId)}
-              />
-              <DragonScene className="w-[16rem] h-auto" />
-            </>
+            <ChallengeView key={current.shownAt} current={current} color={playerColor(players, current.playerId)} />
           ) : gameState === "idle" ? (
             <JoinPanel />
           ) : (
@@ -488,7 +497,7 @@ const EcranPage = () => {
       )}
 
       {showScoreboard && (
-        <Scoreboard players={players} activeId={showCurrent ? current.playerId : null} waiting={gameState === "idle"} />
+        <Scoreboard className="mt-4" players={players} activeId={showCurrent ? current.playerId : null} waiting={gameState === "idle"} />
       )}
     </main>
   );

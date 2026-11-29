@@ -10,7 +10,15 @@ export const CASE = {
   faux: "border-[3px] border-[#07040c] bg-[#4a1020] shadow-[inset_0_0_0_3px_#ff4757,4px_4px_0_rgb(0_0_0/0.6)]",
 };
 
+export const TYPE_STYLES = {
+  question: { label: "Question", color: "#f1e2bd", icon: "icone-question", symbol: "?" },
+  action: { label: "Action", color: "#e8552a", icon: "icone-action", symbol: "!" },
+  vraiFaux: { label: "Vrai ou faux", color: "#c9c6dc", icon: "icone-vrai-faux", symbol: "V/F" },
+};
+
 export const displayName = (player) => player.characterName || player.name;
+
+export const nbsp = (text) => text?.replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
 
 export const playerColor = (players, id) => PLAYER_COLORS[Math.max(0, players.findIndex((p) => p.id === id)) % PLAYER_COLORS.length];
 
@@ -50,7 +58,7 @@ export const Avatar = ({ player, index, color, className }) => (
         className={`${className} grid place-items-center font-pixel text-3xl text-px-fond border-[3px] border-[#07040c] shadow-[inset_3px_3px_0_rgb(255_255_255/0.35),inset_-3px_-3px_0_rgb(0_0_0/0.3),3px_3px_0_#000]`}
         style={{ backgroundColor: color }}
       >
-        {displayName(player).charAt(0).toUpperCase()}
+        {displayName(player).normalize("NFD").charAt(0).toUpperCase()}
       </span>
     }
   />
@@ -71,14 +79,13 @@ const MEDAL_COLORS = [
   ["#ffc79e", "#d9793a", "#7a3a14"],
 ];
 
+const NEUTRAL_MEDAL = ["#8a7fae", "#5a4f80", "#362c55"];
+
 const OCTAGON = "[clip-path:polygon(30%_0,70%_0,100%_30%,100%_70%,70%_100%,30%_100%,0_70%,0_30%)]";
 
 export const Medal = ({ rank, className = "" }) => {
   const colors = MEDAL_COLORS[rank - 1];
-  if (!colors) {
-    return <span className={`${className} grid place-items-center font-pixel text-px-doux`}>{rank}</span>;
-  }
-  const [light, mid, dark] = colors;
+  const [light, mid, dark] = colors ?? NEUTRAL_MEDAL;
   return (
     <span className={`${className} relative grid place-items-center`} aria-label={`Rang ${rank}`}>
       <span className={`absolute inset-0 bg-[#07040c] ${OCTAGON}`} />
@@ -86,7 +93,7 @@ export const Medal = ({ rank, className = "" }) => {
         className={`absolute inset-[3px] ${OCTAGON}`}
         style={{ background: `linear-gradient(135deg, ${light} 0 30%, ${mid} 30% 68%, ${dark} 68%)` }}
       />
-      <span className="relative font-pixel text-[#07040c]">{rank}</span>
+      <span className={`relative font-pixel ${colors ? "text-[#07040c]" : "text-px-texte"}`}>{rank}</span>
     </span>
   );
 };

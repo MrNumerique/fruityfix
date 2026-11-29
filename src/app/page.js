@@ -81,6 +81,11 @@ const Home = () => {
           </Panel>
         ) : (
           <div className="w-full flex flex-col gap-4">
+            {players.every((player) => player.sessionToken) && (
+              <Panel tone="braise" className="w-full px-5 py-4 text-center text-2xl leading-tight">
+                Tous les joueurs sont pris&nbsp;: demande à l&apos;animateur.
+              </Panel>
+            )}
             <p className="text-center font-pixel text-sm text-px-jaune [text-shadow:2px_2px_0_#000]">QUI ES-TU ?</p>
             {players.map((player, index) => {
               const taken = !!player.sessionToken;
