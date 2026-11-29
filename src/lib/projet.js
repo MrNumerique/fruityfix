@@ -49,5 +49,4 @@ export const FICHES = [
 
 export const RESEAUX = [
   { nom: "Instagram", url: "https://www.instagram.com/la_numeriteam_" },
-  { nom: "TikTok", url: "https://www.tiktok.com/@la.numeriteam" },
 ];
