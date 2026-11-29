@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ProjetFiches from "@/components/ProjetFiches";
-import { RESEAUX } from "@/lib/projet";
+import { DEPOT, RESEAUX } from "@/lib/projet";
 
 export const metadata = { title: "Le projet · Antre en ligne" };
 
@@ -17,6 +17,22 @@ const ProjetPage = () => (
       </header>
 
       <ProjetFiches />
+
+      <div className="flex flex-col items-center text-center gap-3">
+        <p className="text-2xl leading-tight text-px-doux">
+          Envie de le reproduire chez vous&nbsp;?
+          <br />
+          Tout est expliqué sur GitHub.
+        </p>
+        <a
+          href={DEPOT}
+          target="_blank"
+          rel="noopener"
+          className="px-bouton grid place-items-center px-5 bg-px-vert text-px-fond text-2xl"
+        >
+          Reproduire le jeu →
+        </a>
+      </div>
 
       <div className="flex flex-wrap justify-center gap-4">
         {RESEAUX.map((reseau) => (

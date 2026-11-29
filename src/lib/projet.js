@@ -40,12 +40,14 @@ export const FICHES = [
     sousTitre: "Côté pro",
     image: "/projet/i4.png",
     texte: [
-      "Le projet a lancé un vrai mouvement d'envol professionnel : la quasi-totalité des participants sont entrés depuis en emploi, en stage, en service civique ou en insertion.",
+      "Le projet a lancé un vrai mouvement d'envol professionnel : depuis, 2 participants sont entrés en formation, 1 en service civique, 2 en chantier d'insertion et 2 en emploi.",
       "Ce projet a permis aux jeunes, en plus de l'accompagnement de la Mission Locale et du PLIE, de vivre la réalisation d'un projet du début à la fin, en expérimentant le travail d'équipe, la prise de décision, l'écoute et le dialogue dans un cadre défini.",
       "C'est un atout pour la suite, pour eux, dans leur entrée professionnelle.",
     ],
   },
 ];
+
+export const DEPOT = "https://github.com/mrnumerique/fruityfix";
 
 export const RESEAUX = [
   { nom: "Instagram", url: "https://www.instagram.com/la_numeriteam_" },
